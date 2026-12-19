@@ -4,7 +4,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 
 ## Privacy: this tracker is public
 
-The repo is public, so every issue, comment, PR and label on it is public too. Never put Private Material (as defined in `GLOSSARY.md`: Private Contact Details, home address, Applications, Job Postings, Sent Documents) in an issue title, body, comment, PR description, commit message or attachment.
+The repo is public, so every issue, comment, PR and label on it is public too. Never put Private Material (as defined in `GLOSSARY.md`: Private Contact Details, home address, raw career material, Applications, Job Postings, Tailorings, Sent Documents) in an issue title, body, comment, PR description, commit message or attachment.
 
 - Refer to private things generically ("an Application", "the Sent Documents for one Application"), never by company, role, date or content.
 - If a task cannot be described without Private Material, stop and ask the owner instead of publishing it.
