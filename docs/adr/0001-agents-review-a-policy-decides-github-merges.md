@@ -6,7 +6,7 @@ status: accepted
 
 This repo exists partly to show an agentic development process, so review and merge are part of the showcase, not only authoring. We decided that a read-only reviewer agent runs on every eligible pull request as a required check, and that GitHub auto-merge merges the pull request once the checks pass, with no person approving. No agent ever runs a merge command: a written policy decides which pull requests are eligible, and GitHub does the merging.
 
-Pull requests that touch a protected path never get auto-merge and always wait for the owner: Career Data, `.github/`, `.claude/`, `CLAUDE.md`, infrastructure as code, and the merge policy itself. An agent's change can therefore never alter the rules that judge it.
+Pull requests that touch a protected path never get auto-merge and always wait for the owner: Career Data, `.github/`, `.claude/`, `CLAUDE.md`, the platform and repository configuration (the Wrangler configuration, the `_headers` file, the ruleset file and the setup runbook), and the merge policy itself. An agent's change can therefore never alter the rules that judge it.
 
 This departs on purpose from the Claude Code docs, which recommend a fresh-context reviewer agent but leave the merge to a person. Do not "fix" it back to a human merge without reading this.
 
