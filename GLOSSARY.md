@@ -41,19 +41,23 @@ A letter written for one Application, whose text is held in that Application's T
 _Avoid_: Letter, intro letter
 
 **Tailoring**:
-The reviewable document for one Application that states its Selection, any rewording, and the Cover Letter text if there is one. It may select, reorder and reword Career Data but never add a claim that is not in it.
+The reviewable document for one Application that states its Selection, its Rewordings, its choice of skills, and the Cover Letter text if there is one. It may select, reorder and reword Career Data but never add a claim that is not in it.
 _Avoid_: Output, draft, prompt result, customization
+
+**Rewording**:
+The replacement text a Tailoring gives one Achievement or the profile summary. A Rewording of an Achievement stays one sentence under the same owner, keeps every metric of that Achievement verbatim and adds no number or named thing of its own.
+_Avoid_: Rewrite, paraphrase, variant
 
 **Case Study**:
 The long-form page on the public site that tells the story of one Project. Only a Project chosen by the owner against a fixed bar has one, a Project has at most one, and every number in it must already exist as an Achievement.
 _Avoid_: Project page, write-up, blog post
 
 **Application**:
-A private record of one instance of applying for a role at a company. It holds the company, the role, the date applied, the Job Posting, a status, and the Sent Documents.
+A private record of one role at one company that the owner is applying for or has applied for. It exists from the moment its Job Posting is saved, and holds the company, the role, the Job Posting, the Tailoring, a status, and once the owner has applied, the date applied and the Sent Documents.
 _Avoid_: Submission, job, lead
 
 **Application Status**:
-The single current state of an Application: applied, interviewing, rejected or offer.
+The single current state of an Application: drafting, applied, interviewing, rejected, offer or withdrawn. Withdrawn covers a draft the owner abandoned as well as an Application the owner pulled out of. An Application that never gets an answer stays applied.
 _Avoid_: Stage, pipeline, round
 
 **Job Posting**:
@@ -61,7 +65,7 @@ The saved text of the role advertisement an Application responds to, kept alongs
 _Avoid_: Job description, listing, JD
 
 **Sent Documents**:
-The exact Tailored Resume file, and the Cover Letter file if there is one, that were sent for an Application, frozen once the owner has approved them.
+The exact Tailored Resume file, and the Cover Letter file if there is one, that were sent for an Application. They are frozen once the owner has approved them, together with the Tailoring and the Job Posting they came from, and an Application has at most one set.
 _Avoid_: Version, output, draft
 
 **Private Material**:
