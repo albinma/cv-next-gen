@@ -1,0 +1,5 @@
+#!/bin/sh
+# Reject commit messages that break the rules in docs/agents/commits.md.
+# Turn this hook on once per clone: git config core.hooksPath .githooks
+
+exec "$(git rev-parse --show-toplevel)/scripts/lint-commit-msg.sh" "$1"
