@@ -71,3 +71,11 @@ _Avoid_: Contact info
 **Public Contact Channel**:
 The way a visitor to the public site reaches the owner without learning the Private Contact Details.
 _Avoid_: Contact info, email
+
+**Working File**:
+The private Figma file where the owner and agents design the site and the resume layout. It never holds Private Contact Details.
+_Avoid_: The Figma file, design file, source file
+
+**Showcase File**:
+The public Figma file that shows the finished design to a visitor, rebuilt from the Working File and never edited directly. It never holds Private Contact Details.
+_Avoid_: The Figma file, public file, design file
