@@ -53,11 +53,11 @@ The long-form page on the public site that tells the story of one Project. Only 
 _Avoid_: Project page, write-up, blog post
 
 **Application**:
-A private record of one instance of applying for a role at a company. It holds the company, the role, the date applied, the Job Posting, a status, and the Sent Documents.
+A private record of one role at one company that the owner is applying for or has applied for. It exists from the moment its Job Posting is saved, and holds the company, the role, the Job Posting, the Tailoring, a status, and once the owner has applied, the date applied and the Sent Documents.
 _Avoid_: Submission, job, lead
 
 **Application Status**:
-The single current state of an Application: applied, interviewing, rejected or offer.
+The single current state of an Application: drafting, applied, interviewing, rejected, offer or withdrawn. Withdrawn covers a draft the owner abandoned as well as an Application the owner pulled out of. An Application that never gets an answer stays applied.
 _Avoid_: Stage, pipeline, round
 
 **Job Posting**:
@@ -65,7 +65,7 @@ The saved text of the role advertisement an Application responds to, kept alongs
 _Avoid_: Job description, listing, JD
 
 **Sent Documents**:
-The exact Tailored Resume file, and the Cover Letter file if there is one, that were sent for an Application, frozen once the owner has approved them.
+The exact Tailored Resume file, and the Cover Letter file if there is one, that were sent for an Application. They are frozen once the owner has approved them, together with the Tailoring and the Job Posting they came from, and an Application has at most one set.
 _Avoid_: Version, output, draft
 
 **Private Material**:
