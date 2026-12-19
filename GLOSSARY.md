@@ -5,11 +5,27 @@ The public portfolio of a software engineer, and the private record of the job a
 ## Language
 
 **Career Data**:
-The public, canonical record of the owner's roles, projects, skills and other professional history, from which every resume and the site are produced.
+The public, canonical record of the owner's professional history, from which every resume and the site are produced. It holds the profile, Employers, Positions, Projects, Achievements, skills and education.
 _Avoid_: Content, CV data, experience data
 
+**Employer**:
+A company or client the owner worked for. An Employer has one or more Positions.
+_Avoid_: Company, job, workplace
+
+**Position**:
+One title held at one Employer for one continuous date range. A promotion starts a new Position at the same Employer.
+_Avoid_: Role (that word is kept for what an Application applies to), job, title
+
+**Project**:
+A distinct piece of work with its own name and outcome. It is done either under one Position or independently as a side project. Paid work under a title is a Position, never a Project.
+_Avoid_: Side project (as a separate kind), contract, initiative
+
+**Achievement**:
+One discrete claim about what the owner did or caused, stated in one sentence. It belongs to exactly one Position or one Project, and is the smallest part of Career Data a Tailoring can select, reorder or reword.
+_Avoid_: Bullet, highlight, accomplishment
+
 **Generic Resume**:
-The resume rendered directly from Career Data with no Tailoring, published on the public site without Private Contact Details.
+The resume rendered from a fixed selection of Career Data with no rewording and no Tailoring, published on the public site without Private Contact Details. It shows Employers and full-time Positions only, with no Projects section.
 _Avoid_: Base resume, master resume, default resume
 
 **Tailored Resume**:
