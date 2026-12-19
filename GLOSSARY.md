@@ -41,7 +41,7 @@ The reviewable document for one Application that states which parts of Career Da
 _Avoid_: Output, draft, prompt result, customization
 
 **Case Study**:
-The long-form page on the public site that tells the story of one project.
+The long-form page on the public site that tells the story of one Project. Only a Project chosen by the owner against a fixed bar has one, a Project has at most one, and every number in it must already exist as an Achievement.
 _Avoid_: Project page, write-up, blog post
 
 **Application**:
