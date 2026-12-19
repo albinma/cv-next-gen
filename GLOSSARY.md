@@ -25,19 +25,23 @@ One discrete claim about what the owner did or caused, stated in one sentence. I
 _Avoid_: Bullet, highlight, accomplishment
 
 **Generic Resume**:
-The resume rendered from a fixed selection of Career Data with no rewording and no Tailoring, published on the public site without Private Contact Details. It shows Employers and full-time Positions only, with no Projects section.
+The resume rendered from one fixed Selection of Career Data with no rewording and no Tailoring, published on the public site without Private Contact Details. It shows Employers and full-time Positions only, with no Projects section.
 _Avoid_: Base resume, master resume, default resume
+
+**Selection**:
+The ordered choice of Positions, Projects and Achievements that one resume shows. The Generic Resume has one fixed Selection, and a Tailoring states one for its Application.
+_Avoid_: Filter, subset, view
 
 **Tailored Resume**:
 A resume produced for one Application by applying a Tailoring to Career Data.
 _Avoid_: Custom resume, targeted resume
 
 **Cover Letter**:
-A letter written for one Application, whose text is held in that Application's Tailoring.
+A letter written for one Application, whose text is held in that Application's Tailoring. It is optional: an Application may have none, and the Generic Resume never has one.
 _Avoid_: Letter, intro letter
 
 **Tailoring**:
-The reviewable document for one Application that states which parts of Career Data to include, in what order and wording, and the Cover Letter text. It may select, reorder and reword Career Data but never add a claim that is not in it.
+The reviewable document for one Application that states its Selection, any rewording, and the Cover Letter text if there is one. It may select, reorder and reword Career Data but never add a claim that is not in it.
 _Avoid_: Output, draft, prompt result, customization
 
 **Case Study**:
@@ -57,7 +61,7 @@ The saved text of the role advertisement an Application responds to, kept alongs
 _Avoid_: Job description, listing, JD
 
 **Sent Documents**:
-The exact Tailored Resume and Cover Letter files that were sent for an Application, frozen once the owner has approved them.
+The exact Tailored Resume file, and the Cover Letter file if there is one, that were sent for an Application, frozen once the owner has approved them.
 _Avoid_: Version, output, draft
 
 **Private Material**:
