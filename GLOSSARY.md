@@ -61,7 +61,7 @@ The exact Tailored Resume and Cover Letter files that were sent for an Applicati
 _Avoid_: Version, output, draft
 
 **Private Material**:
-Everything that must never appear in the public repository: private contact details, home address, Applications, Job Postings, Tailorings and Sent Documents.
+Everything that must never be committed to the public repository or published from it: Private Contact Details, home address, raw career material, Applications, Job Postings, Tailorings and Sent Documents.
 _Avoid_: Secrets, personal data
 
 **Private Contact Details**:
