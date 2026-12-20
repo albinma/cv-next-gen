@@ -49,7 +49,7 @@ The replacement text a Tailoring gives one Achievement or the profile summary. A
 _Avoid_: Rewrite, paraphrase, variant
 
 **Case Study**:
-The long-form page on the public site that tells the story of one Project. Only a Project chosen by the owner against a fixed bar has one, a Project has at most one, and every number in it must already exist as an Achievement.
+The long-form page on the public site that tells the story of one Project. Only a Project chosen by the owner against a fixed bar has one, a Project has at most one, and every number in it must already exist as an Achievement of that Project.
 _Avoid_: Project page, write-up, blog post
 
 **Application**:
