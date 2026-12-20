@@ -77,7 +77,7 @@ The phone number and personal email that appear only on Sent Documents.
 _Avoid_: Contact info
 
 **Public Contact Channel**:
-The way a visitor to the public site reaches the owner without learning the Private Contact Details.
+The way a visitor to the public site reaches the owner. The visitor does not learn the Private Contact Details unless the owner chooses to reply.
 _Avoid_: Contact info, email
 
 **Working File**:
