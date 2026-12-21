@@ -1,7 +1,9 @@
 {
   "permissions": {
     "deny": [
+      "Bash(gh pr merge)",
       "Bash(gh pr merge *)",
+      "Bash(gh api */merge*)",
       "Bash(gh pr edit *review-overridden*)",
       "Bash(gh issue edit *review-overridden*)",
       "Bash(gh api *review-overridden*)"
