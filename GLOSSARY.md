@@ -80,6 +80,10 @@ _Avoid_: Contact info
 The way a visitor to the public site reaches the owner. The visitor does not learn the Private Contact Details unless the owner chooses to reply.
 _Avoid_: Contact info, email
 
+**Agent Surface**:
+What the public site publishes for a visitor's own AI agent to read, holding only what the pages show a human visitor.
+_Avoid_: AI feature, AI integration, MCP
+
 **Working File**:
 The private Figma file where the owner and agents design the site and the resume layout. It never holds Private Contact Details.
 _Avoid_: The Figma file, design file, source file
