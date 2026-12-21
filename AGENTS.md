@@ -4,6 +4,20 @@
 
 Every commit message and pull request title MUST follow Conventional Commits: `type(scope): subject`, lowercase subject, no trailing period, header at most 72 characters. Research findings are `docs(research): ...` and ADRs are `docs(adr): ...`. A hook and a CI check reject anything else. See `docs/agents/commits.md`.
 
+## Never merge
+
+No agent runs `gh pr merge` or applies the `review-overridden` label, whatever its settings allow. A policy decides and GitHub merges. See `docs/adr/0001-agents-review-a-policy-decides-github-merges.md`.
+
+## Supported Agents and skills
+
+This file is the one instruction file for every Supported Agent (Claude Code, Codex, Gemini CLI, Cursor). Never add a `CLAUDE.md` or a `GEMINI.md`: either one makes its agent stop reading this file.
+
+Skills live in `.agents/skills/`. `.claude/skills/` is a generated copy: never edit it, run `node scripts/sync-skills.mjs` after any change to a skill. The six vendored skills are never edited here at all. See `docs/agents/skills.md`.
+
+## Platforms
+
+Everything must run on native Windows, Linux and macOS: no shell in package scripts, no symlinks, paths through `node:path`. See `docs/agents/platforms.md`.
+
 ## Agent skills
 
 ### Issue tracker

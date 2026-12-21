@@ -1,0 +1,6 @@
+# No agent merges a pull request or overrides a review. See AGENTS.md.
+prefix_rule(
+    pattern = ["gh", "pr", "merge"],
+    decision = "forbidden",
+    justification = "No agent merges a pull request. A policy decides and GitHub merges.",
+)

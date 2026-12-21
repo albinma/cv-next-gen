@@ -1,0 +1,22 @@
+name: Skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  skill-copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Fails when .claude/skills/ differs from .agents/skills/, or when a
+      # CLAUDE.md or GEMINI.md is committed. See docs/agents/skills.md.
+      - name: Check the skill copy
+        run: node scripts/sync-skills.mjs --check
