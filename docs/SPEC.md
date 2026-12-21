@@ -279,6 +279,7 @@ Contact details sit in the body at the top of page one, never in a PDF header or
 - The PDF creation timestamp is the committer time of the commit being rendered, in UTC, passed to Typst explicitly. A draft render on a dirty tree gets the time of `HEAD`.
 - CI renders the Generic Resume twice and compares hashes, then compares fresh page PNGs with the committed ones exactly.
 - A Typst version bump changes the bytes, so it is a pull request that regenerates the snapshots.
+- Byte-identical output is confirmed on macOS and Linux only. Windows is untested. The committed snapshots are regenerated and compared on Linux in CI, so a render that differs on Windows is a known gap, not a bug in the change being made.
 
 ### Review gate
 
@@ -314,7 +315,7 @@ A repo skill drafts the Tailoring, a deterministic check gates it, and the owner
 
 ### Drafting
 
-- The drafter is the skill at `.claude/skills/tailoring/`, run in Claude Code in the main checkout. No model API call and no key. The prompt is public.
+- The drafter is the skill at `.agents/skills/tailoring/`, run in any Supported Agent in the main checkout. No model API call and no key. The prompt is public.
 - It reads exactly two things: Career Data and the saved Job Posting. It never reads raw career material or Case Study prose. It refuses to run on an empty posting.
 - It reports a **gap list** in chat: posting requirements with no supporting Achievement or Skill. The list is not stored. A real gap is closed by a pull request to Career Data, then a redraft. That is the only way a new claim enters.
 
@@ -474,6 +475,7 @@ Why: [Build determinism: time, content security policy and fonts](https://github
 - **Commit messages**: commitlint with `commitlint.config.js` at the root. CI runs it on the pull request title and on each commit. One custom rule: only the first letter of the subject must be lowercase, so glossary terms keep their capitals. The existing `.githooks/` and `scripts/` are deleted, and `core.hooksPath` is unset on existing clones (a runbook line).
 - **Fonts**: `subset-font`. The repo needs no Python.
 - **Deploy**: Wrangler, through the lockfile.
+- **Platforms**: the repo is developed and run on Windows, Linux and macOS, and Windows means native Windows, not WSL. This is a guideline that CI does not prove: CI runs on Linux only. No package script calls a shell. Scripts build paths with `node:path`. The repo holds no symlinks. A `.gitattributes` file keeps line endings as LF on every platform.
 
 ### Layout
 
@@ -504,16 +506,20 @@ tests/
   screenshots/             committed site screenshots
   snapshots/               committed resume page snapshots
 docs/                      SPEC.md, RUNBOOK.md, adr/, agents/, research/
-.claude/skills/tailoring/  the Tailoring skill
+.agents/skills/            every skill: the Tailoring skill and the vendored
+                           skills, one flat folder each
+.claude/skills/            a generated copy of .agents/skills/, never
+                           edited by hand
 .github/merge-policy.yml   the merge policy itself
 private/                   gitignored
 ```
 
-At the root: `LICENSE`, `README.md`, `GLOSSARY.md`, `CLAUDE.md`, `mise.toml`, `lefthook.yml`, `package.json`, the lockfile and the tool configuration files.
+At the root: `LICENSE`, `README.md`, `GLOSSARY.md`, `AGENTS.md`, `.gitattributes`, `mise.toml`, `lefthook.yml`, `package.json`, the lockfile and the tool configuration files.
 
 - Roots are named by function: `data/` is what the owner claims, `src/` is what gets built, `checks/` is code that says no, `tests/` holds the suites and every committed generated artifact that CI compares.
 - Every check the repo implements itself lives in `checks/`, including the ones that never run in CI on real input, such as the Tailoring check.
-- A folder with its own rules for agents may carry its own `CLAUDE.md`. `data/` is the first candidate.
+- A folder with its own rules for agents may carry its own `AGENTS.md`. `data/` is the first candidate.
+- No `CLAUDE.md` and no `GEMINI.md` is committed anywhere. Either one makes its agent stop reading `AGENTS.md`, so a check fails on both.
 
 ### Commands
 
@@ -544,7 +550,7 @@ Every command is a package script, so `pnpm <name>` is the whole interface.
 - **Fonts: their upstream licence**, in a file beside the font files.
 - One root `LICENSE` holds the MIT text and a scope paragraph naming the paths it does not cover. The README says the same in one line.
 
-Why: [Toolchain, repo layout and licence](https://github.com/albinma/cv-next-gen/issues/48).
+Why: [Toolchain, repo layout and licence](https://github.com/albinma/cv-next-gen/issues/48), `docs/adr/0007-any-supported-agent-can-author-on-three-platforms.md`.
 
 ## 13. CI and deploys
 
@@ -688,11 +694,11 @@ The README is the guided tour. A short "How this repo is built" section links, e
 
 1. The map issue, as the planning trail.
 2. One representative pull request, showing agent work and the gates it passed.
-3. The agent instructions: `CLAUDE.md` and `docs/agents/`.
+3. The agent instructions: `AGENTS.md` and `docs/agents/`.
 4. The decision records in `docs/adr/`.
 5. The Agent Surface, with its gates as the evidence.
 
-The README also carries: the Showcase File link with a last updated date, credit for the plugins the workflow depends on, a note that the merge design is the shape of Claude Approvals built from free parts, one line saying the site sets no cookies and runs no analytics, and one line on the licence.
+The README also carries: the Showcase File link with a last updated date, credit for the vendored skills and for the Figma plugin, a note that the merge design is the shape of Claude Approvals built from free parts, one line saying the site sets no cookies and runs no analytics, and one line on the licence.
 
 Implementation work runs as ordinary issues with the triage labels, and each pull request closes an issue, so the trail reads idea, decision, issue, pull request, checks.
 
@@ -701,15 +707,20 @@ Implementation work runs as ordinary issues with the triage labels, and each pul
 - **Where agents author**: locally, in a session the owner starts against a `ready-for-agent` issue. Nothing authors unattended in CI.
 - **Identity**: commits and pull requests go out under the owner's account, with a `Co-Authored-By` trailer on every agent commit and an attribution footer on every agent pull request. No separate bot identity.
 - **Pull request template**: the issue it closes, what changed and why, verification evidence (commands run, screenshots or rendered output where relevant), and the attribution footer. For pull requests that touch components, styles or tokens it adds the manual keyboard and screen reader checklist, the step that pushes the token file into Figma, and the Showcase File rebuild.
-- **Skills**: the plugins the workflow depends on are declared in a committed `.claude/settings.json`, not vendored. Skills written for this repo live in `.claude/skills/`. `.claude/worktrees/` is ignored.
+- **Supported Agents**: Claude Code, Codex, Gemini CLI and Cursor. Any of them can run an authoring session. `AGENTS.md` at the root is the one instruction file and all four read it, Gemini CLI through a committed `.gemini/settings.json`. A file specific to one agent is committed only after someone has seen it work.
+- **Skills**: every skill lives in `.agents/skills/`, one flat folder per skill, which Codex, Gemini CLI and Cursor read. Claude Code reads only `.claude/skills/`, so a script mirrors the folder there as committed files, and a check fails when the copy differs. Skills written for this repo sit beside the vendored ones. `.claude/worktrees/` is ignored.
+- **Vendored skills**: six skills are copied unchanged from `mattpocock/skills` at one pinned version: `grilling`, `grill-with-docs`, `wayfinder`, `domain-modeling`, `research` and `prototype`. `.agents/skills/UPSTREAM.json` records the source, the version and the commit, and the upstream licence sits beside it. They are never edited here. An update is one pull request that copies a newer version.
+- **Plugins**: a plugin may be a dependency only when it exists for both Claude Code and Codex. Today that is the Figma plugin and nothing else. It is enabled in each agent's committed configuration where the agent allows that, and every contributor still installs it once. Work in Figma is done from Claude Code, Codex or Cursor: Gemini CLI cannot write to a Figma file.
 
 ### Review
 
+- The reviewer is Claude Code only, whichever agent wrote the change. One reviewer on the owner's subscription keeps the running cost near zero.
 - A custom reviewer is defined in `.claude/agents/` and committed. It is restricted to read-only tools, looks for correctness problems and broken rules, and skips style. It fails any pull request that deletes or weakens a test without saying why.
 - It runs in GitHub Actions on every pull request that is not a draft, eligible for auto-merge or not, in a fresh context that has not seen the authoring session. It posts its findings as a pull request comment and reports a pass or fail check that is required on `main`.
 - A fail blocks the merge. The authoring session addresses the findings and pushes, which reruns the review. After two failed rounds the pull request is labelled `ready-for-human` and waits for the owner.
 - **Override**: the owner applies a `review-overridden` label. The review check then reports a pass, the findings stay on the pull request, and a pull request with that label never auto-merges.
 - The reviewer runs on a subscription token, which assumes the owner holds a Pro or Max plan.
+- The reviewer's Claude Code version is pinned, at v2.1.281 or later. An earlier version can skip `AGENTS.md` without saying so, and a reviewer with no rules passes everything.
 
 ### Merge: agents review, a policy decides, GitHub merges
 
@@ -735,7 +746,7 @@ Everything else always waits for the owner. Stated out loud:
 - **Claims and content**: Career Data, Case Study prose, the Generic Resume Selection.
 - **Visual work**: components, styles and tokens.
 - **Generated artifacts**: any committed file that CI regenerates and compares (page screenshots, resume page snapshots, the derived WOFF2 files).
-- **Agent rules**: `.github/`, `.claude/`, `CLAUDE.md`, `docs/agents/`.
+- **Agent rules**: `.github/`, `.claude/`, `.agents/`, `.gemini/`, `.codex/`, every `AGENTS.md` at any depth, and `docs/agents/`.
 - **Decisions**: `docs/adr/`, `docs/SPEC.md`, `docs/RUNBOOK.md`.
 - **Platform and supply chain**: the Wrangler configuration, `_headers`, `robots.txt`, the lockfile and `mise.toml`.
 - **Gates**: a check's implementation, its configuration and thresholds (the budget file, the ruleset file, lint configuration, the Vitest and Playwright configuration, the axe rules), the JSON Schemas, the fixtures of the Tailoring check and the Case Study number check, and the git hooks. An agent's change can never alter the rules that judge it.
@@ -752,7 +763,7 @@ An ordinary unit test beside eligible code is not a gate. A new top-level direct
 
 ### Conventions that are not controls
 
-`gh pr merge` and applying the `review-overridden` label are denied to agents in the committed `.claude/settings.json`. Agents work under the owner's account, so both denials are a convention kept by the Claude Code settings, not a control GitHub enforces.
+No agent runs `gh pr merge` or applies the `review-overridden` label. `AGENTS.md` states the rule for every Supported Agent. The committed `.claude/settings.json` also denies both commands to Claude Code, and a `.codex/rules/` file does the same for Codex if it is seen to work. Gemini CLI and Cursor have no project setting that can deny a command. Agents work under the owner's account, so all of this is a convention kept by agent settings, not a control GitHub enforces. The ruleset on `main` is the control.
 
 ### What stays human
 
@@ -765,7 +776,7 @@ An ordinary unit test beside eligible code is not a gate. A new top-level direct
 
 Pull request creation is restricted to collaborators. Issues stay open to the public. Agent review and auto-merge therefore never run on a stranger's change.
 
-Why: [How does the repo show its agentic development process to a reviewer?](https://github.com/albinma/cv-next-gen/issues/10), [Merge policy: the never-auto-merge list and the reviewer's scope](https://github.com/albinma/cv-next-gen/issues/45), [Toolchain, repo layout and licence](https://github.com/albinma/cv-next-gen/issues/48), `docs/adr/0001-agents-review-a-policy-decides-github-merges.md`.
+Why: [How does the repo show its agentic development process to a reviewer?](https://github.com/albinma/cv-next-gen/issues/10), [Merge policy: the never-auto-merge list and the reviewer's scope](https://github.com/albinma/cv-next-gen/issues/45), [Toolchain, repo layout and licence](https://github.com/albinma/cv-next-gen/issues/48), `docs/adr/0001-agents-review-a-policy-decides-github-merges.md`, `docs/adr/0007-any-supported-agent-can-author-on-three-platforms.md`.
 
 ## 16. Platform, set by hand
 
@@ -898,7 +909,7 @@ Slices are tracer bullets. Everything that can run on fixture Career Data and pl
 
 | # | Slice | What it delivers | Needs from the owner |
 | --- | --- | --- | --- |
-| 1 | Repo skeleton with CI and guards | Toolchain and pin file, the layout, lefthook and commitlint, the CI workflow with the aggregate check, the `private/` guards, the settings check, the reviewer, the auto-merge workflow and policy file (off), the pull request template, the licence, the runbook started | Every merge, by hand. The GitHub settings of section 16. The reviewer token and the GitHub App with its key. `core.hooksPath` unset. Then the one pull request that switches auto-merge on |
+| 1 | Repo skeleton with CI and guards | Toolchain and pin file, the layout, lefthook and commitlint, the CI workflow with the aggregate check, the `private/` guards, the settings check, the skill copy check as a package script inside the aggregate check, the reviewer with its pinned version, the auto-merge workflow and policy file (off), the pull request template, the licence, the runbook started | Every merge, by hand. The GitHub settings of section 16. The reviewer token and the GitHub App with its key. `core.hooksPath` unset. Then the one pull request that switches auto-merge on |
 | 2 | Career Data schema on fixtures | The JSON Schemas, the typed loader, the identifier and eligibility checks, fixture Career Data | The fixed list of Skill categories (section 22). Merges: schemas are gates |
 | 3 | Generic Resume render with snapshots | The resolve step, the Typst template on placeholder tokens and a placeholder font, `pnpm resume`, the determinism and snapshot gates | Merges. Nothing else |
 | 4 | Site walking skeleton on the temporary hostname | The Astro site on fixtures and placeholder tokens, `_headers`, the build gates, the browser suite and screenshots, previews, the production deploy and smoke check | Docker installed. The Cloudflare Worker, the deploy token and its environment, the zone settings, and `next.albinma.com` attached by hand |
@@ -950,6 +961,7 @@ Found undecided and too fine for a ticket. Each is settled by the slice that bui
 - The mapping rules for the JSON Resume export (slice 5).
 - Whether the Case Study skeleton (length, diagram, sections) gets a gate (slice 9).
 - Where the Playwright container image is pinned (slice 4).
+- Where the reviewer's Claude Code version is pinned (slice 1).
 
 ## 23. Inputs from the owner
 

@@ -84,6 +84,10 @@ _Avoid_: Contact info, email
 What the public site publishes for a visitor's own AI agent to read, holding only what the pages show a human visitor.
 _Avoid_: AI feature, AI integration, MCP
 
+**Supported Agent**:
+One of the AI coding agents the repo is set up for an authoring session in: Claude Code, Codex, Gemini CLI or Cursor. The reviewer is not one: it is always Claude Code.
+_Avoid_: Claude (for any agent), AI tool, assistant
+
 **Working File**:
 The private Figma file where the owner and agents design the site and the resume layout. It never holds Private Contact Details.
 _Avoid_: The Figma file, design file, source file
