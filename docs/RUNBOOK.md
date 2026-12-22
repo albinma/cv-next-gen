@@ -2,6 +2,17 @@
 
 What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` section 16 lists everything this file will hold.
 
+## GitHub
+
+### What the review workflow needs
+
+`.github/workflows/review.yml` only works once these exist. Each is made by hand:
+
+- **An environment named `review`**, with its deployment branches restricted to `main`. The workflow runs on `pull_request_target`, which runs on `main`, so the restriction holds for every pull request.
+- **A secret named `CLAUDE_CODE_OAUTH_TOKEN` in that environment**: the reviewer's subscription token. Make it with `claude setup-token` on the owner's machine. It lasts one year. Write its expiry date here when it is made: _not made yet_.
+- **A label named `review-overridden`**. Only the owner applies it.
+- **The check `Review` required on `main`**, beside `CI`.
+
 ## Procedures
 
 ### Unset `core.hooksPath` on an existing clone

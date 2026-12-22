@@ -7,3 +7,7 @@ pnpm = "12.30.1"
 typst = "0.15.1"
 arbitre = "3.1.0"
 zizmor = "1.33.1"
+# The reviewer's Claude Code (docs/SPEC.md section 15). Only the review
+# workflow needs it: 2.1.281 or later, because an earlier version can skip
+# AGENTS.md without saying so.
+claude = "2.1.347"
