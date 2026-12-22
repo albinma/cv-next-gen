@@ -24,6 +24,9 @@ export const steps: Step[] = [
   { name: "typecheck", pnpm: ["run", "typecheck"] },
   { name: "test", pnpm: ["run", "test"] },
   { name: "skills", pnpm: ["run", "skills:check"] },
+  // Nothing under private/ is tracked. The other leak guard, the scan of
+  // staged content, is local only and runs in the pre-commit hook.
+  { name: "private", pnpm: ["run", "private:check"] },
   // The workflow lint. shellcheck is not in the pinned toolchain, so arbitre
   // is told to leave it out: with it, the result would depend on the machine.
   { name: "arbitre", pnpm: ["exec", "arbitre", "--shellcheck="] },

@@ -18,6 +18,10 @@ Skills live in `.agents/skills/`. `.claude/skills/` is a generated copy: never e
 
 Everything must run on native Windows, Linux and macOS: no shell in package scripts, no symlinks, paths through `node:path`. See `docs/agents/platforms.md`.
 
+## Private Material
+
+Nothing under `private/` is ever committed, and no value from the contact file appears in a tracked file. Two guards in the pre-commit hook enforce this, and CI repeats the first. Never bypass them with `--no-verify`. Work that reads `private/` runs in the main checkout: a worktree does not have it. See `docs/agents/private-material.md`.
+
 ## Agent skills
 
 ### Issue tracker

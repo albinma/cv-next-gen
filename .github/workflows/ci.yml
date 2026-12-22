@@ -29,7 +29,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        step: [lint, format, typecheck, test, skills, arbitre, zizmor, commits]
+        step:
+          [
+            lint,
+            format,
+            typecheck,
+            test,
+            skills,
+            private,
+            arbitre,
+            zizmor,
+            commits,
+          ]
     steps:
       # The whole history, so that the commits step can see every commit that
       # is not on main.
