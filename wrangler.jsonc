@@ -1,0 +1,12 @@
+// The Worker that serves the built site as static assets: no Worker code
+// (docs/SPEC.md sections 13 and 16). `routes` is left out on purpose: the
+// custom domain is attached by hand and recorded in the runbook.
+{
+  "name": "albinma-com",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

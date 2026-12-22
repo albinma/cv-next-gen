@@ -6,7 +6,14 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
   // Vendored skills are never edited here, and .claude/skills/ is their copy.
-  globalIgnores([".agents/skills/", ".claude/skills/", "dist/", ".astro/"]),
+  globalIgnores([
+    ".agents/skills/",
+    ".claude/skills/",
+    "dist/",
+    ".astro/",
+    ".wrangler/",
+    "test-results/",
+  ]),
   js.configs.recommended,
   tseslint.configs.strict,
   astro.configs.recommended,
@@ -17,7 +24,7 @@ export default defineConfig(
   {
     // The clock lint (docs/SPEC.md section 11): nothing the build emits
     // depends on when it ran. Logic that needs a date takes it as an argument.
-    files: ["src/lib/resume/**", "src/site/**"],
+    files: ["src/lib/resume/**", "src/lib/site/**", "src/site/**"],
     ignores: ["**/*.test.ts"],
     rules: {
       "no-restricted-syntax": [

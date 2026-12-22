@@ -1,0 +1,60 @@
+---
+// The frame of every page: the head, the pinned header and the contact
+// footer (docs/SPEC.md section 3).
+import "../styles/tokens.css";
+import "../styles/base.css";
+import ContactFooter from "../components/ContactFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { siteUrl } from "../config.ts";
+import type { Profile } from "../../lib/career-data/load.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's own address, or none for a page that has no address. */
+  path?: string;
+  /** The address of the page's preview image. */
+  preview: string;
+  profile: Profile;
+}
+
+const { title, description, path, preview, profile } = Astro.props;
+const canonical = path === undefined ? undefined : new URL(path, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical !== undefined && <link rel="canonical" href={canonical} />}
+    {canonical === undefined && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical !== undefined && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={new URL(preview, siteUrl).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <SiteHeader name={profile.name} />
+    <main>
+      <slot />
+    </main>
+    <ContactFooter profile={profile} />
+  </body>
+</html>
+
+<style>
+  main {
+    max-width: var(--site-measure);
+    margin: 0 auto;
+    padding: var(--site-gap-section) var(--site-pad-page);
+  }
+</style>

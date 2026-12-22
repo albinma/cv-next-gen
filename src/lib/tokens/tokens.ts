@@ -1,7 +1,6 @@
 // The token script: `pnpm tokens`. It turns the token file into what each
-// renderer reads (docs/SPEC.md section 5). So far that is one output, the
-// JSON file the Typst templates read. The site's custom properties join it
-// with the site.
+// renderer reads (docs/SPEC.md section 5): the JSON file the Typst
+// templates read, and the custom properties the site's styles use.
 //
 // The outputs are committed, and a unit test fails when one no longer
 // matches the token file.
@@ -16,6 +15,21 @@ export const tokenFile = path.join(root, "src", "design", "tokens.json");
 
 /** What the Typst templates read: the semantic tokens of the light theme. */
 export const typstTokenFile = path.join(root, "src", "resume", "tokens.json");
+
+/** What the site reads: the semantic tokens as custom properties. */
+export const cssTokenFile = path.join(
+  root,
+  "src",
+  "site",
+  "styles",
+  "tokens.css",
+);
+
+/** The semantic group only the Typst templates read. */
+const typstOnly = "resume.";
+
+/** The semantic group only the site reads. */
+const siteOnly = "site.";
 
 export type Mode = "light" | "dark";
 
@@ -83,14 +97,67 @@ export function resolveTokens(
   return resolved;
 }
 
+/** The tokens whose name does not start with a prefix. */
+function without(
+  resolved: Record<string, string>,
+  prefix: string,
+): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(resolved).filter(([name]) => !name.startsWith(prefix)),
+  );
+}
+
+function readTokens(): TokenNode {
+  return JSON.parse(fs.readFileSync(tokenFile, "utf8")) as TokenNode;
+}
+
 /** The text the Typst token file must hold for the token file as it is. */
-export function typstTokens(): string {
-  const tokens = JSON.parse(fs.readFileSync(tokenFile, "utf8")) as TokenNode;
+export function typstTokens(tokens: TokenNode = readTokens()): string {
   // The resume uses one light print theme.
-  return JSON.stringify(resolveTokens(tokens, "light"), null, 2) + "\n";
+  const resolved = without(resolveTokens(tokens, "light"), siteOnly);
+  return JSON.stringify(resolved, null, 2) + "\n";
+}
+
+/** A token's custom property: color.text is --color-text. */
+export function customProperty(name: string): string {
+  return `--${name.replaceAll(".", "-")}`;
+}
+
+/**
+ * The stylesheet the site reads: every semantic token as a custom property
+ * in the light mode, and again in the dark mode where its value differs.
+ * The dark values apply when the visitor's system asks for them.
+ */
+export function cssTokens(tokens: TokenNode = readTokens()): string {
+  const light = without(resolveTokens(tokens, "light"), typstOnly);
+  const dark = without(resolveTokens(tokens, "dark"), typstOnly);
+  const lines = (values: [string, string][], indent: string) =>
+    values.map(
+      ([name, value]) => `${indent}${customProperty(name)}: ${value};`,
+    );
+  const changed = Object.entries(dark).filter(
+    ([name, value]) => light[name] !== value,
+  );
+  return [
+    "/* Generated from src/design/tokens.json by `pnpm tokens`. Never edit it by hand. */",
+    ":root {",
+    "  color-scheme: light dark;",
+    ...lines(Object.entries(light), "  "),
+    "}",
+    "",
+    "@media (prefers-color-scheme: dark) {",
+    "  :root {",
+    ...lines(changed, "    "),
+    "  }",
+    "}",
+    "",
+  ].join("\n");
 }
 
 if (import.meta.main) {
   fs.writeFileSync(typstTokenFile, typstTokens());
   console.log(`Wrote ${path.relative(root, typstTokenFile)}`);
+  fs.mkdirSync(path.dirname(cssTokenFile), { recursive: true });
+  fs.writeFileSync(cssTokenFile, cssTokens());
+  console.log(`Wrote ${path.relative(root, cssTokenFile)}`);
 }

@@ -33,6 +33,15 @@ export const steps: Step[] = [
   // The Generic Resume render: determinism, stale snapshots, the page cap,
   // embedded fonts and the PDF metadata set.
   { name: "resume", pnpm: ["run", "resume:check"] },
+  // The raw colour and size value lint on the styles of the site.
+  { name: "values", pnpm: ["run", "values:check"] },
+  // The site build and its gates: nothing inline, nothing from another
+  // origin, the byte budgets, links, and the HTML itself.
+  { name: "site", pnpm: ["run", "site:check"] },
+  // The browser suite against local Wrangler, the browser in the pinned
+  // container: axe, layout, the content security policy and the stale
+  // screenshot check. It needs Docker.
+  { name: "browser", pnpm: ["run", "test:browser"] },
   // The workflow lint. shellcheck is not in the pinned toolchain, so arbitre
   // is told to leave it out: with it, the result would depend on the machine.
   { name: "arbitre", pnpm: ["exec", "arbitre", "--shellcheck="] },

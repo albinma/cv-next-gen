@@ -30,6 +30,10 @@ Career Data is YAML under `data/career/`, read only through the typed loader. Be
 
 Typst renders the resume from a resolved document, and committed page snapshots gate it. Before changing the template, a token, a font, the Typst pin, or anything the Generic Resume shows: the snapshots must be regenerated. See `docs/agents/resume.md`.
 
+## The site
+
+Astro builds the site from Career Data, with nothing inline and every style value a token. Before adding or changing a page, a component, a style, a token or `_headers`: the build gates and the committed screenshots must still pass, and the screenshots are regenerated in a container. See `docs/agents/site.md`.
+
 ## Agent skills
 
 ### Issue tracker

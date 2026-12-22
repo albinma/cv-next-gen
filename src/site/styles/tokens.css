@@ -1,0 +1,31 @@
+/* Generated from src/design/tokens.json by `pnpm tokens`. Never edit it by hand. */
+:root {
+  color-scheme: light dark;
+  --color-text: #111111;
+  --color-muted: #555555;
+  --color-rule: #cccccc;
+  --color-surface: #ffffff;
+  --font-body: Inter;
+  --site-measure: 44rem;
+  --site-scroll-offset: 4rem;
+  --site-pad-page: 1rem;
+  --site-gap-section: 3rem;
+  --site-gap-entry: 1.5rem;
+  --site-gap-line: 0.5rem;
+  --site-gap-tag: 0.25rem;
+  --site-size-title: 2rem;
+  --site-size-heading: 1.25rem;
+  --site-size-body: 1rem;
+  --site-size-small: 0.875rem;
+  --site-border: 1px;
+  --site-focus: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #ffffff;
+    --color-muted: #cccccc;
+    --color-rule: #555555;
+    --color-surface: #111111;
+  }
+}

@@ -1,0 +1,33 @@
+---
+// A featured Case Study card on the main page. Opening one is the primary
+// action of the site.
+import { caseStudyPath } from "../config.ts";
+import type { AtAGlance } from "../../lib/site/view.ts";
+
+interface Props {
+  glance: AtAGlance;
+}
+
+const { project, role, outcome } = Astro.props.glance;
+---
+
+<li>
+  <h3>
+    <a href={caseStudyPath(project.id)}>{project.name}</a>
+  </h3>
+  <p class="role">{role}</p>
+  <p>{project.description}</p>
+  {outcome !== undefined && <p>{outcome.sentence}</p>}
+</li>
+
+<style>
+  li {
+    padding: var(--site-pad-page);
+    border: var(--site-border) solid var(--color-rule);
+  }
+
+  .role {
+    color: var(--color-muted);
+    font-size: var(--site-size-small);
+  }
+</style>

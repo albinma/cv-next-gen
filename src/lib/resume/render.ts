@@ -99,14 +99,17 @@ export interface RenderOptions {
   timestamp: number;
 }
 
-function compile(
-  document: ResolvedResume,
+/**
+ * Compile one Typst template to a file. The template sees the committed
+ * fonts and no others, and the inputs it is given, as strings.
+ */
+export function compileTemplate(
+  templateFile: string,
   out: string,
+  inputs: Record<string, string>,
   options: RenderOptions,
-  extra: string[],
+  extra: string[] = [],
 ): void {
-  assertResolved(document);
-  assertMayWrite(document, out);
   assertPinnedTypst(typst(["--version"]), pinnedTypst());
   fs.mkdirSync(path.dirname(out), { recursive: true });
   typst([
@@ -121,17 +124,37 @@ function compile(
     "--ignore-embedded-fonts",
     "--creation-timestamp",
     String(options.timestamp),
-    // The document goes in as an input, never as a file: a Tailored Resume
-    // carries Private Contact Details, and nothing may land outside
-    // private/.
-    "--input",
-    `document=${JSON.stringify(document)}`,
-    "--input",
-    `max-pages=${maxPages}`,
+    ...Object.entries(inputs).flatMap(([name, value]) => [
+      "--input",
+      `${name}=${value}`,
+    ]),
     ...extra,
-    template,
+    templateFile,
     out,
   ]);
+}
+
+function compile(
+  document: ResolvedResume,
+  out: string,
+  options: RenderOptions,
+  extra: string[],
+): void {
+  assertResolved(document);
+  assertMayWrite(document, out);
+  compileTemplate(
+    template,
+    out,
+    {
+      // The document goes in as an input, never as a file: a Tailored
+      // Resume carries Private Contact Details, and nothing may land
+      // outside private/.
+      document: JSON.stringify(document),
+      "max-pages": String(maxPages),
+    },
+    options,
+    extra,
+  );
 }
 
 /** Render a resolved document to one PDF file. */
