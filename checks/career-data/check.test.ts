@@ -90,6 +90,8 @@ const failing: Record<string, string[]> = {
     'generic-resume.yaml: "new-lead-outcome" is not an Achievement of the Position "old-contractor", nor of a Project done under it [selection-eligibility]',
     'generic-resume.yaml: the Position "old-intern" is co-op. Only permanent and contract Positions are eligible [selection-eligibility]',
     'generic-resume.yaml: "nobody" is not a Position [selection-eligibility]',
+    'generic-resume.yaml: "cobol" is not a Skill [selection-eligibility]',
+    'generic-resume.yaml: the Skill "rust" is listed twice [selection-eligibility]',
   ],
   "selection-order/oldest-first": [
     "generic-resume.yaml: the Positions must be listed newest first: new-lead, old-contractor [selection-order]",

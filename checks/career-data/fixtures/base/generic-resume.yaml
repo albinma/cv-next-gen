@@ -3,3 +3,4 @@ positions:
     achievements: [work-project-outcome, new-lead-outcome]
   - id: old-contractor
     achievements: []
+skills: [sql, rust]

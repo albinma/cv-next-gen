@@ -16,6 +16,7 @@ const schemaFiles = [
   "career-data.schema.json",
   "generic-resume.schema.json",
   "identifiers.schema.json",
+  "resolved-resume.schema.json",
 ];
 
 /** The generated file. */

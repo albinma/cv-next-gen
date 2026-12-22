@@ -3,3 +3,4 @@ positions:
     achievements: []
   - id: new-lead
     achievements: [new-lead-outcome]
+skills: []

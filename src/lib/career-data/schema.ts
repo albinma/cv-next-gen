@@ -24,13 +24,19 @@ const targets = {
   educationList: "career-data#/$defs/educationList",
   genericResume: "generic-resume",
   identifiers: "identifiers",
+  resolvedResume: "resolved-resume",
 } as const;
 
 export type SchemaTarget = keyof typeof targets;
 
 // allErrors: one run reports everything that is wrong with a file.
 const ajv = new Ajv2020({ allErrors: true });
-for (const name of ["career-data", "generic-resume", "identifiers"]) {
+for (const name of [
+  "career-data",
+  "generic-resume",
+  "identifiers",
+  "resolved-resume",
+]) {
   const file = path.join(schemaFolder, `${name}.schema.json`);
   ajv.addSchema(JSON.parse(fs.readFileSync(file, "utf8")), name);
 }
@@ -59,6 +65,8 @@ function describe(error: ErrorObject): string {
       return `${where(error)} must be one of: ${(params.allowedValues as unknown[]).join(", ")}`;
     case "pattern":
       return `${where(error)} does not match ${String(params.pattern)}`;
+    case "false schema":
+      return `${where(error)} is not allowed here`;
     default:
       return `${where(error)} ${error.message ?? "is not valid"}`;
   }
@@ -74,5 +82,10 @@ export function schemaErrors(target: SchemaTarget, value: unknown): string[] {
     throw new Error(`No schema for ${target}`);
   }
   if (validate(value)) return [];
-  return [...new Set((validate.errors ?? []).map(describe))];
+  // An "if" error only says that a branch failed. The branch's own errors
+  // say what is wrong.
+  const errors = (validate.errors ?? []).filter(
+    (error) => error.keyword !== "if",
+  );
+  return [...new Set(errors.map(describe))];
 }

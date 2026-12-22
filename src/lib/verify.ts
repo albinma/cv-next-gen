@@ -30,6 +30,9 @@ export const steps: Step[] = [
   // Career Data against its JSON Schemas and its rules, the Generic Resume
   // Selection and the identifier ledger.
   { name: "career", pnpm: ["run", "career:check"] },
+  // The Generic Resume render: determinism, stale snapshots, the page cap,
+  // embedded fonts and the PDF metadata set.
+  { name: "resume", pnpm: ["run", "resume:check"] },
   // The workflow lint. shellcheck is not in the pinned toolchain, so arbitre
   // is told to leave it out: with it, the result would depend on the machine.
   { name: "arbitre", pnpm: ["exec", "arbitre", "--shellcheck="] },

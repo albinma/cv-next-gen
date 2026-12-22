@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResolvedResume",
+  "description": "The one document a resume template reads: Career Data with a Selection applied, and nothing left to decide. Values are as Career Data holds them, and the template formats them. docs/SPEC.md section 6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "name",
+    "headline",
+    "summary",
+    "location",
+    "publicContact",
+    "employers",
+    "skills",
+    "education"
+  ],
+  "properties": {
+    "kind": {
+      "title": "ResumeKind",
+      "description": "generic is the Generic Resume. tailored is a Tailored Resume.",
+      "enum": ["generic", "tailored"]
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "headline": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "summary": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "location": {
+      "$ref": "#/$defs/location"
+    },
+    "publicContact": {
+      "title": "ResolvedPublicContact",
+      "description": "What the top of page one shows of the Public Contact Channel. A Tailored Resume has no alias here: the Private Contact Details take its place.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["site", "github", "linkedin"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "site": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "linkedin": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        }
+      }
+    },
+    "contact": {
+      "title": "ResolvedPrivateContact",
+      "description": "Private Contact Details. Only a Tailored Resume carries them, and it is only ever written under private/.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "phone"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        }
+      }
+    },
+    "employers": {
+      "description": "Newest first. Only Employers with a selected Position.",
+      "type": "array",
+      "items": {
+        "title": "ResolvedEmployer",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "url", "positions"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://\\S+$"
+          },
+          "positions": {
+            "description": "Newest first.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "title": "ResolvedPosition",
+              "description": "An absent end means current.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "title",
+                "start",
+                "location",
+                "employmentType",
+                "achievements"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "pattern": "^\\S(.*\\S)?$"
+                },
+                "start": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+                },
+                "end": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+                },
+                "location": {
+                  "$ref": "#/$defs/location"
+                },
+                "employmentType": {
+                  "enum": ["permanent", "contract", "part-time", "co-op"]
+                },
+                "workArrangement": {
+                  "enum": ["on-site", "hybrid", "remote"]
+                },
+                "achievements": {
+                  "description": "The sentences, in the order the Selection gives.",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^\\S(.*\\S)?$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skills": {
+      "description": "The selected Skills by category, each in the order the Selection gives.",
+      "type": "array",
+      "items": {
+        "title": "ResolvedSkillGroup",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "names"],
+        "properties": {
+          "category": {
+            "enum": [
+              "language",
+              "framework",
+              "data",
+              "infrastructure",
+              "ai",
+              "practice"
+            ]
+          },
+          "names": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^\\S(.*\\S)?$"
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "title": "ResolvedEducation",
+        "description": "An absent end means current.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["institution", "programme", "start"],
+        "properties": {
+          "institution": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "programme": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "generic"
+      }
+    }
+  },
+  "then": {
+    "description": "The Generic Resume shows the alias and never carries Private Contact Details.",
+    "properties": {
+      "contact": false,
+      "publicContact": {
+        "type": "object",
+        "required": ["email"]
+      }
+    }
+  },
+  "else": {
+    "required": ["contact"],
+    "properties": {
+      "publicContact": {
+        "type": "object",
+        "properties": {
+          "email": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "location": {
+      "title": "ResolvedLocation",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country"],
+      "properties": {
+        "city": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        }
+      }
+    }
+  }
+}

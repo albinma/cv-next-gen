@@ -220,7 +220,7 @@ const fullTime = ["permanent", "contract"];
 /**
  * The Generic Resume Selection shows full-time Positions only, and under
  * each one only Achievements that Position owns, or that a Project done
- * under it owns.
+ * under it owns. Its Skills are Skills of Career Data.
  */
 export function selectionEligibility(
   data: CareerData,
@@ -259,6 +259,13 @@ export function selectionEligibility(
         );
       }
     }
+  }
+  const skills = new Set(data.skills.map((skill) => skill.id));
+  const listed = new Set<string>();
+  for (const id of selection.skills) {
+    if (listed.has(id)) add(`the Skill "${id}" is listed twice`);
+    listed.add(id);
+    if (!skills.has(id)) add(`"${id}" is not a Skill`);
   }
   return findings;
 }

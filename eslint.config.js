@@ -14,4 +14,26 @@ export default defineConfig(
     files: ["**/*.{js,mjs,ts}"],
     languageOptions: { globals: globals.node },
   },
+  {
+    // The clock lint (docs/SPEC.md section 11): nothing the build emits
+    // depends on when it ran. Logic that needs a date takes it as an argument.
+    files: ["src/lib/resume/**", "src/site/**"],
+    ignores: ["**/*.test.ts"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.object.name='Date'][callee.property.name='now']",
+          message:
+            "The build never reads the clock. Take the date as an argument.",
+        },
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+          message:
+            "The build never reads the clock. Take the date as an argument.",
+        },
+      ],
+    },
+  },
 );
