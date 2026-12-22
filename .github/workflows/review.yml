@@ -12,9 +12,15 @@ name: Review
 
 on:
   pull_request_target: # zizmor: ignore[dangerous-triggers]
-    # "labeled" and "unlabeled" are here for the override label. Any other
-    # label repeats the verdict this commit already has.
-    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+    # "labeled" and "unlabeled" are here for the override label.
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+      - converted_to_draft
+      - labeled
+      - unlabeled
 
 permissions: {}
 
@@ -26,7 +32,8 @@ concurrency:
 jobs:
   review:
     name: Review
-    if: ${{ !github.event.pull_request.draft }}
+    # No `if`: a skipped job counts as a passed check. A draft fails in the
+    # script instead, before the token is used.
     runs-on: ubuntu-latest
     timeout-minutes: 25
     # Holds CLAUDE_CODE_OAUTH_TOKEN, and only main can use it.

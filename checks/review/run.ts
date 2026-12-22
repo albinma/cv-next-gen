@@ -27,10 +27,12 @@ import {
   formatComment,
   holdsSecret,
   humanLabel,
+  instructionFiles,
   minimumVersion,
   needsHuman,
   nextStep,
   parseReview,
+  renamedSuffix,
   reviewRequest,
   roundsOf,
   type Comment,
@@ -73,7 +75,10 @@ function run(
 const api = (args: string[], input?: string) =>
   run("gh", ["api", ...args], input === undefined ? {} : { input });
 
-/** Every symbolic link and every .claude folder under a folder, removed. */
+/**
+ * A tree made safe to read: every symbolic link and every .claude folder
+ * removed, and every file that instructs an agent renamed.
+ */
 export function strip(folder: string): void {
   for (const item of fs.readdirSync(folder, { withFileTypes: true })) {
     const file = path.join(folder, item.name);
@@ -91,6 +96,9 @@ export function strip(folder: string): void {
       }
     } else if (item.name === ".git") {
       fs.rmSync(file, { force: true });
+    } else if (instructionFiles.includes(item.name)) {
+      // Under its own name the reviewer could load it as its own rules.
+      fs.renameSync(file, `${file}${renamedSuffix}`);
     }
   }
 }
@@ -187,6 +195,7 @@ if (import.meta.main) {
   const pullRequest = JSON.parse(api([`repos/${repo}/pulls/${number}`])) as {
     title: string;
     body: string | null;
+    draft: boolean;
     head: { sha: string };
     labels: { name: string }[];
   };
@@ -204,10 +213,15 @@ if (import.meta.main) {
 
   const step = nextStep({
     action,
+    draft: pullRequest.draft,
     labels: pullRequest.labels.map((label) => label.name),
     headSha: pullRequest.head.sha,
     rounds,
   });
+  if (step.kind === "draft") {
+    console.log("A draft is not reviewed. Mark it ready to start the review.");
+    process.exit(1);
+  }
   if (step.kind === "overridden") {
     console.log(
       "The owner overruled the review. Its findings stay on the pull request.",
@@ -215,8 +229,10 @@ if (import.meta.main) {
     process.exit(0);
   }
   if (step.kind === "repeat") {
-    console.log(`This commit was already reviewed: ${step.verdict}`);
-    process.exit(step.verdict === "pass" ? 0 : 1);
+    console.log(
+      "This commit already failed its review, and a label does not change that.",
+    );
+    process.exit(1);
   }
 
   const version = claudeVersion();

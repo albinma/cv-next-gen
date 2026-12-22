@@ -16,10 +16,11 @@ mise.toml                        the reviewer's pinned Claude Code
 
 ## What a run does
 
-1. **The override label** `review-overridden` is on the pull request: the check passes and nothing is reviewed. The earlier findings stay where they are.
-2. **Another label changed**: the verdict this commit already has is repeated, without a new review.
-3. **Otherwise** the pull request's diff and tree are written outside the working directory, the reviewer reads them, and its review is posted as a comment. The check passes on `pass` and fails on `fail`. A finding that blocks fails the review whatever verdict came with it.
-4. **After two failed rounds**, counted by commit, the pull request is labelled `ready-for-human` and waits for the owner.
+1. **A draft** fails the check without a review. Marking it ready starts one.
+2. **The override label** `review-overridden` is on the pull request: the check passes and nothing is reviewed. The earlier findings stay where they are.
+3. **Another label changed on a commit that already failed**: it fails again, without a new round. A pass is never taken from an old comment.
+4. **Otherwise** the pull request's diff and tree are written outside the working directory, the reviewer reads them, and its review is posted as a comment. The check passes on `pass` and fails on `fail`. A finding that blocks fails the review whatever verdict came with it.
+5. **After two failed rounds**, counted by commit, the pull request is labelled `ready-for-human` and waits for the owner.
 
 A run that breaks (no token, no structured review, a timeout) fails the check. It is never read as a pass.
 
@@ -35,7 +36,7 @@ The job holds the reviewer's subscription token, and it is the one job with a se
 
 - **Everything it runs comes from `main`**: the workflow, the script, the reviewer's definition and `.claude/settings.json`. A pull request that changes any of them is reviewed by the versions on `main`.
 - **It installs nothing of the project.** No `pnpm install`, so `checks/review/` imports nothing but Node's own modules and each other. A unit test fails on any other import.
-- **The pull request is only ever files to read.** Its `.claude/` folders and every symbolic link are removed from the copy first, so that it can neither configure the reviewer nor point it at a file outside the copy.
+- **The pull request is only ever files to read.** In the copy, every `.claude/` folder and every symbolic link is removed and every `AGENTS.md` and `CLAUDE.md` is renamed, so that it can neither configure the reviewer nor point it at a file outside the copy. The diff still shows what it changed in them.
 - **The reviewer has tools that read and nothing else**: `Read`, `Grep`, `Glob`, and `StructuredOutput`, which is how it returns its review. It runs in a mode that refuses whatever would ask for permission, which includes reading outside the folders it is given.
 - **A comment that holds a secret is never posted.**
 
@@ -52,4 +53,5 @@ Each of these is the owner's merge.
 ## Known limits
 
 - The reviewer reads the pull request's text, and text can steer a verdict. Pull request creation is restricted to collaborators for that reason (ADR 0001).
-- A draft pull request is not reviewed, and its skipped check counts as passed. A draft cannot merge, and marking it ready starts the review.
+- A draft pull request shows a failed `Review` until it is marked ready. That is on purpose: a skipped job would count as passed.
+- The override label is not tied to who applied it or to a commit. Agents work under the owner's account, so GitHub cannot tell them apart, and a pull request that carries the label never auto-merges.
