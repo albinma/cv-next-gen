@@ -1,0 +1,37 @@
+# Fixture Career Data: made up.
+id: acme-rockets
+name: Acme Rockets (fixture)
+description: A made-up company that sells rockets to cartoon coyotes
+url: https://acme-rockets.example
+positions:
+  - id: acme-rockets-engineer
+    title: Software Engineer
+    start: 2019-02
+    end: 2021-12
+    location:
+      city: Faketown
+      country: Nowhereland
+    employmentType: permanent
+    workArrangement: on-site
+    skills: [go, postgres]
+    achievements:
+      - id: acme-order-pipeline
+        sentence: Rebuilt the rocket order pipeline so that 12 warehouses share one queue.
+        metrics: ["12 warehouses"]
+      - id: acme-on-call-handbook
+        sentence: Wrote the on-call handbook that the whole launch team adopted.
+  # A promotion starts a new Position at the same Employer.
+  - id: acme-rockets-staff-engineer
+    title: Staff Engineer
+    start: 2022-01
+    location:
+      country: Nowhereland
+    employmentType: permanent
+    workArrangement: remote
+    skills: [typescript, kubernetes, agent-orchestration, system-design]
+    achievements:
+      - id: acme-launch-latency
+        sentence: Cut launch checklist latency by 40% across 3 regions.
+        metrics: ["40%", "3 regions"]
+      - id: acme-agent-review
+        sentence: Introduced agent review on every change to the launch software.

@@ -1,0 +1,8 @@
+id: side-project
+name: Side Project
+description: A Project with no Position
+position: nobody
+skills: [cobol]
+achievements:
+  - id: side-project-outcome
+    sentence: Wrote a game nobody played.

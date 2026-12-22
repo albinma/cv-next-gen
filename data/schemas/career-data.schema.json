@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CareerData",
+  "description": "Career Data as the typed loader returns it. Each file under data/career/ is validated against one definition below: docs/SPEC.md section 2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "employers", "projects", "skills", "education"],
+  "properties": {
+    "profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "employers": {
+      "description": "Newest first, computed from the Position dates.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/employer"
+      }
+    },
+    "projects": {
+      "description": "In the order projects.yaml lists them.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "skills": {
+      "$ref": "#/$defs/skills"
+    },
+    "education": {
+      "$ref": "#/$defs/educationList"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "title": "Identifier",
+      "description": "Hand-written and readable, unique across Career Data, never renamed and never reused once merged.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "month": {
+      "title": "Month",
+      "description": "A month, written YYYY-MM.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "text": {
+      "title": "Text",
+      "description": "One line of text with something in it.",
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "url": {
+      "title": "Url",
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
+    "location": {
+      "title": "Location",
+      "description": "No finer than city and country.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country"],
+      "properties": {
+        "city": {
+          "$ref": "#/$defs/text"
+        },
+        "country": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "skillReferences": {
+      "title": "SkillReferences",
+      "description": "Skill identifiers.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "achievement": {
+      "title": "Achievement",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sentence"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "sentence": {
+          "$ref": "#/$defs/text"
+        },
+        "metrics": {
+          "description": "Every quantity of the sentence, each exactly as the sentence writes it.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "description": "One claim. The sentence is its one canonical wording."
+    },
+    "achievements": {
+      "title": "Achievements",
+      "description": "In file order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/achievement"
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "The file profile.yaml.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "headline", "summary", "location", "contact"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "headline": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["city", "country"],
+          "properties": {
+            "city": {
+              "$ref": "#/$defs/text"
+            },
+            "country": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "contact": {
+          "title": "PublicContactChannel",
+          "description": "The Public Contact Channel.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["email", "github", "linkedin"],
+          "properties": {
+            "email": {
+              "description": "The email alias.",
+              "type": "string",
+              "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+            },
+            "github": {
+              "$ref": "#/$defs/url"
+            },
+            "linkedin": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        }
+      }
+    },
+    "position": {
+      "title": "Position",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "start", "location", "employmentType"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "start": {
+          "$ref": "#/$defs/month"
+        },
+        "end": {
+          "$ref": "#/$defs/month"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "employmentType": {
+          "enum": ["permanent", "contract", "part-time", "co-op"]
+        },
+        "workArrangement": {
+          "enum": ["on-site", "hybrid", "remote"]
+        },
+        "skills": {
+          "$ref": "#/$defs/skillReferences"
+        },
+        "achievements": {
+          "$ref": "#/$defs/achievements"
+        }
+      },
+      "description": "One title at one Employer. An absent end means current."
+    },
+    "employer": {
+      "title": "Employer",
+      "description": "A file employers/<identifier>.yaml.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "url", "positions"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "positions": {
+          "description": "Newest first once loaded, whatever the file order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/position"
+          }
+        }
+      }
+    },
+    "project": {
+      "title": "Project",
+      "description": "A file projects/<identifier>.yaml. The position is the Position it was done under: without one it is a side project. An absent end, with a start, means current.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description"],
+      "dependentRequired": {
+        "end": ["start"]
+      },
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "start": {
+          "$ref": "#/$defs/month"
+        },
+        "end": {
+          "$ref": "#/$defs/month"
+        },
+        "position": {
+          "$ref": "#/$defs/identifier"
+        },
+        "skills": {
+          "$ref": "#/$defs/skillReferences"
+        },
+        "achievements": {
+          "$ref": "#/$defs/achievements"
+        }
+      }
+    },
+    "projectOrder": {
+      "title": "ProjectOrder",
+      "description": "The file projects.yaml: every Project identifier, in the order Projects are shown.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "skill": {
+      "title": "Skill",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "title": "SkillCategory",
+          "enum": [
+            "language",
+            "framework",
+            "data",
+            "infrastructure",
+            "ai",
+            "practice"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "skills": {
+      "title": "Skills",
+      "description": "The file skills.yaml.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "institution", "programme", "start"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "institution": {
+          "$ref": "#/$defs/text"
+        },
+        "programme": {
+          "$ref": "#/$defs/text"
+        },
+        "start": {
+          "$ref": "#/$defs/month"
+        },
+        "end": {
+          "$ref": "#/$defs/month"
+        }
+      },
+      "description": "An absent end means current."
+    },
+    "educationList": {
+      "title": "EducationList",
+      "description": "The file education.yaml.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/education"
+      }
+    }
+  }
+}

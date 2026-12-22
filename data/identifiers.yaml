@@ -1,0 +1,32 @@
+# Every identifier Career Data has ever merged. Append only: a line is never
+# removed or changed. When an entry leaves Career Data, its line gains
+# `retired: true` and the identifier is never used again.
+#
+# The epoch is "fixtures" while Career Data is made up. The real content
+# starts the ledger again under a new epoch: docs/RUNBOOK.md.
+epoch: fixtures
+identifiers:
+  - { id: acme-rockets, kind: employer }
+  - { id: acme-rockets-engineer, kind: position }
+  - { id: acme-order-pipeline, kind: achievement }
+  - { id: acme-on-call-handbook, kind: achievement }
+  - { id: acme-rockets-staff-engineer, kind: position }
+  - { id: acme-launch-latency, kind: achievement }
+  - { id: acme-agent-review, kind: achievement }
+  - { id: globex-widgets, kind: employer }
+  - { id: globex-widgets-contractor, kind: position }
+  - { id: globex-billing-migration, kind: achievement }
+  - { id: globex-widgets-co-op, kind: position }
+  - { id: rocket-telemetry, kind: project }
+  - { id: telemetry-ingest-rate, kind: achievement }
+  - { id: telemetry-dashboard, kind: achievement }
+  - { id: paper-plane-simulator, kind: project }
+  - { id: paper-plane-downloads, kind: achievement }
+  - { id: typescript, kind: skill }
+  - { id: go, kind: skill }
+  - { id: astro, kind: skill }
+  - { id: postgres, kind: skill }
+  - { id: kubernetes, kind: skill }
+  - { id: agent-orchestration, kind: skill }
+  - { id: system-design, kind: skill }
+  - { id: imaginary-university-bsc, kind: education }

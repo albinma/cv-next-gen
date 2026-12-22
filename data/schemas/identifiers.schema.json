@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IdentifierLedger",
+  "description": "The file data/identifiers.yaml: every identifier that Career Data has ever merged. It is the memory of the permanence check: docs/SPEC.md section 2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["epoch", "identifiers"],
+  "properties": {
+    "epoch": {
+      "description": "Lines are compared with main only while this is unchanged. Changing it starts the ledger again, which is the owner's merge.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "identifiers": {
+      "type": "array",
+      "items": {
+        "title": "LedgerEntry",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "kind": {
+            "title": "EntryKind",
+            "enum": [
+              "employer",
+              "position",
+              "project",
+              "achievement",
+              "skill",
+              "education"
+            ]
+          },
+          "retired": {
+            "description": "The entry is gone from Career Data. Its identifier is never used again.",
+            "const": true
+          }
+        }
+      }
+    }
+  }
+}

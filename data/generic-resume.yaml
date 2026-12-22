@@ -1,0 +1,16 @@
+# The Generic Resume Selection: which Positions the Generic Resume shows, and
+# which Achievements under each, in order. Positions are listed in the
+# computed order of Career Data, newest first. docs/SPEC.md section 2.
+positions:
+  - id: acme-rockets-staff-engineer
+    achievements:
+      - acme-launch-latency
+      # Owned by a Project done under this Position.
+      - telemetry-ingest-rate
+      - acme-agent-review
+  - id: acme-rockets-engineer
+    achievements:
+      - acme-order-pipeline
+  - id: globex-widgets-contractor
+    achievements:
+      - globex-billing-migration

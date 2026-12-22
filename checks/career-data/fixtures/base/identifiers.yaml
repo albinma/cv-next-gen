@@ -1,0 +1,18 @@
+epoch: base
+identifiers:
+  - { id: new-co, kind: employer }
+  - { id: new-engineer, kind: position }
+  - { id: new-lead, kind: position }
+  - { id: new-lead-outcome, kind: achievement }
+  - { id: old-co, kind: employer }
+  - { id: old-intern, kind: position }
+  - { id: old-intern-outcome, kind: achievement }
+  - { id: old-contractor, kind: position }
+  - { id: work-project, kind: project }
+  - { id: work-project-outcome, kind: achievement }
+  - { id: side-project, kind: project }
+  - { id: side-project-outcome, kind: achievement }
+  - { id: rust, kind: skill }
+  - { id: sql, kind: skill }
+  - { id: fake-degree, kind: education }
+  - { id: gone-skill, kind: skill, retired: true }

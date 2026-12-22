@@ -1,0 +1,12 @@
+id: third-co
+name: Third Co
+description: An Employer in a file that is not named after it
+url: https://third-co.example
+positions:
+  - id: third-engineer
+    title: Engineer
+    start: 2012-01
+    end: 2012-12
+    location:
+      country: Nowhereland
+    employmentType: permanent

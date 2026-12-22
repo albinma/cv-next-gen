@@ -1,0 +1,9 @@
+positions:
+  - id: new-lead
+    achievements: [new-lead-outcome, side-project-outcome, new-lead-outcome]
+  - id: old-contractor
+    achievements: [new-lead-outcome]
+  - id: old-intern
+    achievements: [old-intern-outcome]
+  - id: nobody
+    achievements: []

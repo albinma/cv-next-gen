@@ -1,0 +1,29 @@
+# Fixture Career Data: made up.
+id: globex-widgets
+name: Globex Widgets (fixture)
+description: A made-up maker of widgets nobody has ever needed
+url: https://globex-widgets.example
+positions:
+  - id: globex-widgets-contractor
+    title: Backend Contractor
+    start: 2017-05
+    end: 2019-01
+    location:
+      city: Mockville
+      country: Nowhereland
+    employmentType: contract
+    workArrangement: hybrid
+    skills: [go]
+    achievements:
+      - id: globex-billing-migration
+        sentence: Migrated widget billing to a new ledger with 0 lost invoices.
+        metrics: ["0 lost invoices"]
+  # A Position with no Achievements is valid.
+  - id: globex-widgets-co-op
+    title: Engineering Co-op
+    start: 2014-05
+    end: 2014-08
+    location:
+      city: Mockville
+      country: Nowhereland
+    employmentType: co-op

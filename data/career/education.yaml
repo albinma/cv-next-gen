@@ -1,0 +1,6 @@
+# Fixture Career Data: made up.
+- id: imaginary-university-bsc
+  institution: Imaginary University of Faketown
+  programme: BSc in Placeholder Science
+  start: 2011-09
+  end: 2015-06
