@@ -61,6 +61,19 @@ describe("contactValues", () => {
     expect(contactValues("")).toEqual([]);
   });
 
+  it("rejects a file that is not YAML, without printing any of it", () => {
+    const broken = 'email: "jane.doe@example.com\nphone: [202 555 0143';
+    let message = "";
+    try {
+      contactValues(broken);
+    } catch (error) {
+      message = String(error) + String((error as Error).cause ?? "");
+    }
+    expect(message).toContain("not valid YAML");
+    expect(message).not.toContain("jane");
+    expect(message).not.toContain("555");
+  });
+
   it("rejects a file that is not a map", () => {
     expect(() => contactValues("- jane.doe@example.com")).toThrow("flat map");
   });
@@ -215,6 +228,13 @@ describe("the guards in a git repo", () => {
       write("private/contact.yaml", fakeContact);
       write("about.md", "jane.doe@example.com\n");
       expect(guard("staged.ts").status).toBe(0);
+    });
+
+    it("fails on a contact file that is not YAML, without printing any of it", () => {
+      write("private/contact.yaml", 'email: "jane.doe@example.com\n');
+      const result = guard("staged.ts");
+      expect(result.status).toBe(1);
+      expect(result.output).not.toContain("jane");
     });
 
     it("fails when the contact file cannot be guarded", () => {

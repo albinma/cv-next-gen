@@ -41,7 +41,16 @@ export function privatePaths(paths: string[]): string[] {
  * in the wrong shape stops a commit and never passes one quietly.
  */
 export function contactValues(yaml: string): ContactValue[] {
-  const data: unknown = parse(yaml);
+  let data: unknown;
+  try {
+    // "error" keeps the parser from printing a warning, which could quote
+    // the file. It still throws. "silent" would not throw at all.
+    data = parse(yaml, { logLevel: "error" });
+  } catch {
+    // The parser's own message quotes the line it stopped on, which may
+    // hold a value. So it is dropped, cause and all.
+    throw new Error("The contact file is not valid YAML");
+  }
   if (data === null || data === undefined) return [];
   if (typeof data !== "object" || Array.isArray(data)) {
     throw new Error("The contact file must be a flat map of keys to values");

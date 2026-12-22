@@ -28,10 +28,18 @@ function readContactValues(): ContactValue[] {
 }
 
 function scan(values: ContactValue[]): string[] {
-  // Added, copied, modified and renamed files. A deleted file has no staged
-  // content.
+  // Every staged change except a deletion, which has no staged content.
+  // Naming the kinds to scan instead would let a kind that is left out,
+  // such as a type change, through unread.
   const staged = lines(
-    git(["diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"]),
+    git([
+      "diff",
+      "--cached",
+      "--name-only",
+      "-z",
+      "--no-renames",
+      "--diff-filter=d",
+    ]),
   );
   const found: string[] = [];
   for (const file of staged) {
