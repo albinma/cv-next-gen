@@ -24,10 +24,10 @@ Any Supported Agent can run an authoring session here. The decision and its reas
 
 ```
 node scripts/sync-skills.mjs            copy .agents/skills/ to .claude/skills/
-node scripts/sync-skills.mjs --check    fail if the copy differs
+pnpm skills:check                       fail if the copy differs
 ```
 
-CI runs the check on every pull request. It also fails on a committed `CLAUDE.md` or `GEMINI.md`.
+`pnpm verify` runs the check, and so does CI on every pull request. It also fails on a committed `CLAUDE.md` or `GEMINI.md`.
 
 To add or change a skill written for this repo: edit it under `.agents/skills/<name>/`, run the copy, commit both folders.
 

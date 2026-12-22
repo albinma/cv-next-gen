@@ -20,7 +20,8 @@ Every command is a package script, so `pnpm <name>` is the whole interface.
 | `pnpm format` | Prettier, writing the changes |
 | `pnpm typecheck` | `astro check` |
 | `pnpm test` | The unit tests |
-| `pnpm verify` | Everything the aggregate check runs, locally |
+| `pnpm skills:check` | Fails when `.claude/skills/` differs from `.agents/skills/` |
+| `pnpm verify` | Everything the aggregate check runs, locally. `pnpm verify <step>` runs one step |
 
 ## Licence
 
