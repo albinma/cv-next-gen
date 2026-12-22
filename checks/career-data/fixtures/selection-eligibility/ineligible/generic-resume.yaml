@@ -7,3 +7,4 @@ positions:
     achievements: [old-intern-outcome]
   - id: nobody
     achievements: []
+skills: [rust, cobol, rust]

@@ -4,7 +4,7 @@
   "description": "The file data/generic-resume.yaml: the Generic Resume Selection. It is data, not Career Data: docs/SPEC.md section 2.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["positions"],
+  "required": ["positions", "skills"],
   "properties": {
     "positions": {
       "description": "Listed in the computed order of Career Data, newest first.",
@@ -29,6 +29,14 @@
             }
           }
         }
+      }
+    },
+    "skills": {
+      "description": "Skill identifiers, in the order the resume shows them within a category.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       }
     }
   }

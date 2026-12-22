@@ -14,3 +14,11 @@ positions:
   - id: globex-widgets-contractor
     achievements:
       - globex-billing-migration
+# The Skills the Generic Resume shows, grouped by category when rendered.
+skills:
+  - typescript
+  - go
+  - postgres
+  - kubernetes
+  - agent-orchestration
+  - system-design

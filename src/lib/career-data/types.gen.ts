@@ -220,6 +220,10 @@ export interface GenericResumeSelection {
    * Listed in the computed order of Career Data, newest first.
    */
   positions: SelectedPosition[];
+  /**
+   * Skill identifiers, in the order the resume shows them within a category.
+   */
+  skills: string[];
 }
 export interface SelectedPosition {
   /**
@@ -252,4 +256,98 @@ export interface LedgerEntry {
    * The entry is gone from Career Data. Its identifier is never used again.
    */
   retired?: true;
+}
+
+/**
+ * generic is the Generic Resume. tailored is a Tailored Resume.
+ */
+export type ResumeKind = "generic" | "tailored";
+
+/**
+ * The one document a resume template reads: Career Data with a Selection applied, and nothing left to decide. Values are as Career Data holds them, and the template formats them. docs/SPEC.md section 6.
+ */
+export interface ResolvedResume {
+  kind: ResumeKind;
+  name: string;
+  headline: string;
+  summary: string;
+  location: ResolvedLocation;
+  publicContact: ResolvedPublicContact;
+  contact?: ResolvedPrivateContact;
+  /**
+   * Newest first. Only Employers with a selected Position.
+   */
+  employers: ResolvedEmployer[];
+  /**
+   * The selected Skills by category, each in the order the Selection gives.
+   */
+  skills: ResolvedSkillGroup[];
+  education: ResolvedEducation[];
+}
+/**
+ * This interface was referenced by `ResolvedResume`'s JSON-Schema
+ * via the `definition` "location".
+ */
+export interface ResolvedLocation {
+  city?: string;
+  country: string;
+}
+/**
+ * What the top of page one shows of the Public Contact Channel. A Tailored Resume has no alias here: the Private Contact Details take its place.
+ */
+export interface ResolvedPublicContact {
+  email?: string;
+  site: string;
+  github: string;
+  linkedin: string;
+}
+/**
+ * Private Contact Details. Only a Tailored Resume carries them, and it is only ever written under private/.
+ */
+export interface ResolvedPrivateContact {
+  email: string;
+  phone: string;
+}
+export interface ResolvedEmployer {
+  name: string;
+  description: string;
+  url: string;
+  /**
+   * Newest first.
+   *
+   * @minItems 1
+   */
+  positions: [ResolvedPosition, ...ResolvedPosition[]];
+}
+/**
+ * An absent end means current.
+ */
+export interface ResolvedPosition {
+  title: string;
+  start: string;
+  end?: string;
+  location: ResolvedLocation;
+  employmentType: "permanent" | "contract" | "part-time" | "co-op";
+  workArrangement?: "on-site" | "hybrid" | "remote";
+  /**
+   * The sentences, in the order the Selection gives.
+   */
+  achievements: string[];
+}
+export interface ResolvedSkillGroup {
+  category:
+    "language" | "framework" | "data" | "infrastructure" | "ai" | "practice";
+  /**
+   * @minItems 1
+   */
+  names: [string, ...string[]];
+}
+/**
+ * An absent end means current.
+ */
+export interface ResolvedEducation {
+  institution: string;
+  programme: string;
+  start: string;
+  end?: string;
 }

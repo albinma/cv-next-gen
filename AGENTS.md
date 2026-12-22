@@ -26,6 +26,10 @@ Nothing under `private/` is ever committed, and no value from the contact file a
 
 Career Data is YAML under `data/career/`, read only through the typed loader. Before adding, removing or reordering an entry, or changing a schema in `data/schemas/`: identifiers are permanent and recorded in a ledger. See `docs/agents/career-data.md`.
 
+## Resume rendering
+
+Typst renders the resume from a resolved document, and committed page snapshots gate it. Before changing the template, a token, a font, the Typst pin, or anything the Generic Resume shows: the snapshots must be regenerated. See `docs/agents/resume.md`.
+
 ## Agent skills
 
 ### Issue tracker

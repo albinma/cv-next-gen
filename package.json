@@ -12,6 +12,10 @@
     "skills:check": "node scripts/sync-skills.mjs --check",
     "private:check": "node checks/private-material/tracked.ts",
     "career:check": "node checks/career-data/check.ts",
+    "resume": "node src/lib/resume/generic.ts pdf",
+    "resume:snapshots": "node src/lib/resume/generic.ts snapshots",
+    "resume:check": "node checks/resume/check.ts",
+    "tokens": "node src/lib/tokens/tokens.ts",
     "career:types": "node src/lib/career-data/generate-types.ts",
     "verify": "node src/lib/verify.ts"
   },
@@ -28,6 +32,7 @@
     "globals": "17.15.0",
     "json-schema-to-typescript": "16.0.0",
     "lefthook": "2.3.3",
+    "pdf-lib": "1.17.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",

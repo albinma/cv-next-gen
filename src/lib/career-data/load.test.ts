@@ -82,6 +82,7 @@ describe("loadGenericResumeSelection", () => {
     const selection = loadGenericResumeSelection(
       path.join(base, "generic-resume.yaml"),
     );
+    expect(selection.skills).toEqual(["sql", "rust"]);
     expect(selection.positions).toEqual([
       {
         id: "new-lead",

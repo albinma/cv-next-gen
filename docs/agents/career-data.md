@@ -32,6 +32,7 @@ The types in `src/lib/career-data/types.gen.ts` are generated from the schemas. 
 - Employers and Positions are ordered by the loader, newest first: a current Position (no `end`), then the latest `end`, then the latest `start`. An Employer sorts by its newest Position. File order means nothing.
 - Projects follow `data/career/projects.yaml`. Achievements follow file order.
 - `data/generic-resume.yaml` lists its Positions in that computed order, and the check rejects any other.
+- The `skills` list of `data/generic-resume.yaml` is the Skills the Generic Resume shows. They render grouped by category, each category in the order the list gives.
 
 ## Identifiers and the ledger
 
