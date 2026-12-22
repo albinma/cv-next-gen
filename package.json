@@ -9,6 +9,7 @@
     "format": "prettier --write .",
     "typecheck": "astro check",
     "test": "vitest run",
+    "skills:check": "node scripts/sync-skills.mjs --check",
     "verify": "node src/lib/verify.ts"
   },
   "devDependencies": {

@@ -41,6 +41,6 @@ Branch names are not checked and need not match the type.
 - `commitlint.config.js` holds the rules, and [commitlint](https://commitlint.js.org) checks a message against them. One rule is the repo's own: only the first letter of the subject must be lowercase. `checks/commit-message/commitlint.test.ts` pins the rules with examples of each.
 - `lefthook.yml` runs commitlint on every local commit, on Windows, Linux and macOS alike. `pnpm install` installs the hook through the root `prepare` script, so a new clone needs no other setup. Worktrees share the clone's hooks, but a branch only has the hook once it contains `lefthook.yml`: rebase older branches onto `main`.
 - A clone made before lefthook must unset `core.hooksPath` once. See `docs/RUNBOOK.md`.
-- `.github/workflows/conventional-commits.yml` runs commitlint on the title and on every commit of each pull request. This check is the real gate. The hook only gives a faster answer.
+- `.github/workflows/ci.yml` runs commitlint on the title and on every commit of each pull request. This check is the real gate. The hook only gives a faster answer. `pnpm verify` lints the commits too, but not the title, which only exists on GitHub.
 
 To check a message by hand: `echo "docs: fix a typo" | pnpm exec commitlint`

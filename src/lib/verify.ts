@@ -1,5 +1,9 @@
 // Everything the aggregate check runs, locally: `pnpm verify`.
 //
+// `pnpm verify <step>...` runs only the named steps. CI runs one job per
+// step that way (.github/workflows/ci.yml), so the two can never run a
+// different set.
+//
 // Each step is a pnpm command, started without a shell so that it runs the
 // same on Windows, Linux and macOS. Every step runs, even after one fails,
 // so one run reports everything that is wrong.
@@ -19,7 +23,29 @@ export const steps: Step[] = [
   { name: "format", pnpm: ["exec", "prettier", "--check", "."] },
   { name: "typecheck", pnpm: ["run", "typecheck"] },
   { name: "test", pnpm: ["run", "test"] },
+  { name: "skills", pnpm: ["run", "skills:check"] },
+  // The workflow lint. shellcheck is not in the pinned toolchain, so arbitre
+  // is told to leave it out: with it, the result would depend on the machine.
+  { name: "arbitre", pnpm: ["exec", "arbitre", "--shellcheck="] },
+  { name: "zizmor", pnpm: ["exec", "zizmor", ".github/workflows"] },
+  // Every commit that is not on main. The pull request title is linted in CI
+  // only: it does not exist locally.
+  { name: "commits", pnpm: ["exec", "commitlint", "--from", "origin/main"] },
 ];
+
+/** The steps with the given names, or every step when no name is given. */
+export function selectSteps(all: Step[], names: string[]): Step[] {
+  const known = all.map((step) => step.name);
+  const unknown = names.filter((name) => !known.includes(name));
+  if (unknown.length > 0) {
+    throw new Error(
+      `Unknown step: ${unknown.join(", ")}. The steps are: ${known.join(", ")}`,
+    );
+  }
+  return names.length === 0
+    ? all
+    : all.filter((step) => names.includes(step.name));
+}
 
 /** Run every step and return the names of the ones that failed. */
 export function runSteps(all: Step[], run: (step: Step) => boolean): string[] {
@@ -43,7 +69,8 @@ function pnpm(args: string[]): boolean {
 }
 
 if (import.meta.main) {
-  const failed = runSteps(steps, (step) => {
+  const selected = selectSteps(steps, process.argv.slice(2));
+  const failed = runSteps(selected, (step) => {
     console.log(`\n> ${step.name}`);
     return pnpm(step.pnpm);
   });

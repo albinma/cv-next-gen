@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { runSteps, steps, type Step } from "./verify.ts";
+import { runSteps, selectSteps, steps, type Step } from "./verify.ts";
+
+const root = path.join(import.meta.dirname, "..", "..");
 
 const pass: Step = { name: "pass", pnpm: ["run", "pass"] };
 const fail: Step = { name: "fail", pnpm: ["run", "fail"] };
@@ -26,9 +28,30 @@ describe("runSteps", () => {
   });
 });
 
+describe("selectSteps", () => {
+  it("returns every step when no name is given", () => {
+    expect(selectSteps([pass, fail], [])).toEqual([pass, fail]);
+  });
+
+  it("returns only the named steps", () => {
+    expect(selectSteps([pass, fail], ["fail"])).toEqual([fail]);
+  });
+
+  it("rejects a name that is not a step", () => {
+    expect(() => selectSteps([pass, fail], ["typo"])).toThrow("typo");
+  });
+});
+
 describe("steps", () => {
+  it("are exactly the jobs of the CI workflow", () => {
+    const file = path.join(root, ".github", "workflows", "ci.yml");
+    const matrix = /^ +step: \[(.+)\]$/m.exec(fs.readFileSync(file, "utf8"));
+    const jobs = matrix?.[1]?.split(",").map((name) => name.trim());
+    expect(jobs).toEqual(steps.map((step) => step.name));
+  });
+
   it("runs only package scripts that exist", () => {
-    const file = path.join(import.meta.dirname, "..", "..", "package.json");
+    const file = path.join(root, "package.json");
     const scripts = Object.keys(
       JSON.parse(fs.readFileSync(file, "utf8")).scripts,
     );
