@@ -1,0 +1,67 @@
+---
+// One Case Study (docs/SPEC.md section 3): the at a glance block, read from
+// Career Data, then the prose, then a link to the next Case Study.
+import { render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import AtAGlance from "../../../components/AtAGlance.astro";
+import Page from "../../../layouts/Page.astro";
+import { loadSite } from "../../../case-studies.ts";
+import { caseStudyPath } from "../../../config.ts";
+import { atAGlance, nextCaseStudy } from "../../../../lib/site/view.ts";
+
+export const getStaticPaths = (async () => {
+  const { data, caseStudies } = await loadSite();
+  const projects = caseStudies.map(({ project }) => project);
+  return caseStudies.map(({ project, entry }) => ({
+    params: { id: project.id },
+    props: {
+      data,
+      project,
+      entry,
+      next: nextCaseStudy(projects, project.id),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { data, project, entry, next } = Astro.props;
+const { Content } = await render(entry);
+const path = caseStudyPath(project.id);
+---
+
+<Page
+  title={`${project.name}: a Case Study by ${data.profile.name}`}
+  description={project.description}
+  path={path}
+  preview={`${path}preview.png`}
+  profile={data.profile}
+>
+  <article>
+    <h1>{project.name}</h1>
+    <p>{project.description}</p>
+    <AtAGlance glance={atAGlance(data, project)} />
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav aria-label="Case Studies">
+    <a href={caseStudyPath(next.id)}>Next Case Study: {next.name}</a>
+  </nav>
+</Page>
+
+<style>
+  .prose :global(h2) {
+    margin-top: var(--site-gap-section);
+  }
+
+  .prose :global(p) {
+    margin-top: var(--site-gap-line);
+  }
+
+  nav {
+    padding-top: var(--site-gap-entry);
+    margin-top: var(--site-gap-section);
+    border-top: var(--site-border) solid var(--color-rule);
+  }
+</style>

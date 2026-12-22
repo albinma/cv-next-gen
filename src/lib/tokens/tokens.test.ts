@@ -1,6 +1,12 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { resolveTokens, typstTokenFile, typstTokens } from "./tokens.ts";
+import {
+  cssTokenFile,
+  cssTokens,
+  resolveTokens,
+  typstTokenFile,
+  typstTokens,
+} from "./tokens.ts";
 
 const tokens = {
   raw: {
@@ -57,6 +63,44 @@ describe("resolveTokens", () => {
       },
     };
     expect(() => resolveTokens(circle, "light")).toThrow("circle");
+  });
+});
+
+const split = {
+  ...tokens,
+  semantic: {
+    ...tokens.semantic,
+    site: { "size-body": { $value: "1rem" } },
+  },
+};
+
+describe("typstTokens", () => {
+  it("leaves out the tokens only the site reads", () => {
+    expect(JSON.parse(typstTokens(split))).toEqual({
+      "color.text": "#111111",
+      "resume.size-body": "10pt",
+    });
+  });
+});
+
+describe("cssTokens", () => {
+  it("writes each token as a custom property, without the resume's", () => {
+    const css = cssTokens(split);
+    expect(css).toContain("  --color-text: #111111;\n");
+    expect(css).toContain("  --site-size-body: 1rem;\n");
+    expect(css).not.toContain("resume");
+  });
+
+  it("repeats in the dark mode only the tokens whose value differs", () => {
+    const dark = cssTokens(split).split("@media (prefers-color-scheme: dark)");
+    expect(dark[1]).toContain("    --color-text: #ffffff;\n");
+    expect(dark[1]).not.toContain("--site-size-body");
+  });
+});
+
+describe("src/site/styles/tokens.css", () => {
+  it("matches the token file: run `pnpm tokens`", () => {
+    expect(fs.readFileSync(cssTokenFile, "utf8")).toBe(cssTokens());
   });
 });
 

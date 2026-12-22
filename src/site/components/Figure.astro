@@ -1,0 +1,25 @@
+---
+// A diagram in a Case Study, with its caption. The diagram is a committed
+// SVG whose text is text.
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure>
+  <slot />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  figure {
+    margin-top: var(--site-gap-entry);
+  }
+
+  figcaption {
+    color: var(--color-muted);
+    font-size: var(--site-size-small);
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+// The Achievements of one entry, each its canonical sentence, in file order.
+import type { Achievement } from "../../lib/career-data/load.ts";
+
+interface Props {
+  achievements?: Achievement[];
+}
+
+const { achievements = [] } = Astro.props;
+---
+
+{achievements.length > 0 && (
+  <ul>
+    {achievements.map((achievement) => (
+      <li>{achievement.sentence}</li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul {
+    padding-left: var(--site-pad-page);
+    margin-top: var(--site-gap-line);
+  }
+</style>

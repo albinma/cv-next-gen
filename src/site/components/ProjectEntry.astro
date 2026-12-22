@@ -1,0 +1,51 @@
+---
+// One Project in its normal place: a card in the Projects section, or a
+// named sub-group under the Position it was done under. It links its Case
+// Study when it has one.
+import AchievementList from "./AchievementList.astro";
+import SkillTags from "./SkillTags.astro";
+import { caseStudyPath } from "../config.ts";
+import type { CareerData, Project } from "../../lib/career-data/load.ts";
+import { skillsOf } from "../../lib/site/view.ts";
+
+interface Props {
+  data: CareerData;
+  project: Project;
+  /** The heading level: 3 for a card, 5 for a sub-group. */
+  level: 3 | 5;
+  hasCaseStudy: boolean;
+}
+
+const { data, project, level, hasCaseStudy } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+<article id={project.id}>
+  <Heading>{project.name}</Heading>
+  <p>{project.description}</p>
+  <SkillTags skills={skillsOf(data, project.skills)} />
+  <AchievementList achievements={project.achievements} />
+  {(hasCaseStudy || project.url !== undefined) && (
+    <p class="links">
+      {hasCaseStudy && (
+        <a href={caseStudyPath(project.id)}>Case Study: {project.name}</a>
+      )}
+      {project.url !== undefined && (
+        <a href={project.url}>Visit {project.name}</a>
+      )}
+    </p>
+  )}
+</article>
+
+<style>
+  article {
+    margin-top: var(--site-gap-entry);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--site-pad-page);
+    margin-top: var(--site-gap-line);
+  }
+</style>

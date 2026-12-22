@@ -5,3 +5,7 @@
 # `prepare` script already does.
 allowBuilds:
   lefthook: false
+  # esbuild and workerd ship their binary as a platform package. Their install
+  # scripts only check it, so they never need to run.
+  esbuild: false
+  workerd: false

@@ -1,0 +1,76 @@
+---
+// The pinned header: the section anchors and the Generic Resume. On a small
+// screen it is the name and the resume link only.
+import { resumePath } from "../config.ts";
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const anchors = [
+  { href: "/#work", label: "Work" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#education", label: "Education" },
+  { href: "/#contact", label: "Contact" },
+];
+---
+
+<header>
+  <nav aria-label="Site">
+    <a class="name" href="/">
+      {name}
+    </a>
+    <ul>
+      {anchors.map((anchor) => (
+        <li class="anchor">
+          <a href={anchor.href}>{anchor.label}</a>
+        </li>
+      ))}
+      <li>
+        <a href={resumePath}>Resume (PDF)</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--color-surface);
+    border-bottom: var(--site-border) solid var(--color-rule);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--site-gap-line);
+    max-width: var(--site-measure);
+    margin: 0 auto;
+    padding: var(--site-gap-line) var(--site-pad-page);
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  ul {
+    display: flex;
+    gap: var(--site-pad-page);
+    padding: 0;
+    list-style: none;
+  }
+
+  .anchor {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .anchor {
+      display: block;
+    }
+  }
+</style>

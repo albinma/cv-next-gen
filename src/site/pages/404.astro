@@ -1,0 +1,20 @@
+---
+// A real 404 page, with a link home.
+import Page from "../layouts/Page.astro";
+import { loadCareerData } from "../../lib/career-data/load.ts";
+
+const { profile } = loadCareerData();
+---
+
+<Page
+  title={`Page not found: ${profile.name}`}
+  description="There is no page at this address."
+  preview="/preview.png"
+  profile={profile}
+>
+  <h1>Page not found</h1>
+  <p>There is no page at this address.</p>
+  <p>
+    <a href="/">Go to the main page</a>
+  </p>
+</Page>

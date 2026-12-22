@@ -1,0 +1,54 @@
+---
+// The contact footer of every page: the Public Contact Channel, then one
+// line that links the repo (docs/SPEC.md sections 3 and 10).
+import { repoReadmeUrl } from "../config.ts";
+import type { Profile } from "../../lib/career-data/load.ts";
+
+interface Props {
+  profile: Profile;
+}
+
+const { contact } = Astro.props.profile;
+---
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <ul>
+    <li>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </li>
+    <li>
+      <a href={contact.github}>GitHub</a>
+    </li>
+    <li>
+      <a href={contact.linkedin}>LinkedIn</a>
+    </li>
+  </ul>
+  <p class="repo">
+    How this site is built: <a href={repoReadmeUrl}>the repo's README</a>.
+  </p>
+</footer>
+
+<style>
+  footer {
+    max-width: var(--site-measure);
+    margin: 0 auto;
+    padding: var(--site-gap-section) var(--site-pad-page);
+    border-top: var(--site-border) solid var(--color-rule);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--site-pad-page);
+    padding: 0;
+    margin-top: var(--site-gap-line);
+    list-style: none;
+  }
+
+  .repo {
+    margin-top: var(--site-gap-entry);
+    color: var(--color-muted);
+    font-size: var(--site-size-small);
+  }
+</style>

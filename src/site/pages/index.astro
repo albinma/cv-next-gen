@@ -1,0 +1,146 @@
+---
+// The main page (docs/SPEC.md section 3): hero, featured Case Study cards,
+// Work, Projects, Skills, Education. The contact footer is in the layout.
+import CaseStudyCard from "../components/CaseStudyCard.astro";
+import PositionEntry from "../components/PositionEntry.astro";
+import ProjectEntry from "../components/ProjectEntry.astro";
+import Page from "../layouts/Page.astro";
+import { loadSite } from "../case-studies.ts";
+import { collapseCutoff } from "../config.ts";
+import {
+  atAGlance,
+  formatPeriod,
+  sideProjects,
+  skillGroups,
+  workView,
+} from "../../lib/site/view.ts";
+
+const { data, caseStudies } = await loadSite();
+const { profile } = data;
+const featured = caseStudies.map(({ project }) => project.id);
+---
+
+<Page
+  title={`${profile.name}: ${profile.headline}`}
+  description={profile.summary}
+  path="/"
+  preview="/preview.png"
+  profile={profile}
+>
+  <section class="hero">
+    <h1>{profile.name}</h1>
+    <p class="headline">{profile.headline}</p>
+    <p>{profile.summary}</p>
+  </section>
+
+  {caseStudies.length > 0 && (
+    <section id="case-studies">
+      <h2>Case Studies</h2>
+      <ul class="cards">
+        {caseStudies.map(({ project }) => (
+          <CaseStudyCard glance={atAGlance(data, project)} />
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section id="work">
+    <h2>Work</h2>
+    {workView(data, collapseCutoff).map(({ employer, positions }) => (
+      <section class="employer" id={employer.id}>
+        <h3>
+          <a href={employer.url}>{employer.name}</a>
+        </h3>
+        <p class="muted">{employer.description}</p>
+        {positions.map((view) => (
+          <PositionEntry data={data} view={view} caseStudies={featured} />
+        ))}
+      </section>
+    ))}
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    {sideProjects(data).map((project) => (
+      <ProjectEntry
+        data={data}
+        project={project}
+        level={3}
+        hasCaseStudy={featured.includes(project.id)}
+      />
+    ))}
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      {skillGroups(data).map((group) => (
+        <>
+          <dt>{group.name}</dt>
+          <dd>{group.skills.map((skill) => skill.name).join(", ")}</dd>
+        </>
+      ))}
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    {data.education.map((entry) => (
+      <article id={entry.id}>
+        <h3>{entry.programme}</h3>
+        <p>{entry.institution}</p>
+        <p class="muted">{formatPeriod(entry.start, entry.end)}</p>
+      </article>
+    ))}
+  </section>
+</Page>
+
+<style>
+  section + section {
+    margin-top: var(--site-gap-section);
+  }
+
+  .headline {
+    font-size: var(--site-size-heading);
+  }
+
+  .hero p + p {
+    margin-top: var(--site-gap-line);
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--site-pad-page);
+    padding: 0;
+    margin-top: var(--site-gap-entry);
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  section.employer {
+    margin-top: var(--site-gap-entry);
+  }
+
+  .muted {
+    color: var(--color-muted);
+    font-size: var(--site-size-small);
+  }
+
+  dl {
+    margin-top: var(--site-gap-entry);
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd + dt,
+  article {
+    margin-top: var(--site-gap-line);
+  }
+</style>

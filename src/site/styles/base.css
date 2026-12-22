@@ -1,0 +1,82 @@
+/* The few rules that are not a component's own. Every colour, size and space
+   is a token: src/site/styles/tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* An anchor lands below the pinned header. */
+  scroll-padding-top: var(--site-scroll-offset);
+  scroll-behavior: smooth;
+}
+
+/* Motion is the exception, and a visitor who asks for less gets none. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--site-size-body);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--site-size-title);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--site-size-heading);
+}
+
+h3,
+h4,
+h5 {
+  font-size: var(--site-size-body);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--site-focus) solid var(--color-text);
+  outline-offset: var(--site-focus);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}

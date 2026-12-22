@@ -1,0 +1,8 @@
+{
+  "$description": "The byte budgets of docs/SPEC.md section 14, in bytes, measured on the build output. Text (HTML, CSS, JavaScript, SVG) is measured gzip compressed, and fonts and images by file size. The limits are spec values: raising one is the owner's merge.",
+  "scriptPerPage": 10000,
+  "cssPerPage": 30000,
+  "fontsTotal": 150000,
+  "image": 200000,
+  "mainPageTotal": 500000
+}

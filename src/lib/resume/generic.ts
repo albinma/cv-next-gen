@@ -13,14 +13,9 @@ import {
   loadGenericResumeSelection,
   type ResolvedResume,
 } from "../career-data/load.ts";
+import { siteUrl } from "../../site/config.ts";
 import { commitTime, renderPages, renderPdf, root } from "./render.ts";
 import { resolveGenericResume } from "./resolve.ts";
-
-/**
- * The canonical address of the public site (docs/SPEC.md section 18). The
- * site's own config takes this over when the site exists.
- */
-export const siteUrl = "https://albinma.com";
 
 /** Where `pnpm resume` writes. dist/ is never committed. */
 export const genericResumeFile = path.join(root, "dist", "resume.pdf");

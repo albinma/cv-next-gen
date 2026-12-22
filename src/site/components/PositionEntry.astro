@@ -1,0 +1,97 @@
+---
+// One Position. A current or recent one shows everything. An older one
+// collapses to its title and dates behind a native disclosure element, with
+// no JavaScript, and everything is in the served HTML either way.
+import AchievementList from "./AchievementList.astro";
+import ProjectEntry from "./ProjectEntry.astro";
+import SkillTags from "./SkillTags.astro";
+import type { CareerData } from "../../lib/career-data/load.ts";
+import {
+  formatPeriod,
+  formatPlace,
+  skillsOf,
+  type PositionView,
+} from "../../lib/site/view.ts";
+
+interface Props {
+  data: CareerData;
+  view: PositionView;
+  /** The identifiers of the Projects that have a Case Study. */
+  caseStudies: string[];
+}
+
+const { data, view, caseStudies } = Astro.props;
+const { position, collapsed, projects } = view;
+const arrangements = {
+  "on-site": "On-site",
+  hybrid: "Hybrid",
+  remote: "Remote",
+};
+const facts = [
+  formatPlace(position.location),
+  position.workArrangement && arrangements[position.workArrangement],
+  position.employmentType !== "permanent" && position.employmentType,
+].filter((fact) => typeof fact === "string");
+---
+
+<article id={position.id}>
+  {collapsed ? (
+    <details>
+      <summary>
+        <h4>{position.title}</h4>
+        <span class="period">{formatPeriod(position.start, position.end)}</span>
+      </summary>
+      <p class="facts">{facts.join(", ")}</p>
+      <SkillTags skills={skillsOf(data, position.skills)} />
+      <AchievementList achievements={position.achievements} />
+      {projects.map((project) => (
+        <ProjectEntry
+          data={data}
+          project={project}
+          level={5}
+          hasCaseStudy={caseStudies.includes(project.id)}
+        />
+      ))}
+    </details>
+  ) : (
+    <>
+      <h4>{position.title}</h4>
+      <p class="period">{formatPeriod(position.start, position.end)}</p>
+      <p class="facts">{facts.join(", ")}</p>
+      <SkillTags skills={skillsOf(data, position.skills)} />
+      <AchievementList achievements={position.achievements} />
+      {projects.map((project) => (
+        <ProjectEntry
+          data={data}
+          project={project}
+          level={5}
+          hasCaseStudy={caseStudies.includes(project.id)}
+        />
+      ))}
+    </>
+  )}
+</article>
+
+<style>
+  article {
+    margin-top: var(--site-gap-entry);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary h4 {
+    display: inline;
+  }
+
+  .period,
+  .facts {
+    color: var(--color-muted);
+    font-size: var(--site-size-small);
+  }
+
+  summary .period {
+    margin-left: var(--site-gap-line);
+  }
+</style>
