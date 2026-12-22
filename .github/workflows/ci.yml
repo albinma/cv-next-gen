@@ -37,13 +37,14 @@ jobs:
             test,
             skills,
             private,
+            career,
             arbitre,
             zizmor,
             commits,
           ]
     steps:
       # The whole history, so that the commits step can see every commit that
-      # is not on main.
+      # is not on main, and the career step the identifier ledger on main.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0

@@ -1,0 +1,14 @@
+# Fixture Career Data. Every entry here is made up, and the real content
+# replaces all of it: docs/SPEC.md section 20, slice 9.
+name: Fixture Person
+headline: Placeholder engineer who exists only to exercise the schema
+summary: >-
+  Fixture Person is not real. This summary stands in for the real one and
+  claims 9 years of imaginary work at companies that never existed.
+location:
+  city: Faketown
+  country: Nowhereland
+contact:
+  email: hello@example.com
+  github: https://github.com/example
+  linkedin: https://www.linkedin.com/in/example

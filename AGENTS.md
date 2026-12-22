@@ -22,6 +22,10 @@ Everything must run on native Windows, Linux and macOS: no shell in package scri
 
 Nothing under `private/` is ever committed, and no value from the contact file appears in a tracked file. Two guards in the pre-commit hook enforce this, and CI repeats the first. Never bypass them with `--no-verify`. Work that reads `private/` runs in the main checkout: a worktree does not have it. See `docs/agents/private-material.md`.
 
+## Career Data
+
+Career Data is YAML under `data/career/`, read only through the typed loader. Before adding, removing or reordering an entry, or changing a schema in `data/schemas/`: identifiers are permanent and recorded in a ledger. See `docs/agents/career-data.md`.
+
 ## Agent skills
 
 ### Issue tracker

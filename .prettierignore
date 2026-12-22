@@ -6,3 +6,6 @@ pnpm-lock.yaml
 
 # Prose is not reformatted: padding a table rewrites every row of it.
 *.md
+
+# A fixture that is broken YAML on purpose.
+checks/career-data/fixtures/yaml/

@@ -1,0 +1,10 @@
+- id: rust
+  name: Rust
+  category: language
+- id: sql
+  name: SQL
+  category: data
+  aliases: [Structured Query Language]
+- id: new-lead
+  name: Leading
+  category: practice

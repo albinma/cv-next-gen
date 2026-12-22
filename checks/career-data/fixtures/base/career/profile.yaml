@@ -1,0 +1,10 @@
+name: Base Fixture
+headline: The smallest valid Career Data
+summary: Every failing fixture is this folder with one thing changed.
+location:
+  city: Testville
+  country: Nowhereland
+contact:
+  email: base@example.com
+  github: https://github.com/example
+  linkedin: https://www.linkedin.com/in/example

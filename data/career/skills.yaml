@@ -1,0 +1,27 @@
+# Fixture Career Data: made up. The categories are the fixed list in
+# data/schemas/career-data.schema.json.
+- id: typescript
+  name: TypeScript
+  category: language
+  aliases: [TS]
+- id: go
+  name: Go
+  category: language
+  aliases: [Golang]
+- id: astro
+  name: Astro
+  category: framework
+- id: postgres
+  name: PostgreSQL
+  category: data
+  aliases: [Postgres]
+- id: kubernetes
+  name: Kubernetes
+  category: infrastructure
+  aliases: [K8s]
+- id: agent-orchestration
+  name: Agent orchestration
+  category: ai
+- id: system-design
+  name: System design
+  category: practice

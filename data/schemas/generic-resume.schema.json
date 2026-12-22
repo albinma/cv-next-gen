@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GenericResumeSelection",
+  "description": "The file data/generic-resume.yaml: the Generic Resume Selection. It is data, not Career Data: docs/SPEC.md section 2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["positions"],
+  "properties": {
+    "positions": {
+      "description": "Listed in the computed order of Career Data, newest first.",
+      "type": "array",
+      "items": {
+        "title": "SelectedPosition",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "achievements"],
+        "properties": {
+          "id": {
+            "description": "A Position identifier.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "achievements": {
+            "description": "Achievement identifiers, in the order the resume shows them.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
