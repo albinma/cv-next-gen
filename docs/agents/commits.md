@@ -38,8 +38,9 @@ Branch names are not checked and need not match the type.
 
 ## How it is enforced
 
-- `scripts/lint-commit-msg.sh` holds the rules. It checks one message from a file or from stdin.
-- `.githooks/commit-msg` runs it on every local commit. Turn it on once per clone with `git config core.hooksPath .githooks`. Worktrees share the clone's config, so they need no setup, but a branch only has the hook once it contains this file: rebase older branches onto `main`.
-- `.github/workflows/conventional-commits.yml` runs it on the title and on every commit of each pull request. This check is the real gate. The hook only gives a faster answer.
+- `commitlint.config.js` holds the rules, and [commitlint](https://commitlint.js.org) checks a message against them. One rule is the repo's own: only the first letter of the subject must be lowercase. `checks/commit-message/commitlint.test.ts` pins the rules with examples of each.
+- `lefthook.yml` runs commitlint on every local commit, on Windows, Linux and macOS alike. `pnpm install` installs the hook through the root `prepare` script, so a new clone needs no other setup. Worktrees share the clone's hooks, but a branch only has the hook once it contains `lefthook.yml`: rebase older branches onto `main`.
+- A clone made before lefthook must unset `core.hooksPath` once. See `docs/RUNBOOK.md`.
+- `.github/workflows/conventional-commits.yml` runs commitlint on the title and on every commit of each pull request. This check is the real gate. The hook only gives a faster answer.
 
-To check a message by hand: `echo "docs: fix a typo" | scripts/lint-commit-msg.sh -`
+To check a message by hand: `echo "docs: fix a typo" | pnpm exec commitlint`

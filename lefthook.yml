@@ -1,0 +1,7 @@
+# The git hooks. `pnpm install` installs them through the root `prepare`
+# script. See docs/SPEC.md section 12.
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}

@@ -16,4 +16,3 @@ This is a guideline. CI runs on Linux only and proves nothing about the other tw
 ## Known gaps
 
 - **Resume bytes on Windows are untested.** Typst output was confirmed byte-identical on macOS and Linux only (ADR 0005). The committed snapshots are regenerated and compared on Linux in CI. A render that differs on Windows is this gap, not a bug in the change being made: say so in the pull request and let CI decide.
-- **The commit message hook is a POSIX shell script.** `.githooks/commit-msg` and `scripts/lint-commit-msg.sh` run on Windows through the `sh` that Git for Windows ships. Both are replaced by lefthook and commitlint when the scaffold lands.
