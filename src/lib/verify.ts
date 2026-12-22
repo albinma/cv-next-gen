@@ -1,0 +1,55 @@
+// Everything the aggregate check runs, locally: `pnpm verify`.
+//
+// Each step is a pnpm command, started without a shell so that it runs the
+// same on Windows, Linux and macOS. Every step runs, even after one fails,
+// so one run reports everything that is wrong.
+
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import process from "node:process";
+
+export interface Step {
+  name: string;
+  /** The arguments given to pnpm. */
+  pnpm: string[];
+}
+
+export const steps: Step[] = [
+  { name: "lint", pnpm: ["run", "lint"] },
+  { name: "format", pnpm: ["exec", "prettier", "--check", "."] },
+  { name: "typecheck", pnpm: ["run", "typecheck"] },
+  { name: "test", pnpm: ["run", "test"] },
+];
+
+/** Run every step and return the names of the ones that failed. */
+export function runSteps(all: Step[], run: (step: Step) => boolean): string[] {
+  return all.filter((step) => !run(step)).map((step) => step.name);
+}
+
+// pnpm sets npm_execpath to its own entry point when it runs a package
+// script. That is a JavaScript file or a binary, depending on how pnpm was
+// installed. Starting it directly avoids the pnpm.cmd shim, which Windows
+// cannot start without a shell.
+function pnpm(args: string[]): boolean {
+  const entry = process.env.npm_execpath;
+  if (entry === undefined) {
+    throw new Error("Run this through pnpm: pnpm verify");
+  }
+  const isScript = [".js", ".cjs", ".mjs"].includes(path.extname(entry));
+  const result = isScript
+    ? spawnSync(process.execPath, [entry, ...args], { stdio: "inherit" })
+    : spawnSync(entry, args, { stdio: "inherit" });
+  return result.status === 0;
+}
+
+if (import.meta.main) {
+  const failed = runSteps(steps, (step) => {
+    console.log(`\n> ${step.name}`);
+    return pnpm(step.pnpm);
+  });
+  if (failed.length > 0) {
+    console.error(`\nverify failed: ${failed.join(", ")}`);
+    process.exit(1);
+  }
+  console.log("\nverify passed");
+}
