@@ -467,7 +467,7 @@ Why: [Build determinism: time, content security policy and fonts](https://github
 ### Toolchain
 
 - **pnpm**, one package, no workspace.
-- **`mise.toml` is the one pin file.** It pins Node, pnpm, Typst, actionlint and zizmor, and is used on the owner's machine and in CI through the mise action pinned by commit. `packageManager` in `package.json` is a mirror only if pnpm needs it.
+- **`mise.toml` is the one pin file.** It pins Node, pnpm, Typst, arbitre and zizmor, and is used on the owner's machine and in CI through the mise action pinned by commit. `packageManager` in `package.json` is a mirror only if pnpm needs it.
 - **Node 26, pinned exactly.** Scripts are TypeScript files run directly by Node's built-in type stripping, with `erasableSyntaxOnly` set in `tsconfig.json`. No `tsx`, no `ts-node`, no compile step for scripts, no Bun.
 - **Lint and format**: ESLint (flat configuration, typescript-eslint, eslint-plugin-astro) and Prettier with the Astro plugin. Types: `astro check`. Not Biome.
 - **Tests**: Vitest and Playwright (Chromium only).
@@ -619,7 +619,7 @@ No component unit tests, no coverage threshold and no browser matrix.
 
 ### Everything that feeds the aggregate check
 
-1. **Lint and types**: ESLint, Prettier, `astro check`, the raw colour and size value lint, the clock lint, commitlint, and the workflow lint (actionlint and zizmor).
+1. **Lint and types**: ESLint, Prettier, `astro check`, the raw colour and size value lint, the clock lint, commitlint, and the workflow lint (arbitre and zizmor).
 2. **Unit tests**, including:
    - the Tailoring check fixtures, with the rule that a rule with no failing fixture fails;
    - the Application commands against a fake private directory;

@@ -65,7 +65,9 @@ function check() {
         .readFileSync(path.join(source, file))
         .equals(fs.readFileSync(path.join(copy, file)))
     ) {
-      problems.push(`.claude/skills/${file} differs from .agents/skills/${file}`);
+      problems.push(
+        `.claude/skills/${file} differs from .agents/skills/${file}`,
+      );
     }
   }
   for (const file of have) {
@@ -76,7 +78,9 @@ function check() {
 
   for (const file of git(["ls-files", "-z"]).split("\0")) {
     if (forbidden.has(path.posix.basename(file))) {
-      problems.push(`${file} is committed: it stops its agent reading AGENTS.md`);
+      problems.push(
+        `${file} is committed: it stops its agent reading AGENTS.md`,
+      );
     }
   }
 
@@ -100,7 +104,9 @@ function findUpstreamSkill(checkout, name) {
     );
   });
   if (matches.length !== 1) {
-    throw new Error(`expected one upstream skill named ${name}, found ${matches.length}`);
+    throw new Error(
+      `expected one upstream skill named ${name}, found ${matches.length}`,
+    );
   }
   return path.join(checkout, "skills", path.dirname(matches[0]));
 }
@@ -136,12 +142,17 @@ function update() {
   } finally {
     fs.rmSync(checkout, { recursive: true, force: true });
   }
-  console.log(`Vendored ${upstream.skills.length} skills at v${upstream.version} (${upstream.commit})`);
+  console.log(
+    `Vendored ${upstream.skills.length} skills at v${upstream.version} (${upstream.commit})`,
+  );
   mirror();
 }
 
 const mode = process.argv[2];
-if (process.argv.length > 3 || ![undefined, "--check", "--update"].includes(mode)) {
+if (
+  process.argv.length > 3 ||
+  ![undefined, "--check", "--update"].includes(mode)
+) {
   console.error("usage: node scripts/sync-skills.mjs [--check | --update]");
   process.exit(2);
 }

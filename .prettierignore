@@ -1,0 +1,8 @@
+# Vendored skills are never edited here, and .claude/skills/ is their copy.
+.agents/skills/
+.claude/skills/
+
+pnpm-lock.yaml
+
+# Prose is not reformatted: padding a table rewrites every row of it.
+*.md

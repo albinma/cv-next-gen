@@ -1,0 +1,27 @@
+# cv-next-gen
+
+The source of the next [albinma.com](https://albinma.com): the public site, the resume rendering and the local Tailoring workflow. `docs/SPEC.md` is what it is built from.
+
+## Setup
+
+The toolchain is pinned in `mise.toml`. With [mise](https://mise.jdx.dev) installed:
+
+```
+mise install
+pnpm install
+pnpm verify
+```
+
+Every command is a package script, so `pnpm <name>` is the whole interface.
+
+| Command | What it does |
+| --- | --- |
+| `pnpm lint` | ESLint |
+| `pnpm format` | Prettier, writing the changes |
+| `pnpm typecheck` | `astro check` |
+| `pnpm test` | The unit tests |
+| `pnpm verify` | Everything the aggregate check runs, locally |
+
+## Licence
+
+The code is MIT. The content (everything under `data/`, and any image of the owner's work) is all rights reserved, and each font keeps its upstream licence. See `LICENSE`.

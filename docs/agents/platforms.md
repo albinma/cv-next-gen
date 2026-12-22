@@ -6,7 +6,7 @@ This is a guideline. CI runs on Linux only and proves nothing about the other tw
 
 ## The rules
 
-- **Every command is a package script backed by Node.** No package script calls `sh`, `bash` or a Unix tool such as `rm`, `cp` or `grep`. Until `package.json` exists, a script is run as `node scripts/<name>.mjs`.
+- **Every command is a package script backed by Node.** No package script calls `sh`, `bash` or a Unix tool such as `rm`, `cp` or `grep`. A script is a TypeScript file that Node runs directly, with no flag and no compile step. `scripts/sync-skills.mjs` is older than `package.json` and is still run as `node scripts/sync-skills.mjs`.
 - **Build paths with `node:path`.** Never join path parts with `/` or `\` by hand, and never compare two paths as plain strings.
 - **No symlinks.** A Windows clone without developer mode turns a symlink into a text file. Copy the file and check the copy, as `scripts/sync-skills.mjs` does.
 - **Line endings are LF everywhere.** `.gitattributes` sets this, so a check that compares bytes gives the same answer on every platform.
