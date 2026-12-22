@@ -45,8 +45,13 @@ describe("selectSteps", () => {
 describe("steps", () => {
   it("are exactly the jobs of the CI workflow", () => {
     const file = path.join(root, ".github", "workflows", "ci.yml");
-    const matrix = /^ +step: \[(.+)\]$/m.exec(fs.readFileSync(file, "utf8"));
-    const jobs = matrix?.[1]?.split(",").map((name) => name.trim());
+    const matrix = /^ +step:\s*\[([^\]]+)\]/m.exec(
+      fs.readFileSync(file, "utf8"),
+    );
+    const jobs = matrix?.[1]
+      ?.split(",")
+      .map((name) => name.trim())
+      .filter((name) => name !== "");
     expect(jobs).toEqual(steps.map((step) => step.name));
   });
 

@@ -1,6 +1,14 @@
 # The git hooks. `pnpm install` installs them through the root `prepare`
 # script. See docs/SPEC.md section 12.
 
+# The two leak guards of docs/SPEC.md section 7. Nothing else runs on commit.
+pre-commit:
+  jobs:
+    - name: private paths
+      run: node checks/private-material/tracked.ts
+    - name: contact details
+      run: node checks/private-material/staged.ts
+
 commit-msg:
   jobs:
     - name: commitlint
