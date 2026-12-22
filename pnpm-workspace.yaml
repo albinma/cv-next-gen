@@ -1,0 +1,7 @@
+# pnpm reads its settings from this file. There is still one package and no
+# workspace.
+
+# lefthook's install script only runs `lefthook install`, which the root
+# `prepare` script already does.
+allowBuilds:
+  lefthook: false

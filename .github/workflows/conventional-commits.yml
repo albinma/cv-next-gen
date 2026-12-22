@@ -7,9 +7,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   conventional-commits:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -17,23 +22,22 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       # The title and the SHAs reach the shell through the environment, never
       # through inline expressions, so their text cannot run as script.
       - name: Lint the pull request title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | scripts/lint-commit-msg.sh -
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint
 
       - name: Lint every commit in the pull request
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          status=0
-          for sha in $(git rev-list "$BASE_SHA..$HEAD_SHA"); do
-            if ! git log -1 --format=%B "$sha" | scripts/lint-commit-msg.sh -; then
-              echo "::error::Commit $sha has a bad message"
-              status=1
-            fi
-          done
-          exit "$status"
+        run: pnpm exec commitlint --from "$BASE_SHA" --to "$HEAD_SHA"
