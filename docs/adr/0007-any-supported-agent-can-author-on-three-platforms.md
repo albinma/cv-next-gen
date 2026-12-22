@@ -10,7 +10,7 @@ The repo was set up around Claude Code alone: `CLAUDE.md` held the rules, skills
 
 Skills live in `.agents/skills/`, one flat folder per skill. Codex, Gemini CLI and Cursor read that folder. Claude Code reads only `.claude/skills/`, so a script mirrors the folder there as committed files and a check fails when the copy differs.
 
-The six upstream skills the workflow uses are vendored, unchanged, from `mattpocock/skills` at one pinned version: `grilling`, `grill-with-docs`, `wayfinder`, `domain-modeling`, `research` and `prototype`. This reverses the spec's "not vendored". A plugin install is a per-user, per-agent step, and a repo that needs one before its own workflow runs is not agent-agnostic.
+Every engineering and productivity skill of `mattpocock/skills` is vendored, unchanged, at one pinned version: 27 skills, named in `.agents/skills/UPSTREAM.json`. This reverses the spec's "not vendored". A plugin install is a per-user, per-agent step, and a repo that needs one before its own workflow runs is not agent-agnostic.
 
 A plugin may still be a dependency when it exists for both Claude Code and Codex. Today that is the Figma plugin only.
 
@@ -20,7 +20,7 @@ The reviewer of ADR 0001 stays Claude Code only. Its protected paths now read: `
 
 - **Keep `CLAUDE.md` as a one-line import of `AGENTS.md`**: the documented way to serve older Claude Code versions. Rejected as unneeded: the owner's version reads `AGENTS.md` directly, and the reviewer's version is pinned.
 - **Symlinks from `.claude/skills/` into `.agents/skills/`**: rejected. A Windows clone without developer mode turns a symlink into a text file.
-- **Vendor all 27 skills of the upstream plugin**: rejected. Only three are used, and they call three more.
+- **Vendor only the skills in use**: the first version of this decision, which vendored six (three planning skills and the three they call). Rejected a day later, when the build needed its ticket and implementation skills too. A hand-picked subset has to be traced for dependencies again each time one is added, and an agent other than Claude Code has no other way to get the rest.
 - **Declare the upstream skills as a plugin for each agent**: rejected. Gemini CLI has no managed install for them, and no agent installs a plugin because a repo names it.
 - **A reviewer per agent vendor**: rejected. One reviewer on the owner's existing subscription keeps the running cost near zero, and the review must not depend on which agent wrote the change.
 - **Declare Figma as a plain MCP server in four configuration files**: rejected in favour of the plugin, which brings the skills that writing to a Figma file requires.
