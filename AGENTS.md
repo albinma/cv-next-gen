@@ -12,7 +12,7 @@ No agent runs `gh pr merge` or applies the `review-overridden` label, whatever i
 
 This file is the one instruction file for every Supported Agent (Claude Code, Codex, Gemini CLI, Cursor). Never add a `CLAUDE.md` or a `GEMINI.md`: either one makes its agent stop reading this file.
 
-Skills live in `.agents/skills/`. `.claude/skills/` is a generated copy: never edit it, run `node scripts/sync-skills.mjs` after any change to a skill. The six vendored skills are never edited here at all. See `docs/agents/skills.md`.
+Skills live in `.agents/skills/`. `.claude/skills/` is a generated copy: never edit it, run `node scripts/sync-skills.mjs` after any change to a skill. The vendored skills (listed in `.agents/skills/UPSTREAM.json`) are never edited here at all. See `docs/agents/skills.md`.
 
 ## Platforms
 

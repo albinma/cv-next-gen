@@ -33,12 +33,14 @@ To add or change a skill written for this repo: edit it under `.agents/skills/<n
 
 ## Vendored skills
 
-Six skills are copied unchanged from [mattpocock/skills](https://github.com/mattpocock/skills), under its MIT licence: `grilling`, `grill-with-docs`, `wayfinder`, `domain-modeling`, `research` and `prototype`. The first three are the ones the workflow uses, and they call the other three.
+Every engineering and productivity skill of [mattpocock/skills](https://github.com/mattpocock/skills) is copied unchanged, under its MIT licence: 27 skills, named in `.agents/skills/UPSTREAM.json`. Upstream's other folders (`misc`, `in-progress`, `deprecated`) are left out.
 
 - `.agents/skills/UPSTREAM.json` records the source, the version and the commit. `.agents/skills/UPSTREAM-LICENSE` is the upstream licence.
 - **Never edit a vendored skill.** Repo-specific behaviour goes in `AGENTS.md` or in `docs/agents/`.
 - They say "call the Skill tool", which is Claude Code's wording. In another agent, read it as "use the skill of that name".
-- To update: set `version` in `UPSTREAM.json` to an upstream release, run `node scripts/sync-skills.mjs --update`, read the diff, and open one pull request. To vendor another upstream skill, add its name to `skills` and do the same.
+- Two of them carry a POSIX shell template (`wizard`, `diagnosing-bugs`). Those are upstream's files, not repo scripts, and on Windows they need the `sh` that Git for Windows ships.
+- `setup-matt-pocock-skills` has already been run here: its output is `docs/agents/`. Do not run it again.
+- To update: set `version` in `UPSTREAM.json` to an upstream release, run `node scripts/sync-skills.mjs --update`, read the diff, and open one pull request. To add or drop an upstream skill, edit `skills` and do the same.
 
 ## Plugins
 
