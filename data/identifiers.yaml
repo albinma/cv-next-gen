@@ -2,31 +2,92 @@
 # removed or changed. When an entry leaves Career Data, its line gains
 # `retired: true` and the identifier is never used again.
 #
-# The epoch is "fixtures" while Career Data is made up. The real content
-# starts the ledger again under a new epoch: docs/RUNBOOK.md.
-epoch: fixtures
+# The epoch is "real": the owner's Career Data. It replaced the fixtures once
+# and never changes again: docs/RUNBOOK.md.
+epoch: real
 identifiers:
-  - { id: acme-rockets, kind: employer }
-  - { id: acme-rockets-engineer, kind: position }
-  - { id: acme-order-pipeline, kind: achievement }
-  - { id: acme-on-call-handbook, kind: achievement }
-  - { id: acme-rockets-staff-engineer, kind: position }
-  - { id: acme-launch-latency, kind: achievement }
-  - { id: acme-agent-review, kind: achievement }
-  - { id: globex-widgets, kind: employer }
-  - { id: globex-widgets-contractor, kind: position }
-  - { id: globex-billing-migration, kind: achievement }
-  - { id: globex-widgets-co-op, kind: position }
-  - { id: rocket-telemetry, kind: project }
-  - { id: telemetry-ingest-rate, kind: achievement }
-  - { id: telemetry-dashboard, kind: achievement }
-  - { id: paper-plane-simulator, kind: project }
-  - { id: paper-plane-downloads, kind: achievement }
+  - { id: hallcon, kind: employer }
+  - { id: hallcon-senior-software-engineer, kind: position }
+  - { id: hallcon-rabbitmq-rollout, kind: achievement }
+  - { id: hallcon-ci-cd-pipelines, kind: achievement }
+  - { id: hallcon-software-engineer, kind: position }
+  - { id: hallcon-b2b-order-system, kind: achievement }
+  - { id: hallcon-route-detection, kind: achievement }
+  - { id: hallcon-enterprise-management-system, kind: achievement }
+  - { id: hallcon-resource-optimization, kind: achievement }
+  - { id: inovex, kind: employer }
+  - { id: inovex-qa-engineer, kind: position }
+  - { id: inovex-system-testing, kind: achievement }
+  - { id: questrade, kind: employer }
+  - { id: questrade-principal-software-engineer, kind: position }
+  - { id: questrade-onboarding-foundation, kind: achievement }
+  - { id: questrade-card-designs, kind: achievement }
+  - { id: questrade-security-review, kind: achievement }
+  - { id: questrade-release-approach, kind: achievement }
+  - { id: questrade-go-live, kind: achievement }
+  - { id: soti, kind: employer }
+  - { id: soti-software-engineer, kind: position }
+  - { id: soti-api-documentation, kind: achievement }
+  - { id: soti-production-escalations, kind: achievement }
+  - { id: soti-legacy-monolith, kind: achievement }
+  - { id: touchbistro, kind: employer }
+  - { id: touchbistro-engineering-team-lead, kind: position }
+  - { id: touchbistro-online-ordering-cloud-pos, kind: achievement }
+  - { id: touchbistro-doordash-order-controls, kind: achievement }
+  - { id: touchbistro-doordash-order-acceptance, kind: achievement }
+  - { id: touchbistro-crm-guest-profiles, kind: achievement }
+  - { id: touchbistro-integrations-team-practices, kind: achievement }
+  - { id: touchbistro-dotnet-upgrade, kind: achievement }
+  - { id: touchbistro-mentoring, kind: achievement }
+  - { id: touchbistro-senior-software-engineer, kind: position }
+  - { id: touchbistro-reservations-modernization, kind: achievement }
+  - { id: touchbistro-sql-server-savings, kind: achievement }
+  - { id: touchbistro-cloud-reservations-integration, kind: achievement }
+  - { id: touchbistro-reservations-ci-cd, kind: achievement }
+  - { id: touchbistro-sql-server-containers, kind: achievement }
+  - { id: touchbistro-outage-runbook, kind: achievement }
+  - { id: wrenchpad, kind: project }
+  - { id: wrenchpad-app-store-release, kind: achievement }
+  - { id: wrenchpad-specs-and-pull-requests, kind: achievement }
+  - { id: wrenchpad-automated-tests, kind: achievement }
+  - { id: wrenchpad-usage-accounting, kind: achievement }
+  - { id: wrenchpad-no-staging, kind: achievement }
+  - { id: cashbucket, kind: project }
+  - { id: cashbucket-sign-in-and-checkout, kind: achievement }
+  - { id: sparkles-nft, kind: project }
+  - { id: sparkles-nft-marketplace-backend, kind: achievement }
+  - { id: traversel, kind: project }
+  - { id: traversel-ticketing-integrations, kind: achievement }
   - { id: typescript, kind: skill }
-  - { id: go, kind: skill }
-  - { id: astro, kind: skill }
-  - { id: postgres, kind: skill }
-  - { id: kubernetes, kind: skill }
-  - { id: agent-orchestration, kind: skill }
+  - { id: javascript, kind: skill }
+  - { id: csharp, kind: skill }
+  - { id: sql, kind: skill }
+  - { id: dotnet, kind: skill }
+  - { id: aspnet-core, kind: skill }
+  - { id: nodejs, kind: skill }
+  - { id: express, kind: skill }
+  - { id: react, kind: skill }
+  - { id: nextjs, kind: skill }
+  - { id: react-native, kind: skill }
+  - { id: angular, kind: skill }
+  - { id: postgresql, kind: skill }
+  - { id: sql-server, kind: skill }
+  - { id: redis, kind: skill }
+  - { id: kafka, kind: skill }
+  - { id: rabbitmq, kind: skill }
+  - { id: aws, kind: skill }
+  - { id: docker, kind: skill }
+  - { id: github-actions, kind: skill }
+  - { id: circleci, kind: skill }
+  - { id: azure-devops, kind: skill }
+  - { id: terraform, kind: skill }
+  - { id: datadog, kind: skill }
+  - { id: agent-harness-engineering, kind: skill }
+  - { id: context-engineering, kind: skill }
+  - { id: spec-driven-development, kind: skill }
+  - { id: multi-agent-orchestration, kind: skill }
+  - { id: llm-integration, kind: skill }
   - { id: system-design, kind: skill }
-  - { id: imaginary-university-bsc, kind: education }
+  - { id: ci-cd, kind: skill }
+  - { id: legacy-modernization, kind: skill }
+  - { id: technical-leadership, kind: skill }

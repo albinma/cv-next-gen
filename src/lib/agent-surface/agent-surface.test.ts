@@ -160,6 +160,13 @@ describe("llmsFullTxt", () => {
   it("has no Case Studies section when there is no Case Study", () => {
     expect(llmsFullTxt(surface())).not.toContain("## Case Studies");
   });
+
+  it("has an Education section only when there is an Education entry", () => {
+    expect(text).toContain("## Education");
+    const input = surface();
+    const none = { ...input, data: { ...input.data, education: [] } };
+    expect(llmsFullTxt(none)).not.toContain("## Education");
+  });
 });
 
 describe("llmsTxt", () => {

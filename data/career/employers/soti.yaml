@@ -1,0 +1,30 @@
+id: soti
+name: SOTI
+description: Enterprise mobility management software.
+url: https://soti.net
+positions:
+  - id: soti-software-engineer
+    title: Software Engineer
+    start: 2020-03
+    end: 2021-09
+    location:
+      city: Mississauga
+      country: Canada
+    employmentType: permanent
+    skills:
+      - csharp
+      - dotnet
+      - aspnet-core
+      - angular
+      - typescript
+      - sql-server
+      - azure-devops
+      - docker
+    achievements:
+      - id: soti-api-documentation
+        sentence: "Led the overhaul of the automated API documentation architecture, fixing security issues and contributing to the product's ISO 27001 certification."
+      - id: soti-production-escalations
+        sentence: "Resolved escalated production issues for large enterprise customers."
+      - id: soti-legacy-monolith
+        sentence: "Maintained legacy systems in a monolith more than 15 years old."
+        metrics: ["more than 15 years"]

@@ -7,6 +7,7 @@ import ContactFooter from "../components/ContactFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { siteUrl } from "../config.ts";
 import type { Profile } from "../../lib/career-data/load.ts";
+import type { SectionAnchor } from "../../lib/site/view.ts";
 
 interface Props {
   title: string;
@@ -16,9 +17,11 @@ interface Props {
   /** The address of the page's preview image. */
   preview: string;
   profile: Profile;
+  /** The sections the pinned header links. */
+  anchors: SectionAnchor[];
 }
 
-const { title, description, path, preview, profile } = Astro.props;
+const { title, description, path, preview, profile, anchors } = Astro.props;
 const canonical = path === undefined ? undefined : new URL(path, siteUrl).href;
 ---
 
@@ -43,7 +46,7 @@ const canonical = path === undefined ? undefined : new URL(path, siteUrl).href;
     <slot name="head" />
   </head>
   <body>
-    <SiteHeader name={profile.name} />
+    <SiteHeader name={profile.name} anchors={anchors} />
     <main>
       <slot />
     </main>

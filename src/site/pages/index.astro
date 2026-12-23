@@ -1,6 +1,7 @@
 ---
 // The main page (docs/SPEC.md section 3): hero, featured Case Study cards,
-// Work, Projects, Skills, Education. The contact footer is in the layout.
+// Work, Projects, Skills, and Education when there is any. The contact footer
+// is in the layout.
 import CaseStudyCard from "../components/CaseStudyCard.astro";
 import PositionEntry from "../components/PositionEntry.astro";
 import ProjectEntry from "../components/ProjectEntry.astro";
@@ -14,6 +15,7 @@ import {
 import {
   atAGlance,
   formatPeriod,
+  sectionAnchors,
   sideProjects,
   skillGroups,
   workView,
@@ -31,6 +33,7 @@ const featured = caseStudies.map(({ project }) => project.id);
   path="/"
   preview="/preview.png"
   profile={profile}
+  anchors={sectionAnchors(data)}
 >
   <Fragment slot="head">
     <link
@@ -106,16 +109,18 @@ const featured = caseStudies.map(({ project }) => project.id);
     </dl>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    {data.education.map((entry) => (
-      <article id={entry.id}>
-        <h3>{entry.programme}</h3>
-        <p>{entry.institution}</p>
-        <p class="muted">{formatPeriod(entry.start, entry.end)}</p>
-      </article>
-    ))}
-  </section>
+  {data.education.length > 0 && (
+    <section id="education">
+      <h2>Education</h2>
+      {data.education.map((entry) => (
+        <article id={entry.id}>
+          <h3>{entry.programme}</h3>
+          <p>{entry.institution}</p>
+          <p class="muted">{formatPeriod(entry.start, entry.end)}</p>
+        </article>
+      ))}
+    </section>
+  )}
 </Page>
 
 <style>

@@ -1,0 +1,16 @@
+id: inovex
+name: Inovex
+description: Custom software and data solutions provider.
+url: https://inovex.ca
+positions:
+  - id: inovex-qa-engineer
+    title: QA Engineer
+    start: 2011-01
+    end: 2011-05
+    location:
+      city: Oakville
+      country: Canada
+    employmentType: co-op
+    achievements:
+      - id: inovex-system-testing
+        sentence: "Tested an energy and environmental management system for a municipal client, triaging defects with developers and writing user guides."

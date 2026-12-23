@@ -1,0 +1,11 @@
+# Client work through the owner's own company. No Position, so a side project.
+id: sparkles-nft
+name: Sparkles NFT
+description: Client work on an NFT marketplace on the Flare Network.
+url: https://www.sparklesnft.com
+start: 2022-04
+end: 2022-09
+skills: [nodejs, javascript, postgresql, aws, docker]
+achievements:
+  - id: sparkles-nft-marketplace-backend
+    sentence: "Built the marketplace's backend API, a blockchain data ingestion engine on Graph Node, Node.js and PostgreSQL, and wallet-based sign-in."

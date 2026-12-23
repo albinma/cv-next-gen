@@ -1,0 +1,28 @@
+id: questrade
+name: Questrade Financial Group
+description: Canadian online brokerage and financial services group.
+url: https://www.questrade.com
+positions:
+  - id: questrade-principal-software-engineer
+    title: Principal Software Engineer
+    start: 2026-06
+    location:
+      city: Toronto
+      country: Canada
+    employmentType: permanent
+    workArrangement: hybrid
+    skills: [csharp, dotnet, typescript, system-design, technical-leadership]
+    achievements:
+      - id: questrade-onboarding-foundation
+        sentence: "Built the foundation of account onboarding for Questrade's everyday banking product: a transactional outbox for account and waitlist events, account and card creation through the core banking platform, and an eligibility re-check on submit."
+      - id: questrade-card-designs
+        sentence: "Designed card webhooks, card replacement and the split of cards into their own backend-for-frontend and system API, each as a design doc with work items the team could start on right away."
+      - id: questrade-security-review
+        sentence: "Ran the team's side of the pre-production security review, turned every finding into tracked work, and kept personal data out of logs across 4 services."
+        metrics: ["4 services"]
+      - id: questrade-release-approach
+        sentence: "Defined the branching and release approach for 8 repositories and an append-only rule for database migrations, both adopted by the team."
+        metrics: ["8 repositories"]
+      - id: questrade-go-live
+        sentence: "Ran daily standups, drove the go-live path through release scope, QA sign-off and the UAT freeze, and reviewed around 100 merge requests."
+        metrics: ["around 100 merge requests"]

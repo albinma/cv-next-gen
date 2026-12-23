@@ -8,6 +8,7 @@ import {
   formatPlace,
   isCollapsed,
   nextCaseStudy,
+  sectionAnchors,
   sideProjects,
   skillGroups,
   skillsOf,
@@ -178,6 +179,36 @@ describe("sideProjects", () => {
     expect(sideProjects(data).map((project) => project.id)).toEqual([
       "side-project",
     ]);
+  });
+});
+
+describe("sectionAnchors", () => {
+  const labels = (input: CareerData) =>
+    sectionAnchors(input).map((anchor) => anchor.label);
+
+  it("links every section of the main page, in page order", () => {
+    const withEducation: CareerData = {
+      ...data,
+      education: [
+        {
+          id: "a-school",
+          institution: "A School",
+          programme: "A Programme",
+          start: "2011-09",
+        },
+      ],
+    };
+    expect(sectionAnchors(withEducation)).toEqual([
+      { href: "/#work", label: "Work" },
+      { href: "/#projects", label: "Projects" },
+      { href: "/#skills", label: "Skills" },
+      { href: "/#education", label: "Education" },
+      { href: "/#contact", label: "Contact" },
+    ]);
+  });
+
+  it("leaves Education out when there is no Education entry", () => {
+    expect(labels(data)).toEqual(["Work", "Projects", "Skills", "Contact"]);
   });
 });
 

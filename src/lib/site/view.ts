@@ -129,6 +129,29 @@ export function workView(data: CareerData, cutoff: string): EmployerView[] {
   }));
 }
 
+/** One link of the pinned header: a section of the main page. */
+export interface SectionAnchor {
+  href: string;
+  label: string;
+}
+
+/**
+ * The sections the pinned header links, in page order. Education is left
+ * out when Career Data has no Education entry: the page has no such section
+ * then, and a link to it would land nowhere.
+ */
+export function sectionAnchors(data: CareerData): SectionAnchor[] {
+  return [
+    { href: "/#work", label: "Work" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/#skills", label: "Skills" },
+    ...(data.education.length === 0
+      ? []
+      : [{ href: "/#education", label: "Education" }]),
+    { href: "/#contact", label: "Contact" },
+  ];
+}
+
 /** The Projects section: the Projects done under no Position. */
 export function sideProjects(data: CareerData): Project[] {
   return data.projects.filter((project) => project.position === undefined);

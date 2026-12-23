@@ -1,14 +1,15 @@
-# Fixture Career Data. Every entry here is made up, and the real content
-# replaces all of it: docs/SPEC.md section 20, slice 9.
-name: Fixture Person
-headline: Placeholder engineer who exists only to exercise the schema
+# The Profile: docs/SPEC.md section 2.
+name: Albin Ma
+headline: Principal Software Engineer
 summary: >-
-  Fixture Person is not real. This summary stands in for the real one and
-  claims 9 years of imaginary work at companies that never existed.
+  Principal software engineer who takes systems from whiteboard to production
+  and keeps them healthy after. I modernize legacy platforms without downtime,
+  design the hard parts so a team can build them, and raise the engineering
+  bar around me. Currently building everyday banking at Questrade.
 location:
-  city: Faketown
-  country: Nowhereland
+  city: Toronto
+  country: Canada
 contact:
-  email: hello@example.com
-  github: https://github.com/example
-  linkedin: https://www.linkedin.com/in/example
+  email: hello@albinma.com
+  github: https://github.com/albinma
+  linkedin: https://www.linkedin.com/in/albinma

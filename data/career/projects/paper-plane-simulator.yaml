@@ -1,9 +1,0 @@
-# Fixture Career Data: made up. No Position, so a side project.
-id: paper-plane-simulator
-name: Paper Plane Simulator (fixture)
-description: A made-up side project that simulates paper planes
-skills: [astro]
-achievements:
-  - id: paper-plane-downloads
-    sentence: Reached 1,500 downloads in the first month.
-    metrics: ["1,500 downloads"]

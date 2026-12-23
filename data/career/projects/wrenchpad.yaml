@@ -1,0 +1,39 @@
+# No Position, so a side project.
+id: wrenchpad
+name: Wrench Pad
+description: A maintenance log for people who work on their own cars, with a public page for every build.
+url: https://wrenchpad.app
+start: 2026-06
+skills:
+  - typescript
+  - react-native
+  - nextjs
+  - react
+  - csharp
+  - dotnet
+  - aspnet-core
+  - postgresql
+  - terraform
+  - github-actions
+  - agent-harness-engineering
+  - context-engineering
+  - spec-driven-development
+  - multi-agent-orchestration
+  - llm-integration
+  - system-design
+achievements:
+  - id: wrenchpad-app-store-release
+    sentence: "Shipped Wrench Pad to the App Store as a solo developer in 35 days of build: a mobile app, a .NET API and worker, a public web site and an admin app."
+    metrics: ["35 days"]
+  - id: wrenchpad-specs-and-pull-requests
+    sentence: "Wrote 73 specs and 39 architecture decision records with coding agents and merged 683 pull requests against them."
+    metrics:
+      ["73 specs", "39 architecture decision records", "683 pull requests"]
+  - id: wrenchpad-automated-tests
+    sentence: "Backed the app with more than 5,000 automated tests and nightly agent QA on device simulators."
+    metrics: ["more than 5,000 automated tests"]
+  - id: wrenchpad-usage-accounting
+    sentence: "Charged every agent turn to a tracked issue and required a cost estimate before work started, with actual usage landing at about half of estimates."
+    metrics: ["about half"]
+  - id: wrenchpad-no-staging
+    sentence: "Ran production with no staging environment by shipping every schema and API change in two compatible steps, enforced by an API compatibility gate."

@@ -17,7 +17,7 @@ One title held at one Employer for one continuous date range. A promotion starts
 _Avoid_: Role (that word is kept for what an Application applies to), job, title
 
 **Project**:
-A distinct piece of work with its own name and outcome. It is done either under one Position or independently as a side project. Paid work under a title is a Position, never a Project.
+A distinct piece of work with its own name and outcome. It is done either under one Position or independently as a side project. Paid work under a title is a Position, never a Project. Client work the owner delivered through their own company, with no title held, is a Project.
 _Avoid_: Side project (as a separate kind), contract, initiative
 
 **Achievement**:
