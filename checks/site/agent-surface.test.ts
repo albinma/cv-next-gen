@@ -388,6 +388,8 @@ describe("shows", () => {
     expect(shows(shown, "Nowhereland, Remote")).toBe(true);
     expect(shows(shown, "Faketown, Remote")).toBe(false);
     expect(shows(shown, "Made it 40%")).toBe(false);
+    // Never the run-together text of a container.
+    expect(shows(shown, "hello@example.comGitHubLinkedIn")).toBe(false);
   });
 
   it("takes a label and its value apart", () => {

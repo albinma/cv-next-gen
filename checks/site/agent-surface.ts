@@ -67,7 +67,31 @@ export interface Shown {
   addresses: Set<string>;
 }
 
-const unseen = ["html", "head", "body", "title", "script", "style", "meta"];
+// Not one thing a visitor reads: what is never shown, and the containers,
+// whose text is that of everything inside them run together.
+const unseen = [
+  "html",
+  "head",
+  "body",
+  "title",
+  "script",
+  "style",
+  "meta",
+  "header",
+  "main",
+  "footer",
+  "nav",
+  "section",
+  "article",
+  "aside",
+  "div",
+  "ul",
+  "ol",
+  "dl",
+  "details",
+  "figure",
+  "svg",
+];
 
 const pagesOf = (site: Site) =>
   [...site]
