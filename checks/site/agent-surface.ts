@@ -17,7 +17,7 @@
 
 import type { CareerData } from "../../src/lib/career-data/load.ts";
 import { jsonResumeErrors } from "../../src/lib/agent-surface/json-resume-schema.ts";
-import { formatMonth } from "../../src/lib/site/view.ts";
+import { formatPeriod } from "../../src/lib/site/view.ts";
 import {
   llmsFullPath,
   llmsPath,
@@ -448,14 +448,29 @@ export function agentSurfaceFindings(
       if (Array.isArray(node)) {
         node.forEach((item, index) => walk(item, key, `${at}[${index}]`));
       } else if (isObject(node)) {
+        const { startDate, endDate } = node;
+        const dated = typeof startDate === "string";
+        if (dated) {
+          // The two dates of an entry are one period, written as a page
+          // writes it, so that an entry cannot borrow another's month.
+          const month = /^\d{4}-\d{2}$/;
+          const end = typeof endDate === "string" ? endDate : undefined;
+          const period =
+            month.test(startDate) && (end === undefined || month.test(end))
+              ? formatPeriod(startDate, end)
+              : `${startDate} to ${String(endDate)}`;
+          if (![...shown.texts].some((text) => text.includes(period))) {
+            add(file, `${at} holds dates that no page shows: "${period}"`);
+          }
+        }
         for (const [name, item] of Object.entries(node)) {
+          if (dated && (name === "startDate" || name === "endDate")) continue;
           walk(item, name, at === "" ? name : `${at}.${name}`);
         }
       } else if (typeof node === "string" && key !== "$schema") {
         const ok =
           key === "startDate" || key === "endDate"
-            ? /^\d{4}-\d{2}$/.test(node) &&
-              [...shown.texts].some((text) => text.includes(formatMonth(node)))
+            ? false
             : key === "email"
               ? shown.addresses.has(`mailto:${node}`)
               : /^https?:\/\//.test(node)

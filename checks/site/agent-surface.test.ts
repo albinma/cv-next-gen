@@ -213,7 +213,7 @@ describe("agentSurfaceFindings", () => {
       find(
         edit(
           "index.html",
-          /<script[^>]*>[^<]*<\/script>/,
+          jsonLd(profilePageJsonLd(surface)),
           '<script type="application/ld+json">{</script>',
         ),
       ),
@@ -311,7 +311,19 @@ describe("agentSurfaceFindings", () => {
         edit("resume.json", '"startDate": "2022-01"', '"startDate": "2021-01"'),
       ),
     ).toEqual([
-      'resume.json: work[0].startDate holds what no page shows: "2021-01"',
+      'resume.json: work[0] holds dates that no page shows: "Jan 2021 to Present"',
+    ]);
+    // Each month is on a page, but no page shows the two as one period.
+    expect(
+      find(
+        edit(
+          "resume.json",
+          '"startDate": "2022-01"',
+          '"startDate": "2022-01", "endDate": "2015-06"',
+        ),
+      ),
+    ).toEqual([
+      'resume.json: work[0] holds dates that no page shows: "Jan 2022 to Jun 2015"',
     ]);
     expect(
       find(edit("resume.json", "hello@example.com", "other@example.com")),
@@ -481,7 +493,7 @@ describe("scanFindings", () => {
 
 describe("holdsPhoneNumber", () => {
   it("knows a phone number from a date and a quantity", () => {
-    for (const number of ["555-0143", "202.555.0143", "+44 20 7946 0958"]) {
+    for (const number of ["555-0143", "202.555.0143", "+1 202 555 0143"]) {
       expect(holdsPhoneNumber(`Call ${number} today`)).toBe(true);
     }
     for (const text of [
