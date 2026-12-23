@@ -8,6 +8,7 @@ What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` sec
 
 `.github/workflows/review.yml` only works once these exist. Each is made by hand:
 
+- **An Actions policy named `review`** (Settings, Actions, Policies). GitHub blocks `pull_request_target` on a public repository unless a policy allows it, and a blocked workflow fails at startup with no job. The policy is active, targets the one workflow path `.github/workflows/review.yml`, and under "Restrict events" allows only `pull_request_target`. Any other workflow that uses the trigger needs its path added.
 - **An environment named `review`**, with its deployment branches restricted to `main`. The workflow runs on `pull_request_target`, which runs on `main`, so the restriction holds for every pull request.
 - **A secret named `CLAUDE_CODE_OAUTH_TOKEN` in that environment**: the reviewer's subscription token. Make it with `claude setup-token` on the owner's machine. It lasts one year. It was made on 2026-12-22 and expires on 2027-12-22. To rotate it, run `claude setup-token` again and replace the secret's value.
 - **A label named `review-overridden`**. Only the owner applies it.
