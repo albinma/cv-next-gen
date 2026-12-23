@@ -2,7 +2,7 @@
 
 No agent and no person merges an eligible pull request. A policy decides which pull requests are eligible, and GitHub auto-merge merges them once `CI` and `Review` pass. `docs/SPEC.md` section 15 and ADR 0001 are the decision.
 
-**Auto-merge is switched off.** Until the owner switches it on, the workflow only reports what it would decide, and the owner merges everything by hand.
+**Auto-merge is switched on.** An eligible pull request merges by itself once `CI` and `Review` pass. Every other pull request waits for the owner, and nobody else merges it.
 
 ## The parts
 

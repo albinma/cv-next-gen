@@ -35,7 +35,7 @@ env:
   # THE SWITCH. "off": the decision is worked out and reported, and nothing
   # is changed. "on": auto-merge is enabled on an eligible pull request and
   # disabled on any other. Only the owner changes this line.
-  AUTO_MERGE: "off"
+  AUTO_MERGE: "on"
 
 jobs:
   decide:

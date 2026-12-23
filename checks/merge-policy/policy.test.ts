@@ -404,8 +404,8 @@ describe("the workflow", () => {
   const workflow = read(".github", "workflows", "auto-merge.yml");
   const code = workflow.replace(/#.*$/gm, "");
 
-  it("ships switched off", () => {
-    expect(code).toMatch(/^ {2}AUTO_MERGE: "off"$/m);
+  it("is switched on, in one place", () => {
+    expect(code).toMatch(/^ {2}AUTO_MERGE: "on"$/m);
     expect(code.match(/AUTO_MERGE/g)).toHaveLength(1);
   });
 
