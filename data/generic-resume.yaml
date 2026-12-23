@@ -2,23 +2,53 @@
 # which Achievements under each, in order. Positions are listed in the
 # computed order of Career Data, newest first. docs/SPEC.md section 2.
 positions:
-  - id: acme-rockets-staff-engineer
+  - id: questrade-principal-software-engineer
     achievements:
-      - acme-launch-latency
-      # Owned by a Project done under this Position.
-      - telemetry-ingest-rate
-      - acme-agent-review
-  - id: acme-rockets-engineer
+      - questrade-onboarding-foundation
+      - questrade-card-designs
+      - questrade-security-review
+      - questrade-release-approach
+      - questrade-go-live
+  - id: touchbistro-engineering-team-lead
     achievements:
-      - acme-order-pipeline
-  - id: globex-widgets-contractor
+      - touchbistro-online-ordering-cloud-pos
+      - touchbistro-doordash-order-controls
+      - touchbistro-doordash-order-acceptance
+      - touchbistro-crm-guest-profiles
+      - touchbistro-integrations-team-practices
+  - id: touchbistro-senior-software-engineer
     achievements:
-      - globex-billing-migration
+      - touchbistro-reservations-modernization
+      - touchbistro-sql-server-savings
+      - touchbistro-cloud-reservations-integration
+      - touchbistro-reservations-ci-cd
+  - id: soti-software-engineer
+    achievements:
+      - soti-api-documentation
+      - soti-production-escalations
+  - id: hallcon-senior-software-engineer
+    achievements:
+      - hallcon-rabbitmq-rollout
+      - hallcon-ci-cd-pipelines
+  - id: hallcon-software-engineer
+    achievements:
+      - hallcon-b2b-order-system
+      - hallcon-route-detection
+      - hallcon-enterprise-management-system
 # The Skills the Generic Resume shows, grouped by category when rendered.
 skills:
   - typescript
-  - go
-  - postgres
-  - kubernetes
-  - agent-orchestration
+  - csharp
+  - sql
+  - dotnet
+  - nodejs
+  - react
+  - postgresql
+  - sql-server
+  - rabbitmq
+  - aws
+  - docker
+  - agent-harness-engineering
+  - spec-driven-development
   - system-design
+  - technical-leadership

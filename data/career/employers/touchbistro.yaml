@@ -1,0 +1,83 @@
+id: touchbistro
+name: TouchBistro
+description: Restaurant management platform covering point of sale, online ordering, reservations and payments.
+url: https://www.touchbistro.com
+positions:
+  # A promotion starts a new Position at the same Employer.
+  - id: touchbistro-engineering-team-lead
+    title: Engineering Team Lead
+    start: 2024-03
+    end: 2026-06
+    location:
+      city: Toronto
+      country: Canada
+    employmentType: permanent
+    workArrangement: remote
+    skills:
+      - typescript
+      - nodejs
+      - express
+      - postgresql
+      - redis
+      - kafka
+      - aws
+      - csharp
+      - dotnet
+      - system-design
+      - technical-leadership
+    achievements:
+      - id: touchbistro-online-ordering-cloud-pos
+        sentence: "Wrote the proposal that makes Online Ordering the first production user of the new cloud POS order service, with no frontend changes and instant rollback per venue, and demoed the integration."
+      - id: touchbistro-doordash-order-controls
+        sentence: "Designed online order adjustments and built order pausing with pause and unpause permissions for the DoorDash Marketplace integration."
+      - id: touchbistro-doordash-order-acceptance
+        sentence: "Fixed duplicate and racing DoorDash order acceptance with idempotency and advisory locks, shipped behind feature flags."
+      - id: touchbistro-crm-guest-profiles
+        sentence: "Designed guest profile creation and update for a new CRM, replacing a legacy architecture spread across several identity and loyalty systems."
+      - id: touchbistro-integrations-team-practices
+        sentence: "Set up the Partners and Integrations team's practices: onboarding docs, a weekly support rotation and code standards that the team still runs on."
+      - id: touchbistro-dotnet-upgrade
+        sentence: "Led a tech-debt sprint that moved the reservations services from .NET 6 to .NET 8."
+      - id: touchbistro-mentoring
+        sentence: "Mentored engineers across the organization and interviewed candidates for technical depth and fit."
+  - id: touchbistro-senior-software-engineer
+    title: Senior Software Engineer
+    start: 2021-10
+    end: 2024-02
+    location:
+      city: Toronto
+      country: Canada
+    employmentType: permanent
+    workArrangement: remote
+    skills:
+      - csharp
+      - dotnet
+      - aspnet-core
+      - sql-server
+      - sql
+      - nodejs
+      - react
+      - nextjs
+      - typescript
+      - javascript
+      - docker
+      - circleci
+      - github-actions
+      - datadog
+      - aws
+      - ci-cd
+      - legacy-modernization
+    achievements:
+      - id: touchbistro-reservations-modernization
+        sentence: "Led the modernization of the legacy reservations platform from .NET Framework to .NET Core, Node.js and React with zero downtime for customers."
+      - id: touchbistro-sql-server-savings
+        sentence: "Cut SQL Server operating costs by over 50%, more than $100,000 per year, by fixing long-standing query and index bottlenecks."
+        metrics: ["over 50%", "more than $100,000 per year"]
+      - id: touchbistro-cloud-reservations-integration
+        sentence: "Connected the cloud platform to legacy reservations: venue data sync, Okta sign-in for staff and the resource-owner auth flow."
+      - id: touchbistro-reservations-ci-cd
+        sentence: "Built CI/CD for the reservations services, with package publishing on GitHub Packages and structured logging to Datadog."
+      - id: touchbistro-sql-server-containers
+        sentence: "Proved the legacy SQL Server databases could run locally in Docker and planned the move to Linux containers in CI."
+      - id: touchbistro-outage-runbook
+        sentence: "Wrote the production deployment plan and the database outage recovery runbook, covering the Reserve with Google integration."

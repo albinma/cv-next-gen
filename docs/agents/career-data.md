@@ -1,6 +1,6 @@
 # Career Data
 
-Career Data (see `GLOSSARY.md`) is YAML under `data/career/`, validated by the JSON Schemas in `data/schemas/`. `docs/SPEC.md` section 2 is the decision. Until the real content lands, every entry is a fixture and obviously fake.
+Career Data (see `GLOSSARY.md`) is YAML under `data/career/`, validated by the JSON Schemas in `data/schemas/`. `docs/SPEC.md` section 2 is the decision. It is the owner's real career: the truth of every claim is the owner's, and a change to it never auto-merges.
 
 ## Files
 
@@ -8,7 +8,7 @@ Career Data (see `GLOSSARY.md`) is YAML under `data/career/`, validated by the J
 | --- | --- |
 | `data/career/profile.yaml` | the Profile |
 | `data/career/skills.yaml` | every Skill |
-| `data/career/education.yaml` | every Education entry |
+| `data/career/education.yaml` | every Education entry. An empty list is valid: the site and the resume then leave the section out |
 | `data/career/employers/<identifier>.yaml` | one Employer, with its Positions and their Achievements nested |
 | `data/career/projects/<identifier>.yaml` | one Project, with its Achievements nested |
 | `data/career/projects.yaml` | the Project identifiers, in the order Projects are shown |
@@ -46,7 +46,7 @@ Every Employer, Position, Project, Achievement, Skill and Education entry has an
 
 An identifier is never renamed. To the check a rename is a retired line plus a new one, and that is how it must be written if the owner asks for it.
 
-The `epoch` field is the owner's. Changing it starts the ledger again, and it changes once: when the real content replaces the fixtures (`docs/RUNBOOK.md`).
+The `epoch` field is the owner's. It changed once, from `fixtures` to `real`, when the real content replaced the fixtures (`docs/RUNBOOK.md`), and it never changes again.
 
 ## Metrics
 

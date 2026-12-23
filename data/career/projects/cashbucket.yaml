@@ -1,0 +1,9 @@
+# Client work through the owner's own company. No Position, so a side project.
+id: cashbucket
+name: CashBucket
+description: Client work on a cloud financial modelling platform for business owners.
+url: https://getcashbucket.com
+skills: [csharp, dotnet]
+achievements:
+  - id: cashbucket-sign-in-and-checkout
+    sentence: "Integrated Auth0 sign-in and Stripe checkout into a Blazor app, creating accounts automatically from Stripe webhooks."

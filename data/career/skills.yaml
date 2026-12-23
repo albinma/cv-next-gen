@@ -1,27 +1,110 @@
-# Fixture Career Data: made up. The categories are the fixed list in
-# data/schemas/career-data.schema.json.
+# Every Skill, as a controlled vocabulary. The categories are the fixed list
+# in data/schemas/career-data.schema.json.
 - id: typescript
   name: TypeScript
   category: language
   aliases: [TS]
-- id: go
-  name: Go
+- id: javascript
+  name: JavaScript
   category: language
-  aliases: [Golang]
-- id: astro
-  name: Astro
+  aliases: [JS]
+- id: csharp
+  name: C#
+  category: language
+- id: sql
+  name: SQL
+  category: language
+- id: dotnet
+  name: .NET
   category: framework
-- id: postgres
+  aliases: [.NET Core, .NET Framework]
+- id: aspnet-core
+  name: ASP.NET Core
+  category: framework
+  aliases: [ASP.NET]
+- id: nodejs
+  name: Node.js
+  category: framework
+  aliases: [Node, NodeJS]
+- id: express
+  name: Express
+  category: framework
+- id: react
+  name: React
+  category: framework
+- id: nextjs
+  name: Next.js
+  category: framework
+  aliases: [NextJS]
+- id: react-native
+  name: React Native
+  category: framework
+- id: angular
+  name: Angular
+  category: framework
+  aliases: [AngularJS]
+- id: postgresql
   name: PostgreSQL
   category: data
   aliases: [Postgres]
-- id: kubernetes
-  name: Kubernetes
+- id: sql-server
+  name: SQL Server
+  category: data
+  aliases: [MSSQL, Microsoft SQL Server]
+- id: redis
+  name: Redis
+  category: data
+- id: kafka
+  name: Kafka
+  category: data
+- id: rabbitmq
+  name: RabbitMQ
+  category: data
+- id: aws
+  name: AWS
   category: infrastructure
-  aliases: [K8s]
-- id: agent-orchestration
-  name: Agent orchestration
+- id: docker
+  name: Docker
+  category: infrastructure
+- id: github-actions
+  name: GitHub Actions
+  category: infrastructure
+- id: circleci
+  name: CircleCI
+  category: infrastructure
+- id: azure-devops
+  name: Azure DevOps
+  category: infrastructure
+- id: terraform
+  name: Terraform
+  category: infrastructure
+- id: datadog
+  name: Datadog
+  category: infrastructure
+- id: agent-harness-engineering
+  name: Agent harness engineering
+  category: ai
+- id: context-engineering
+  name: Context engineering
+  category: ai
+- id: spec-driven-development
+  name: Spec-driven development
+  category: ai
+- id: multi-agent-orchestration
+  name: Multi-agent orchestration
+  category: ai
+- id: llm-integration
+  name: LLM integration
   category: ai
 - id: system-design
   name: System design
+  category: practice
+- id: ci-cd
+  name: CI/CD
+  category: practice
+- id: legacy-modernization
+  name: Legacy modernization
+  category: practice
+- id: technical-leadership
+  name: Technical leadership
   category: practice

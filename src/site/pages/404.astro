@@ -2,8 +2,10 @@
 // A real 404 page, with a link home.
 import Page from "../layouts/Page.astro";
 import { loadCareerData } from "../../lib/career-data/load.ts";
+import { sectionAnchors } from "../../lib/site/view.ts";
 
-const { profile } = loadCareerData();
+const data = loadCareerData();
+const { profile } = data;
 ---
 
 <Page
@@ -11,6 +13,7 @@ const { profile } = loadCareerData();
   description="There is no page at this address."
   preview="/preview.png"
   profile={profile}
+  anchors={sectionAnchors(data)}
 >
   <h1>Page not found</h1>
   <p>There is no page at this address.</p>

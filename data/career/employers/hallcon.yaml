@@ -1,0 +1,49 @@
+id: hallcon
+name: Hallcon Corporation
+description: Transportation services provider for rail and public transit.
+url: https://www.hallcon.com
+positions:
+  # A promotion starts a new Position at the same Employer.
+  - id: hallcon-senior-software-engineer
+    title: Senior Software Engineer
+    start: 2018-08
+    end: 2020-03
+    location:
+      city: Toronto
+      country: Canada
+    employmentType: permanent
+    skills:
+      - csharp
+      - dotnet
+      - aspnet-core
+      - rabbitmq
+      - redis
+      - sql-server
+      - azure-devops
+      - ci-cd
+    achievements:
+      - id: hallcon-rabbitmq-rollout
+        sentence: "Rolled out RabbitMQ across production services, covering cluster failover, monitoring, the application framework and team training."
+      - id: hallcon-ci-cd-pipelines
+        sentence: "Set the CI/CD roadmap and built the pipelines in Azure DevOps for existing and new projects."
+  - id: hallcon-software-engineer
+    title: Software Engineer
+    start: 2013-05
+    end: 2018-08
+    location:
+      city: Toronto
+      country: Canada
+    employmentType: permanent
+    skills:
+      [csharp, dotnet, javascript, angular, sql-server, sql, system-design]
+    achievements:
+      - id: hallcon-b2b-order-system
+        sentence: "Designed the B2B order system that processes over 75% of the company's order volume, built for high availability."
+        metrics: ["over 75%"]
+      - id: hallcon-route-detection
+        sentence: "Wrote the algorithm that detects travelled vehicle routes from GPS breadcrumbs, closes trip orders and bills them, improving closing and payroll efficiency by over 60%."
+        metrics: ["over 60%"]
+      - id: hallcon-enterprise-management-system
+        sentence: "Built a custom enterprise management system from whiteboard to production, across architecture, requirements, web front end and back end."
+      - id: hallcon-resource-optimization
+        sentence: "Built the resource optimization engine that selects the best available resource for railroad work."

@@ -1,0 +1,10 @@
+# Client work through the owner's own company. No Position, so a side project.
+id: traversel
+name: Traversel
+description: Client work on a travel and experiences distribution platform.
+start: 2019-11
+end: 2021-04
+skills: [csharp, dotnet, nodejs, sql-server, azure-devops, docker]
+achievements:
+  - id: traversel-ticketing-integrations
+    sentence: "Built B2B integrations with ticketing providers for a travel startup and took the product to launch."

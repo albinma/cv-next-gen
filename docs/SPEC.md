@@ -67,7 +67,7 @@ Career Data is an own schema, held as YAML under `data/career/`, public, and val
 
 - There are no kinds for certifications, awards, publications, volunteering or languages, no self-rated skill levels and no team size field.
 - An Achievement belongs to exactly one Position or one Project. A claim that fits both lives on the Project. Achievements are not tagged with Skills.
-- Paid work under a title is a Position, never a Project. A promotion starts a new Position at the same Employer.
+- Paid work under a title is a Position, never a Project. Client work the owner delivered through their own company, with no title held, is a Project. A promotion starts a new Position at the same Employer.
 - One canonical wording per Achievement. There is no alternate wordings field.
 
 ### Identifiers
@@ -127,7 +127,7 @@ Every page has its own title, description, preview image and a canonical link on
 3. **Work**: Employers and Positions, newest first.
 4. **Projects**: side projects only, as cards (name, one-line description, Skills, Achievements, link if any).
 5. **Skills**: one compact grouped list. Skills also show as tags on Positions and Projects. No levels.
-6. **Education**.
+6. **Education**, when Career Data has an Education entry. With none, the section and its header link are left out.
 7. **Contact footer**, using the Public Contact Channel.
 
 - A pinned header carries the section anchors and the Generic Resume PDF. On small screens it collapses to the name plus the resume link. Case Study pages use the same header.

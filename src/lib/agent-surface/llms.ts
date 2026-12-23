@@ -165,7 +165,7 @@ export function llmsFullTxt(surface: Surface): string {
           `- ${group.name}: ${group.skills.map((skill) => skill.name).join(", ")}`,
       )
       .join("\n"),
-    "## Education",
+    ...(data.education.length === 0 ? [] : ["## Education"]),
     ...data.education.flatMap((entry) => [
       `### ${entry.programme}`,
       entry.institution,

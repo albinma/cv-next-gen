@@ -11,7 +11,11 @@ import {
   articleJsonLd,
   serializeJsonLd,
 } from "../../../../lib/agent-surface/json-ld.ts";
-import { atAGlance, nextCaseStudy } from "../../../../lib/site/view.ts";
+import {
+  atAGlance,
+  nextCaseStudy,
+  sectionAnchors,
+} from "../../../../lib/site/view.ts";
 
 export const getStaticPaths = (async () => {
   const { data, caseStudies } = await loadSite();
@@ -45,6 +49,7 @@ if (study === undefined) throw new Error(`No Case Study of ${project.id}`);
   path={path}
   preview={caseStudyPreviewPath(project.id)}
   profile={data.profile}
+  anchors={sectionAnchors(data)}
 >
   <script
     slot="head"
