@@ -173,6 +173,14 @@ async function list<T>(url: string): Promise<T[]> {
   }
 }
 
+/**
+ * Whether a value is the full name of a commit: 40 hex digits in a SHA-1
+ * repository, 64 in a SHA-256 one. This repository is SHA-256.
+ */
+export function isCommit(value: string): boolean {
+  return /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(value);
+}
+
 /** Hand a value to the steps that follow. */
 function output(name: string, value: string): void {
   const file = process.env.GITHUB_OUTPUT;
@@ -185,7 +193,7 @@ if (import.meta.main) {
   const [command, file] = process.argv.slice(2);
   const repo = need("GITHUB_REPOSITORY");
   const sha = need("HEAD_SHA");
-  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("HEAD_SHA is not a commit");
+  if (!isCommit(sha)) throw new Error("HEAD_SHA is not a commit");
 
   if (command === "find") {
     const number = pickPullRequest(
