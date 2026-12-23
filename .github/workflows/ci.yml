@@ -10,6 +10,9 @@ on:
     types: [opened, edited, reopened, synchronize]
   push:
     branches: [main]
+  # By hand, for the repository settings check: a setting changes without a
+  # commit, so nothing else would run it.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -42,6 +45,7 @@ jobs:
             values,
             site,
             browser,
+            settings,
             arbitre,
             zizmor,
             commits,
@@ -62,11 +66,14 @@ jobs:
       - name: Run the step
         env:
           STEP: ${{ matrix.step }}
+          # Read-only, and only for the settings step: GitHub refuses
+          # requests without a token when too many come from one address.
+          # It has a name of its own: a tool that finds GH_TOKEN uses it.
+          SETTINGS_TOKEN: ${{ matrix.step == 'settings' && github.token || '' }}
         run: pnpm verify "$STEP"
 
   # The one part `pnpm verify` cannot run: a pull request title only exists
-  # on GitHub. The job keeps this name because the ruleset on main requires a
-  # check called "conventional-commits" until it requires "CI".
+  # on GitHub. The ruleset on main requires "CI" below, not this job.
   conventional-commits:
     runs-on: ubuntu-latest
     timeout-minutes: 10

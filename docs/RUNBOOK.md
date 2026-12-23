@@ -8,11 +8,47 @@ What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` sec
 
 `.github/workflows/review.yml` only works once these exist. Each is made by hand:
 
-- **An Actions policy named `review`** (Settings, Actions, Policies). GitHub blocks `pull_request_target` on a public repository unless a policy allows it, and a blocked workflow fails at startup with no job. The policy is active, targets the one workflow path `.github/workflows/review.yml`, and under "Restrict events" allows only `pull_request_target`. Any other workflow that uses the trigger needs its path added.
+- **An Actions policy named `review`** (Settings, Actions, Policies). GitHub blocks `pull_request_target` on a public repository unless a policy allows it, and a blocked workflow fails at startup with no job. The policy is active, targets the one workflow path `.github/workflows/review.yml`, and under "Restrict events" allows only `pull_request_target`. It also targets `.github/workflows/auto-merge.yml`, which uses the same trigger. Any other workflow that does needs its path added.
 - **An environment named `review`**, with its deployment branches restricted to `main`. The workflow runs on `pull_request_target`, which runs on `main`, so the restriction holds for every pull request.
 - **A secret named `CLAUDE_CODE_OAUTH_TOKEN` in that environment**: the reviewer's subscription token. Make it with `claude setup-token` on the owner's machine. It lasts one year. It was made on 2026-12-22 and expires on 2027-12-22. To rotate it, run `claude setup-token` again and replace the secret's value.
 - **A label named `review-overridden`**. Only the owner applies it.
 - **The check `Review` required on `main`**, beside `CI`.
+
+### What the auto-merge workflow needs
+
+`.github/workflows/auto-merge.yml` runs switched off and needs only the first of these. The rest must exist before the pull request that switches it on. Each is made by hand:
+
+- **Its path in the Actions policy `review`**, as above. Without it the workflow fails at startup on every pull request.
+- **A GitHub App**, owned by the owner. Settings of the owner's account, Developer settings, GitHub Apps, New GitHub App. No webhook. Repository permissions: Pull requests, read and write, and Contents, read and write. Nothing else. "Only on this account". After creating it: generate a private key, then install the App on this repository only.
+- **An environment named `merge`**, with its deployment branches restricted to `main`. The workflow creates it unrestricted on its first run, so restrict it before the key goes in.
+- **A variable named `MERGE_APP_CLIENT_ID` in that environment**: the App's client ID. It is not a secret.
+- **A secret named `MERGE_APP_PRIVATE_KEY` in that environment**: the whole private key file, from the first line to the last. The owner keeps the file in their password manager. To rotate it, generate a new key on the App's page, replace the secret, then delete the old key there.
+- **"Allow auto-merge"** enabled in the repository settings (General, Pull Requests).
+
+While the workflow is switched off and the variable and the secret exist, every run asks the App for a token and throws it away. A red `Auto-merge` run then means the App, its key or its installation is wrong.
+
+The switch is the line `AUTO_MERGE` in the workflow file. Switching it on is one pull request, merged by the owner.
+
+### The ruleset and the pull request creation policy
+
+`checks/ruleset.json` is what they must be, and the `settings` job of `CI` fails when GitHub holds anything else (`docs/agents/merge.md`):
+
+- **The ruleset `main`**: active, on the default branch, no bypass. It requires a pull request, squash merge only, and exactly two checks: `CI` and `Review`.
+- **Pull request creation restricted to collaborators** (Settings, General, Pull Requests).
+
+To run the check by hand after changing a setting: Actions, CI, Run workflow.
+
+### Settings no check can read
+
+GitHub shows these to an administrator only, so no check reads them. Each is a line of the Audit checklist:
+
+- The ruleset `main` has an empty bypass list.
+- Secret scanning and push protection are enabled.
+- CodeQL default setup is configured.
+- Dependabot alerts are enabled, and Dependabot security updates and version updates are not.
+- "Allow auto-merge" is as the last pull request that touched the switch left it.
+- The environments `review` and `merge` are restricted to `main`.
+- The Actions policy `review` allows `pull_request_target` for the review and auto-merge workflows and for nothing else.
 
 ## Procedures
 

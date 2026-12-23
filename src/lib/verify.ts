@@ -42,6 +42,9 @@ export const steps: Step[] = [
   // container: axe, layout, the content security policy and the stale
   // screenshot check. It needs Docker.
   { name: "browser", pnpm: ["run", "test:browser"] },
+  // The ruleset on main and the pull request creation policy, as GitHub
+  // holds them, against checks/ruleset.json. It needs the network.
+  { name: "settings", pnpm: ["run", "settings:check"] },
   // The workflow lint. shellcheck is not in the pinned toolchain, so arbitre
   // is told to leave it out: with it, the result would depend on the machine.
   { name: "arbitre", pnpm: ["exec", "arbitre", "--shellcheck="] },
