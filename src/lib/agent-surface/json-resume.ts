@@ -14,14 +14,14 @@
 //              No location: the pages do not show the Profile's. No phone.
 //   work       one entry per Position, in the order the pages show them.
 //              name, description and url are the Employer's. position is
-//              the title, location the place as the pages write it,
-//              highlights the Position's own Achievement sentences.
-//              Dropped: employment type, work arrangement, Skills.
-//   projects   every Project, in the order Projects are shown. keywords are
-//              its Skill names and highlights its Achievement sentences.
-//              entity is the Employer of one done under a Position, and a
-//              side project has none. Dropped: its dates, which the pages
-//              show only on a Case Study.
+//              the title, location the place as the pages write it.
+//              highlights are the Position's own Achievement sentences,
+//              then those of each Project done under it, as flat bullets
+//              with no Project name, the way the Generic Resume writes
+//              them. Dropped: employment type, work arrangement, Skills.
+//   projects   none. The export is about the work: a Project done under
+//              a Position gives its Achievements to that Position, and a
+//              side project is left out.
 //   skills     one entry per category: name is the category's heading and
 //              keywords the Skill names. Dropped: aliases.
 //   education  institution, area (the programme, whole), startDate, endDate.
@@ -30,8 +30,8 @@
 // no endDate (docs/SPEC.md section 11).
 
 import { resumeJsonPath } from "../../site/config.ts";
-import { skillGroups, formatPlace, skillsOf } from "../site/view.ts";
-import { addressOf, employerOf, type Surface } from "./surface.ts";
+import { formatPlace, skillGroups } from "../site/view.ts";
+import { addressOf, type Surface } from "./surface.ts";
 
 /** The address of the pinned schema: version 1.0.0. */
 export const jsonResumeSchemaUrl =
@@ -65,14 +65,6 @@ export interface JsonResume {
     endDate?: string;
   }[];
   skills: { name: string; keywords: string[] }[];
-  projects: {
-    name: string;
-    description: string;
-    url?: string;
-    entity?: string;
-    keywords?: string[];
-    highlights?: string[];
-  }[];
   meta: { canonical: string };
 }
 
@@ -107,7 +99,12 @@ export function jsonResume(surface: Surface): JsonResume {
         ...(position.end === undefined ? {} : { endDate: position.end }),
         ...listed(
           "highlights",
-          (position.achievements ?? []).map((item) => item.sentence),
+          [
+            ...(position.achievements ?? []),
+            ...data.projects
+              .filter((project) => project.position === position.id)
+              .flatMap((project) => project.achievements ?? []),
+          ].map((item) => item.sentence),
         ),
       })),
     ),
@@ -121,23 +118,6 @@ export function jsonResume(surface: Surface): JsonResume {
       name: group.name,
       keywords: group.skills.map((skill) => skill.name),
     })),
-    projects: data.projects.map((project) => {
-      const employer = employerOf(data, project);
-      return {
-        name: project.name,
-        description: project.description,
-        ...(project.url === undefined ? {} : { url: project.url }),
-        ...(employer === undefined ? {} : { entity: employer.name }),
-        ...listed(
-          "keywords",
-          skillsOf(data, project.skills).map((skill) => skill.name),
-        ),
-        ...listed(
-          "highlights",
-          (project.achievements ?? []).map((item) => item.sentence),
-        ),
-      };
-    }),
     meta: { canonical: addressOf(surface, resumeJsonPath) },
   };
 }

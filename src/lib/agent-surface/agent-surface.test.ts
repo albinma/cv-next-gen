@@ -67,7 +67,7 @@ describe("jsonResume", () => {
         position: "Engineer",
         location: "Faketown, Nowhereland",
         startDate: "2022-01",
-        highlights: ["Made it 40% faster."],
+        highlights: ["Made it 40% faster.", "Raised readings from 3 to 40."],
       },
     ]);
   });
@@ -76,18 +76,11 @@ describe("jsonResume", () => {
     expect(jsonResume(surface()).work[0]).not.toHaveProperty("endDate");
   });
 
-  it("names the Employer of a Project done under a Position", () => {
-    expect(jsonResume(surface()).projects).toEqual([
-      {
-        name: "Probe",
-        description: "A made-up probe",
-        url: "https://probe.example",
-        entity: "New Co",
-        keywords: ["Go"],
-        highlights: ["Raised readings from 3 to 40."],
-      },
-      { name: "Kite", description: "A made-up side project" },
-    ]);
+  it("has no projects, and gives a Position the bullets of its Projects", () => {
+    const resume = jsonResume(surface());
+    expect(resume).not.toHaveProperty("projects");
+    // The side project is left out whole.
+    expect(JSON.stringify(resume)).not.toContain("Kite");
   });
 
   it("groups Skills by category and drops their aliases", () => {
