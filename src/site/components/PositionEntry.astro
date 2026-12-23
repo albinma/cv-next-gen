@@ -8,7 +8,7 @@ import SkillTags from "./SkillTags.astro";
 import type { CareerData } from "../../lib/career-data/load.ts";
 import {
   formatPeriod,
-  formatPlace,
+  positionFacts,
   skillsOf,
   type PositionView,
 } from "../../lib/site/view.ts";
@@ -22,16 +22,7 @@ interface Props {
 
 const { data, view, caseStudies } = Astro.props;
 const { position, collapsed, projects } = view;
-const arrangements = {
-  "on-site": "On-site",
-  hybrid: "Hybrid",
-  remote: "Remote",
-};
-const facts = [
-  formatPlace(position.location),
-  position.workArrangement && arrangements[position.workArrangement],
-  position.employmentType !== "permanent" && position.employmentType,
-].filter((fact) => typeof fact === "string");
+const facts = positionFacts(position);
 ---
 
 <article id={position.id}>
@@ -41,7 +32,7 @@ const facts = [
         <h4>{position.title}</h4>
         <span class="period">{formatPeriod(position.start, position.end)}</span>
       </summary>
-      <p class="facts">{facts.join(", ")}</p>
+      <p class="facts">{facts}</p>
       <SkillTags skills={skillsOf(data, position.skills)} />
       <AchievementList achievements={position.achievements} />
       {projects.map((project) => (
@@ -57,7 +48,7 @@ const facts = [
     <>
       <h4>{position.title}</h4>
       <p class="period">{formatPeriod(position.start, position.end)}</p>
-      <p class="facts">{facts.join(", ")}</p>
+      <p class="facts">{facts}</p>
       <SkillTags skills={skillsOf(data, position.skills)} />
       <AchievementList achievements={position.achievements} />
       {projects.map((project) => (

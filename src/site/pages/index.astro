@@ -5,8 +5,12 @@ import CaseStudyCard from "../components/CaseStudyCard.astro";
 import PositionEntry from "../components/PositionEntry.astro";
 import ProjectEntry from "../components/ProjectEntry.astro";
 import Page from "../layouts/Page.astro";
-import { loadSite } from "../case-studies.ts";
-import { collapseCutoff } from "../config.ts";
+import { loadSurface } from "../case-studies.ts";
+import { collapseCutoff, llmsFullPath, resumeJsonPath } from "../config.ts";
+import {
+  profilePageJsonLd,
+  serializeJsonLd,
+} from "../../lib/agent-surface/json-ld.ts";
 import {
   atAGlance,
   formatPeriod,
@@ -15,7 +19,8 @@ import {
   workView,
 } from "../../lib/site/view.ts";
 
-const { data, caseStudies } = await loadSite();
+const surface = await loadSurface();
+const { data, caseStudies } = surface;
 const { profile } = data;
 const featured = caseStudies.map(({ project }) => project.id);
 ---
@@ -27,6 +32,24 @@ const featured = caseStudies.map(({ project }) => project.id);
   preview="/preview.png"
   profile={profile}
 >
+  <Fragment slot="head">
+    <link
+      rel="alternate"
+      type="application/json"
+      href={resumeJsonPath}
+      title="The career history in JSON Resume shape"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href={llmsFullPath}
+      title="The whole site as one Markdown document"
+    />
+    <script
+      type="application/ld+json"
+      set:html={serializeJsonLd(profilePageJsonLd(surface))}
+    />
+  </Fragment>
   <section class="hero">
     <h1>{profile.name}</h1>
     <p class="headline">{profile.headline}</p>

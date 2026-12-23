@@ -9,3 +9,6 @@ pnpm-lock.yaml
 
 # A fixture that is broken YAML on purpose.
 checks/career-data/fixtures/yaml/
+
+# The pinned JSON Resume schema is kept byte for byte as its repo publishes it.
+src/lib/agent-surface/json-resume.schema.json

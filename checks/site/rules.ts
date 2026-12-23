@@ -14,7 +14,9 @@ export type Gate =
   | "pages"
   | "links"
   | "budgets"
-  | "html";
+  | "html"
+  | "agent-surface"
+  | "scan";
 
 export interface Finding {
   gate: Gate;
@@ -42,6 +44,8 @@ export interface Element {
   text: string;
   /** Whether the element sits inside an svg element. */
   inSvg: boolean;
+  /** Whether the element sits inside the main element. */
+  inMain: boolean;
 }
 
 interface Node {
@@ -63,7 +67,7 @@ const textOf = (node: Node): string =>
 /** Every element of an HTML document, in document order. */
 export function elementsOf(html: string): Element[] {
   const elements: Element[] = [];
-  const walk = (node: Node, inSvg: boolean) => {
+  const walk = (node: Node, inSvg: boolean, inMain: boolean) => {
     if (node.tagName !== undefined) {
       elements.push({
         name: node.tagName,
@@ -75,13 +79,15 @@ export function elementsOf(html: string): Element[] {
         ),
         text: textOf(node),
         inSvg,
+        inMain,
       });
     }
-    const inside = inSvg || node.tagName === "svg";
-    for (const child of node.childNodes ?? []) walk(child, inside);
-    if (node.content !== undefined) walk(node.content, inside);
+    const svg = inSvg || node.tagName === "svg";
+    const main = inMain || node.tagName === "main";
+    for (const child of node.childNodes ?? []) walk(child, svg, main);
+    if (node.content !== undefined) walk(node.content, svg, main);
   };
-  walk(parse(html) as unknown as Node, false);
+  walk(parse(html) as unknown as Node, false, false);
   return elements;
 }
 

@@ -1,6 +1,6 @@
 # The site
 
-Astro builds the site as static files from Career Data and the Case Study prose. `docs/SPEC.md` sections 3, 5, 11 and 14, ADR 0003 and ADR 0004 are the decision.
+Astro builds the site as static files from Career Data and the Case Study prose. `docs/SPEC.md` sections 3, 4, 5, 11 and 14, ADR 0003 and ADR 0004 are the decision.
 
 ## The path
 
@@ -9,6 +9,7 @@ data/career/ + data/case-studies/<Project identifier>.mdx
   loadSite()                  src/site/case-studies.ts
     the view functions        src/lib/site/view.ts
       pages and components    src/site/pages/, src/site/components/
+      the Agent Surface       src/lib/agent-surface/
         dist/                 the build output, never committed
 ```
 
@@ -46,9 +47,31 @@ Plain CSS in scoped Astro styles. Every colour, size and space is a custom prope
 
 `pnpm values:check` fails on a raw colour or a number with a length unit. It allows `0`, a percentage, `1fr`, a number with no unit, and the condition of a media query, where a custom property cannot be used.
 
+## The Agent Surface
+
+`src/lib/agent-surface/` writes what the site publishes for a visitor's own agent: the JSON-LD of each page, `/resume.json`, `/llms.txt` and `/llms-full.txt`. Each generator is a pure function of Career Data and the Case Studies, and uses the same view functions as the pages.
+
+- **It says only what a page shows a visitor.** No fact the pages lack, no sentence aimed at a model, no hidden text. The gates below compare the two in both directions, so a fact added to one side fails until the other side has it. Today the pages do not show the Profile's location or a Project's dates outside its Case Study, so the Agent Surface does not either.
+- **`/llms-full.txt` is written the way the pages are written**: a heading is a page's heading, a bullet is a page's list item, and a `Label: value` line is a label and a value that a page shows. Keep to that when adding to it.
+- **A Case Study's prose reaches `/llms-full.txt` from its MDX source.** `caseStudyMarkdown` knows imports, comments and `Figure`, and throws on any other component or expression. Before using a new component in a Case Study, teach that function how to write it as Markdown. A `Figure` holds exactly one diagram with an `aria-label`.
+- **`/resume.json` is lossy on purpose, and is about the work.** It has no projects: a Project done under a Position gives its Achievements to that Position as flat bullets, and a side project is left out. The mapping rules are the comment at the top of `src/lib/agent-surface/json-resume.ts`. It targets JSON Resume 1.0.0, whose schema is `json-resume.schema.json` beside it, kept byte for byte.
+- **`src/site/public/robots.txt` allows everything and names the sitemap.** The training disallow is added by Cloudflare at the edge, never here.
+
 ## The build gates
 
 `checks/site/check.ts` builds the site and fails on any of: something inline, a fetch from another origin, an image without dimensions, a desktop font file in the output, a page without its own title, description, preview image and canonical link, an internal link or anchor that does not resolve, a byte budget of `checks/budgets.json` exceeded, HTML that does not validate.
+
+The Agent Surface gates (`checks/site/agent-surface.ts`) fail when:
+
+- `/resume.json` is not a valid JSON Resume, or holds a value no page shows;
+- the JSON-LD is missing, or its name, email or profile URLs are not the Profile's;
+- an Achievement sentence is missing from the main page or from `/llms-full.txt`;
+- a Case Study has no page, or its page says something `/llms-full.txt` does not;
+- `/llms-full.txt` says something no page shows, or links an address no page links;
+- a link in `/llms.txt` is not in the build;
+- `robots.txt` is anything but the allow policy.
+
+The scan of the built output fails on an email address that is not the alias, on a link that dials a number, and on anything shaped like a phone number. CI has no contact file, so it looks for the shape of Private Contact Details, not their values. It does not read a PDF or an image, and its findings never quote what they found.
 
 The budgets are spec values. Raising one is the owner's merge.
 
@@ -64,4 +87,5 @@ The budgets are spec values. Raising one is the owner's merge.
 ## Known gaps
 
 - **No web font yet.** The font script and the derived WOFF2 files arrive with the real fonts (slice 8). Until then the site names the token font and falls back to the browser's sans-serif, and the font gates beyond "no desktop font file in the output" do not exist.
-- **No Agent Surface yet**: no JSON-LD, `/resume.json`, `/llms.txt` or `/llms-full.txt`, and none of their gates (slice 5).
+- **The Agent Surface is not checked from outside yet.** That Cloudflare adds its training block to `robots.txt`, and that it serves a documented agent the page and not a challenge, can only be seen on a deployed hostname (`docs/RUNBOOK.md`, "The check from outside").
+- **The site does not link the agent files where a visitor can see them.** Where that link sits is a design decision (slice 8). The main page advertises them in its head.

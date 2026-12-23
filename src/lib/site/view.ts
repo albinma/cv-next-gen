@@ -81,6 +81,28 @@ export function isCollapsed(position: Position, cutoff: string): boolean {
   return position.end !== undefined && position.end < cutoff;
 }
 
+const arrangementNames = {
+  "on-site": "On-site",
+  hybrid: "Hybrid",
+  remote: "Remote",
+};
+
+/**
+ * The line under a Position's dates: its place, its work arrangement, and
+ * its employment type unless it is permanent.
+ */
+export function positionFacts(position: Position): string {
+  return [
+    formatPlace(position.location),
+    ...(position.workArrangement === undefined
+      ? []
+      : [arrangementNames[position.workArrangement]]),
+    ...(position.employmentType === "permanent"
+      ? []
+      : [position.employmentType]),
+  ].join(", ");
+}
+
 export interface PositionView {
   position: Position;
   collapsed: boolean;

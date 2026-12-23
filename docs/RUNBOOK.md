@@ -73,3 +73,20 @@ Worktrees share the clone's config, so once is enough for all of them. A new clo
 2. Replaces every line under `identifiers` with the lines of the real entries.
 
 This is done once and is the owner's merge. After it, `epoch` never changes again: an entry that leaves Career Data is marked `retired: true` (`docs/agents/career-data.md`).
+
+### The check from outside
+
+Run it after the zone is set up, and again after cutover (`docs/SPEC.md` sections 4 and 16). It has not been run yet: it needs a deployed hostname. Until cutover, `<host>` is `next.albinma.com`.
+
+It checks what no gate in CI can see: that the AI Crawler settings of the zone apply to the Worker on its custom domain (item 7 of section 21). If either step fails, stop and ask the owner. No fallback is decided.
+
+1. `curl https://<host>/robots.txt`. The answer is Cloudflare's block that disallows the training crawlers, and then `src/site/public/robots.txt` unchanged. Nothing else.
+2. Fetch the main page as each agent a person triggers, with the user agent string its vendor documents: `ChatGPT-User`, `Claude-User` and `Perplexity-User`.
+
+   ```
+   curl -s -o page.html -w "%{http_code}\n" -A "<user agent>" https://<host>/
+   ```
+
+   Each answers 200 with the page itself: the file holds the owner's name and is not a challenge page.
+
+Record the date of each run here, with the values the AI Crawler settings had.

@@ -4,6 +4,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { loadCareerData } from "../lib/career-data/load.ts";
 import type { CareerData, Project } from "../lib/career-data/load.ts";
+import type { Surface } from "../lib/agent-surface/surface.ts";
 import type { PreviewCard } from "../lib/site/files.ts";
 import { atAGlance, caseStudyProjects } from "../lib/site/view.ts";
 import { siteUrl } from "./config.ts";
@@ -36,6 +37,21 @@ export async function loadSite(): Promise<{
     caseStudies: projects.flatMap((project) => {
       const entry = entries.find((item) => item.data.project === project.id);
       return entry === undefined ? [] : [{ project, entry }];
+    }),
+  };
+}
+
+/** What the Agent Surface generators are given (docs/SPEC.md section 4). */
+export async function loadSurface(): Promise<Surface> {
+  const { data, caseStudies } = await loadSite();
+  return {
+    data,
+    siteUrl,
+    caseStudies: caseStudies.map(({ project, entry }) => {
+      if (entry.body === undefined) {
+        throw new Error(`data/case-studies/${entry.id}.mdx has no prose`);
+      }
+      return { project, published: entry.data.published, body: entry.body };
     }),
   };
 }
