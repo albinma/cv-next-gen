@@ -28,7 +28,7 @@ The first, third and fourth rewrite a page on its way out, so they were checked 
 ### The deploy token
 
 - **An account-owned API token**, made under Manage account, Account API tokens, Create token. It has one permission policy: the scope "Specified Workers" with only `albinma-com` selected, and the permission "Individual Workers" at the access level "Editor". No other policy, no zone, and no expiry. It starts with `cfat_`.
-- **What it was seen to do** on 2026-12-22: it deploys `albinma-com`, and Cloudflare refuses it when it tries to create another Worker.
+- **What it was seen to do** on 2026-12-22: it deploys `albinma-com`, it creates and deletes a preview of it, and Cloudflare refuses it when it tries to create another Worker.
 - **Where it is kept**: the owner's password manager, and the secret `CLOUDFLARE_API_TOKEN` in the GitHub environment `deploy` (below).
 - **To rotate it**: make a new token the same way, replace the secret, then delete the old token on the Account API tokens page.
 
