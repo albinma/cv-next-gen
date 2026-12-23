@@ -26,6 +26,7 @@ data/career/ + data/case-studies/<Project identifier>.mdx
 | `pnpm dev`, `pnpm build`, `pnpm preview` | the Astro CLI |
 | `pnpm tokens` | regenerates `src/site/styles/tokens.css` and `src/resume/tokens.json` from the token file |
 | `pnpm values:check` | the raw value lint. The `values` step of `pnpm verify` |
+| `pnpm case-studies:check` | the Case Study number check and the skeleton gate. The `case-studies` step |
 | `pnpm site:check` | builds the site and runs the build gates. The `site` step |
 | `pnpm test:browser` | builds the site and runs the browser suite. The `browser` step |
 | `pnpm screenshots` | regenerates `tests/screenshots/` |
@@ -56,6 +57,20 @@ Plain CSS in scoped Astro styles. Every colour, size and space is a custom prope
 - **A Case Study's prose reaches `/llms-full.txt` from its MDX source.** `caseStudyMarkdown` knows imports, comments and `Figure`, and throws on any other component or expression. Before using a new component in a Case Study, teach that function how to write it as Markdown. A `Figure` holds exactly one diagram with an `aria-label`.
 - **`/resume.json` is lossy on purpose, and is about the work.** It has no projects: a Project done under a Position gives its Achievements to that Position as flat bullets, and a side project is left out. The mapping rules are the comment at the top of `src/lib/agent-surface/json-resume.ts`. It targets JSON Resume 1.0.0, whose schema is `json-resume.schema.json` beside it, kept byte for byte.
 - **`src/site/public/robots.txt` allows everything and names the sitemap.** The training disallow is added by Cloudflare at the edge, never here.
+
+## The Case Study checks
+
+`pnpm case-studies:check` reads every file of `data/case-studies/` as text, with the SVG files it imports, and builds nothing. `docs/SPEC.md` sections 3 and 14 are the decision. The rules are in `checks/case-study/rules.ts`:
+
+- **`numbers`**: a quantity a reader can see must be written, as the same token, in a metric of an Achievement of the Case Study's own Project. A quantity is anything with a digit in it, or a magnitude word (half, double, dozen, percent and their forms). So `35 days` passes on the metric `"35 days"`, and `35-day` does not. The words two through twelve are free, and so is a year that stands alone as four digits.
+- It reads the headings, the prose, the `aria-label` and the caption of each `Figure`, and the text and labels inside each diagram. It does not read a code block or the address of a link.
+- **`headings`**: the second-level headings are exactly Context, The problem, My role, Constraints, Decisions, Outcome, What I would do differently, in that order.
+- **`length`**: 600 to 900 words. **`figure`**: at least one `Figure`.
+- **`file`** and **`project`**: the file has front matter, is named after its Project, imports only diagrams that exist, and uses no markup `caseStudyMarkdown` refuses.
+
+There is no escape hatch. Before writing a number in a Case Study, add it to a metric of the Project in Career Data, which is the owner's merge. A day of the month, a version such as `.NET 10` and a guideline number are quantities too: write around them.
+
+The fixtures are fake and built in `checks/case-study/fixtures.ts`, because a Case Study that passes is at least 600 words long. `rules.test.ts` states exactly what the checks say about each failing one, and fails for a rule that has none. The rules and the fixtures are gates: a change to either is the owner's merge.
 
 ## The build gates
 

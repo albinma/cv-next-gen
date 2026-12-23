@@ -30,6 +30,9 @@ export const steps: Step[] = [
   // Career Data against its JSON Schemas and its rules, the Generic Resume
   // Selection and the identifier ledger.
   { name: "career", pnpm: ["run", "career:check"] },
+  // Every Case Study: the number check against the metrics of its own
+  // Project, and the skeleton gate (sections, length, a diagram).
+  { name: "case-studies", pnpm: ["run", "case-studies:check"] },
   // The Generic Resume render: determinism, stale snapshots, the page cap,
   // embedded fonts and the PDF metadata set.
   { name: "resume", pnpm: ["run", "resume:check"] },
