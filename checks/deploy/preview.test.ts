@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   commentBody,
+  isCommit,
   marker,
   pickPullRequest,
   previewAddresses,
@@ -28,6 +29,27 @@ function pull(change: {
     },
   };
 }
+
+describe("isCommit", () => {
+  it("accepts the full name of a SHA-256 commit, as this repository has", () => {
+    expect(isCommit("5".repeat(64))).toBe(true);
+  });
+
+  it("accepts the full name of a SHA-1 commit", () => {
+    expect(isCommit(sha)).toBe(true);
+  });
+
+  it.each([
+    ["a short name", "a".repeat(7)],
+    ["a length between the two", "a".repeat(50)],
+    ["capitals", "A".repeat(40)],
+    ["a path", `${"a".repeat(39)}/`],
+    ["a name with a line after it", `${"a".repeat(40)}\nx`],
+    ["nothing", ""],
+  ])("refuses %s", (_name, value) => {
+    expect(isCommit(value)).toBe(false);
+  });
+});
 
 describe("previewName", () => {
   it("names a preview after its pull request", () => {
