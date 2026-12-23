@@ -1,0 +1,35 @@
+---
+# A Tailoring that uses everything a Tailoring may touch, and passes.
+positions:
+  - id: new-lead
+    achievements: [work-project-services, new-lead-builds]
+  - id: new-engineer
+    achievements: [new-engineer-billing]
+  - id: old-intern
+    achievements: []
+projects:
+  - id: side-project
+    achievements: [side-project-game]
+skills:
+  - rust
+  - id: sql
+    alias: Structured Query Language
+  - id: kubernetes
+    alias: K8s
+rewordings:
+  new-lead-builds: Made builds 30% faster for 4 teams at New Co, with Rust and Structured Query Language.
+  work-project-services: For Work Project, moved 9 services to one database on K8s.
+  new-engineer-billing: Rebuilt the billing service of New Co in Rust, with the Payments group.
+  side-project-game: Wrote a game in Go.
+summary: Engineer with 9+ years of work in Rust and SQL. Made builds 30% faster for 4 teams at New Co.
+coverLetter:
+  date: "2 June 2025"
+  recipient: The 3 founders of Made Up Inc
+---
+
+Dear hiring team,
+
+In 9 years I have worked mostly on build systems. At New Co I cut build time
+by 30% for 4 teams, and I would like to do the same for Made Up Inc.
+
+Regards

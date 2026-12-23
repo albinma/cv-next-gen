@@ -1,0 +1,7 @@
+id: side-project
+name: Side Project
+description: A Project with no Position
+skills: [go]
+achievements:
+  - id: side-project-game
+    sentence: Wrote a game nobody played.

@@ -351,3 +351,66 @@ export interface ResolvedEducation {
   start: string;
   end?: string;
 }
+
+/**
+ * The front matter of a tailoring.md file: the Selection, the Rewordings, the summary, the Skills list and the Cover Letter furniture. The body of the file is the Cover Letter text. It is data, not Career Data: docs/SPEC.md section 8.
+ */
+export interface Tailoring {
+  /**
+   * Listed in the computed order of Career Data, newest first. Any Position may be left out.
+   */
+  positions: TailoredPosition[];
+  /**
+   * The Projects section: side projects only, in the order the resume shows them. Absent means no section.
+   */
+  projects?: TailoredProject[];
+  /**
+   * The Skills the resume shows, in order within a category. An entry is a Skill identifier, or an identifier with the alias to show in place of the display name.
+   */
+  skills: (string | TailoredSkill)[];
+  rewordings?: Rewordings;
+  /**
+   * The Rewording of the profile summary. Absent means the canonical summary.
+   */
+  summary?: string;
+  coverLetter?: CoverLetterFurniture;
+}
+export interface TailoredPosition {
+  /**
+   * A Position identifier.
+   */
+  id: string;
+  /**
+   * Identifiers of Achievements of this Position, or of a Project done under it, in the order the resume shows them.
+   */
+  achievements: string[];
+}
+export interface TailoredProject {
+  /**
+   * The identifier of a Project with no Position.
+   */
+  id: string;
+  /**
+   * Identifiers of Achievements of this Project, in the order the resume shows them.
+   */
+  achievements: string[];
+}
+export interface TailoredSkill {
+  id: string;
+  /**
+   * One of the aliases of the Skill, exactly as Career Data lists it.
+   */
+  alias: string;
+}
+/**
+ * Achievement identifier to Rewording: one sentence on one line. An Achievement with none renders its canonical sentence.
+ */
+export interface Rewordings {
+  [k: string]: string;
+}
+/**
+ * The Cover Letter furniture. The check never reads it. Its fields are fixed with the Cover Letter template: docs/SPEC.md section 22.
+ */
+export interface CoverLetterFurniture {
+  [k: string]: unknown;
+}

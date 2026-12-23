@@ -21,7 +21,7 @@ A file in `employers/` or `projects/` is named after the identifier of its entry
 
 Read Career Data only through `loadCareerData()` in `src/lib/career-data/load.ts`, and the Selection through `loadGenericResumeSelection()`. Both throw a `CareerDataError` that lists every problem with its file.
 
-The types in `src/lib/career-data/types.gen.ts` are generated from the schemas. After any change to a schema, run `pnpm career:types` and commit the result: a unit test fails on a stale file. Never write a second schema or a hand-written type for Career Data.
+The types in `src/lib/career-data/types.gen.ts` are generated from the schemas. After any change to a schema, run `pnpm career:types` and commit the result: a unit test fails on a stale file. Never write a second schema or a hand-written type for Career Data. The same command generates the types of the files beside Career Data, such as the Tailoring.
 
 ## The check
 

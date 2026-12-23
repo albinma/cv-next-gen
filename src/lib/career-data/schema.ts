@@ -1,5 +1,5 @@
 // The JSON Schemas of data/schemas/, compiled. They are the only validator
-// of Career Data: docs/SPEC.md section 2.
+// of Career Data, and of the files beside it: docs/SPEC.md section 2.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -25,6 +25,7 @@ const targets = {
   genericResume: "generic-resume",
   identifiers: "identifiers",
   resolvedResume: "resolved-resume",
+  tailoring: "tailoring",
 } as const;
 
 export type SchemaTarget = keyof typeof targets;
@@ -36,6 +37,7 @@ for (const name of [
   "generic-resume",
   "identifiers",
   "resolved-resume",
+  "tailoring",
 ]) {
   const file = path.join(schemaFolder, `${name}.schema.json`);
   ajv.addSchema(JSON.parse(fs.readFileSync(file, "utf8")), name);

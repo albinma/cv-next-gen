@@ -24,10 +24,14 @@ export default defineConfig(
   {
     // The clock lint (docs/SPEC.md section 11): nothing the build emits
     // depends on when it ran. Logic that needs a date takes it as an argument.
+    // The Tailoring check takes its month as an argument for the same
+    // reason: the same input always gives the same answer (section 8).
     files: [
+      "checks/tailoring/**",
       "src/lib/agent-surface/**",
       "src/lib/resume/**",
       "src/lib/site/**",
+      "src/lib/tailoring/**",
       "src/site/**",
     ],
     ignores: ["**/*.test.ts"],

@@ -1,0 +1,14 @@
+- id: rust
+  name: Rust
+  category: language
+- id: sql
+  name: SQL
+  category: data
+  aliases: [Structured Query Language]
+- id: kubernetes
+  name: Kubernetes
+  category: infrastructure
+  aliases: [K8s]
+- id: go
+  name: Go
+  category: language
