@@ -30,3 +30,13 @@ export function caseStudyPath(projectId: string): string {
 
 /** The address of the Generic Resume. */
 export const resumePath = "/resume.pdf";
+
+/** The Agent Surface files (docs/SPEC.md section 4). */
+export const resumeJsonPath = "/resume.json";
+export const llmsPath = "/llms.txt";
+export const llmsFullPath = "/llms-full.txt";
+
+/** The address of the preview image of a Case Study page. */
+export function caseStudyPreviewPath(projectId: string): string {
+  return `${caseStudyPath(projectId)}preview.png`;
+}

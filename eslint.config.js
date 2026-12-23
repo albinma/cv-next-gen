@@ -24,7 +24,12 @@ export default defineConfig(
   {
     // The clock lint (docs/SPEC.md section 11): nothing the build emits
     // depends on when it ran. Logic that needs a date takes it as an argument.
-    files: ["src/lib/resume/**", "src/lib/site/**", "src/site/**"],
+    files: [
+      "src/lib/agent-surface/**",
+      "src/lib/resume/**",
+      "src/lib/site/**",
+      "src/site/**",
+    ],
     ignores: ["**/*.test.ts"],
     rules: {
       "no-restricted-syntax": [

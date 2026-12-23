@@ -5,8 +5,12 @@ import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import AtAGlance from "../../../components/AtAGlance.astro";
 import Page from "../../../layouts/Page.astro";
-import { loadSite } from "../../../case-studies.ts";
-import { caseStudyPath } from "../../../config.ts";
+import { loadSite, loadSurface } from "../../../case-studies.ts";
+import { caseStudyPath, caseStudyPreviewPath } from "../../../config.ts";
+import {
+  articleJsonLd,
+  serializeJsonLd,
+} from "../../../../lib/agent-surface/json-ld.ts";
 import { atAGlance, nextCaseStudy } from "../../../../lib/site/view.ts";
 
 export const getStaticPaths = (async () => {
@@ -28,15 +32,25 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { data, project, entry, next } = Astro.props;
 const { Content } = await render(entry);
 const path = caseStudyPath(project.id);
+const surface = await loadSurface();
+const study = surface.caseStudies.find(
+  (item) => item.project.id === project.id,
+);
+if (study === undefined) throw new Error(`No Case Study of ${project.id}`);
 ---
 
 <Page
   title={`${project.name}: a Case Study by ${data.profile.name}`}
   description={project.description}
   path={path}
-  preview={`${path}preview.png`}
+  preview={caseStudyPreviewPath(project.id)}
   profile={data.profile}
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={serializeJsonLd(articleJsonLd(surface, study))}
+  />
   <article>
     <h1>{project.name}</h1>
     <p>{project.description}</p>

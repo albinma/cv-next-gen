@@ -24,7 +24,7 @@ Every command is a package script, so `pnpm <name>` is the whole interface.
 | `pnpm career:check` | Career Data against its schemas, its rules and the identifier ledger |
 | `pnpm resume:check` | Renders the Generic Resume and runs its gates, the page snapshots included |
 | `pnpm values:check` | Fails on a raw colour or size value in the styles of the site |
-| `pnpm site:check` | Builds the site and runs the build gates |
+| `pnpm site:check` | Builds the site and runs the build gates, the Agent Surface gates and the scan of the output |
 | `pnpm test:browser` | Builds the site and runs the browser suite. Needs Docker |
 | `pnpm screenshots` | Regenerates the page screenshots in the pinned container. Needs Docker |
 | `pnpm settings:check` | Compares the ruleset on `main` and the pull request creation policy, as GitHub holds them, with `checks/ruleset.json`. Needs the network |
