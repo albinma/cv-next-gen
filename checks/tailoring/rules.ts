@@ -469,8 +469,9 @@ const years = /(?<![\p{L}\p{N}])([0-9]+)\+? years(?![\p{L}\p{N}])/gu;
  * no more than the Position dates give. A digit inside the name of a Skill,
  * an Employer or a Project is part of that name.
  *
- * Returns the findings, and the text with everything that passed blanked:
- * the Skill names, the listed metrics and the counts of years.
+ * Returns the findings, the text on one line, and that line with everything
+ * that passed blanked: the Skill names, the listed metrics and the counts of
+ * years. Every offset is the same in both.
  */
 function numbers(
   rule: "summary" | "cover-letter",
@@ -479,7 +480,7 @@ function numbers(
   data: CareerData,
   tailoring: Tailoring,
   today: string,
-): { findings: Finding[]; rest: string } {
+): { findings: Finding[]; text: string; rest: string } {
   const findings: Finding[] = [];
   const add = (message: string) => findings.push({ rule, message });
   // One line, so that a metric broken over two lines is still found.
@@ -523,7 +524,7 @@ function numbers(
       `${what} has the number "${quantity}", which is not a listed metric of an Achievement in this Selection`,
     );
   }
-  return { findings, rest };
+  return { findings, text, rest };
 }
 
 /** Whether the word at an offset starts a sentence of the text. */
@@ -543,7 +544,7 @@ export function summary(
   today: string,
 ): Finding[] {
   if (tailoring.summary === undefined) return [];
-  const { findings, rest } = numbers(
+  const { findings, text, rest } = numbers(
     "summary",
     "the summary",
     tailoring.summary,
@@ -559,7 +560,9 @@ export function summary(
     (token) =>
       token.kind === "word" &&
       capitalised.test(token.text) &&
-      !startsSentence(rest, token.start) &&
+      // In the text as written: a word after a blanked Skill, metric or
+      // count of years is not the first word of its sentence.
+      !startsSentence(text, token.start) &&
       !allowed.has(token.text),
   );
   for (const word of unique(added.map((token) => token.text))) {

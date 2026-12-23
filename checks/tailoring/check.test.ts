@@ -105,6 +105,11 @@ const failing: Record<string, string[]> = {
     'the summary has the name "Certified", which is not an Employer, Project, Skill or alias in Career Data [summary]',
     'the summary has the name "Architect", which is not an Employer, Project, Skill or alias in Career Data [summary]',
   ],
+  "summary/hidden-start": [
+    'the summary has the name "Initech", which is not an Employer, Project, Skill or alias in Career Data [summary]',
+    'the summary has the name "Globex", which is not an Employer, Project, Skill or alias in Career Data [summary]',
+    'the summary has the name "Hooli", which is not an Employer, Project, Skill or alias in Career Data [summary]',
+  ],
   "cover-letter/numbers": [
     'the Cover Letter claims "15 years", but the Position dates give 9 years [cover-letter]',
     'the Cover Letter has the number "$2M", which is not a listed metric of an Achievement in this Selection [cover-letter]',
