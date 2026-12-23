@@ -16,6 +16,7 @@ mise.toml                        the reviewer's pinned Claude Code
 
 ## What a run does
 
+0. **Auto-merge enabled against the merge policy** is disabled first, whatever follows, and the check fails if that does not work (`docs/agents/merge.md`).
 1. **A draft** fails the check without a review. Marking it ready starts one.
 2. **The override label** `review-overridden` is on the pull request: the check passes and nothing is reviewed. The earlier findings stay where they are.
 3. **Another label changed on a commit that already failed**: it fails again, without a new round. A pass is never taken from an old comment.
@@ -35,7 +36,7 @@ If you delete a test, loosen an assertion, skip a test or raise a threshold, say
 The job holds the reviewer's subscription token, and it is the one job with a secret that reads pull request code. So:
 
 - **Everything it runs comes from `main`**: the workflow, the script, the reviewer's definition and `.claude/settings.json`. A pull request that changes any of them is reviewed by the versions on `main`.
-- **It installs nothing of the project.** No `pnpm install`, so `checks/review/` imports nothing but Node's own modules and each other. A unit test fails on any other import.
+- **It installs nothing of the project.** No `pnpm install`, so `checks/review/` imports nothing but Node's own modules, each other and `checks/merge-policy/policy.ts`. A unit test fails on any other import.
 - **The pull request is only ever files to read.** In the copy, every `.claude/` folder and every symbolic link is removed and every `AGENTS.md` and `CLAUDE.md` is renamed, so that it can neither configure the reviewer nor point it at a file outside the copy. The diff still shows what it changed in them.
 - **The reviewer has tools that read and nothing else**: `Read`, `Grep`, `Glob`, and `StructuredOutput`, which is how it returns its review. It runs in a mode that refuses whatever would ask for permission, which includes reading outside the folders it is given.
 - **A comment that holds a secret is never posted.**

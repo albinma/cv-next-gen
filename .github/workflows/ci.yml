@@ -23,8 +23,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # One job per step of `pnpm verify`. src/lib/verify.test.ts fails when this
-  # list and the steps in src/lib/verify.ts differ.
+  # One job per step of `pnpm verify`. checks/verify.test.ts fails when this
+  # list and the steps in checks/verify.ts differ.
   verify:
     name: ${{ matrix.step }}
     runs-on: ubuntu-latest

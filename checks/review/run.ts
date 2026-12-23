@@ -14,6 +14,7 @@
 //                              and to comment and label
 //   CLAUDE_CODE_OAUTH_TOKEN    the reviewer's subscription token
 //   GITHUB_REPOSITORY          owner/name
+//   GITHUB_REPOSITORY_OWNER    the owner
 //   PR_NUMBER, EVENT_ACTION    from the pull request event
 //   RUNNER_TEMP                a folder outside the working directory
 
@@ -38,6 +39,13 @@ import {
   type Comment,
   type Round,
 } from "./review.ts";
+import {
+  decide,
+  parsePolicy,
+  policyFile,
+  strayAutoMerge,
+  type ChangedFile,
+} from "../merge-policy/policy.ts";
 
 const root = path.join(import.meta.dirname, "..", "..");
 
@@ -192,13 +200,65 @@ if (import.meta.main) {
     throw new Error("PR_NUMBER is not a pull request number");
   }
 
-  const pullRequest = JSON.parse(api([`repos/${repo}/pulls/${number}`])) as {
-    title: string;
-    body: string | null;
-    draft: boolean;
-    head: { sha: string };
-    labels: { name: string }[];
-  };
+  const readPullRequest = () =>
+    JSON.parse(api([`repos/${repo}/pulls/${number}`])) as {
+      node_id: string;
+      title: string;
+      body: string | null;
+      draft: boolean;
+      changed_files: number;
+      user: { login: string } | null;
+      head: { sha: string };
+      base: { ref: string; repo: { default_branch: string } };
+      labels: { name: string }[];
+      auto_merge: object | null;
+    };
+  const pullRequest = readPullRequest();
+  const changed = (
+    JSON.parse(
+      api(["--paginate", "--slurp", `repos/${repo}/pulls/${number}/files`]),
+    ) as (ChangedFile & { status: string })[][]
+  ).flat();
+
+  // The merge policy, asked a second time. This check is required and runs
+  // on every push and every label, so a pull request the policy does not
+  // allow can never pass it with auto-merge still enabled: not when the
+  // auto-merge workflow failed, and not when the override label made this
+  // check pass before that workflow ran.
+  const decision = decide(
+    {
+      author: pullRequest.user?.login ?? "",
+      draft: pullRequest.draft,
+      labels: pullRequest.labels.map((label) => label.name),
+      base: pullRequest.base.ref,
+      changedFiles: pullRequest.changed_files,
+      files: changed,
+    },
+    parsePolicy(
+      fs.readFileSync(path.join(root, ...policyFile.split("/")), "utf8"),
+    ),
+    {
+      owner: need("GITHUB_REPOSITORY_OWNER"),
+      defaultBranch: pullRequest.base.repo.default_branch,
+    },
+  );
+  if (strayAutoMerge(decision, pullRequest.auto_merge !== null)) {
+    console.log(
+      "Auto-merge is enabled, and the merge policy does not allow it here. Disabling it.",
+    );
+    api([
+      "graphql",
+      "-f",
+      "query=mutation ($id: ID!) { disablePullRequestAutoMerge(input: { pullRequestId: $id }) { clientMutationId } }",
+      "-f",
+      `id=${pullRequest.node_id}`,
+    ]);
+    if (readPullRequest().auto_merge !== null) {
+      throw new Error(
+        "Auto-merge is still enabled on a pull request the merge policy does not allow",
+      );
+    }
+  }
   const comments = (
     JSON.parse(
       api(["--paginate", "--slurp", `repos/${repo}/issues/${number}/comments`]),
@@ -244,13 +304,7 @@ if (import.meta.main) {
 
   const work = path.join(need("RUNNER_TEMP"), "review");
   const { sha, diffFile, treeFolder } = materialize(number, work);
-  const files = (
-    JSON.parse(
-      api(["--paginate", "--slurp", `repos/${repo}/pulls/${number}/files`]),
-    ) as { filename: string; status: string }[][]
-  )
-    .flat()
-    .map((file) => `${file.status} ${file.filename}`);
+  const files = changed.map((file) => `${file.status} ${file.filename}`);
 
   const result = parseReview(
     review(

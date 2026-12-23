@@ -11,6 +11,7 @@ import {
   policyFile,
   readSwitch,
   report,
+  strayAutoMerge,
   touched,
   type Decision,
   type PullRequest,
@@ -260,6 +261,9 @@ describe("decide", () => {
       "checks/ruleset.json",
       "checks/budgets.json",
       "checks/merge-policy/policy.ts",
+      "checks/verify.ts",
+      "checks/verify.test.ts",
+      "checks/review/run.ts",
       "data/career/profile.yaml",
       "src/site/styles/base.css",
       "src/design/tokens.json",
@@ -299,6 +303,49 @@ describe("nextAction", () => {
   it("changes nothing while it is switched off", () => {
     expect(nextAction("off", yes, false)).toBe("none");
     expect(nextAction("off", no, true)).toBe("none");
+  });
+});
+
+describe("strayAutoMerge", () => {
+  const yes: Decision = { eligible: true, reasons: [] };
+  const no: Decision = { eligible: false, reasons: ["It is a draft."] };
+
+  it("is auto-merge enabled where the policy does not allow it", () => {
+    expect(strayAutoMerge(no, true)).toBe(true);
+  });
+
+  it("is nothing else", () => {
+    expect(strayAutoMerge(no, false)).toBe(false);
+    expect(strayAutoMerge(yes, true)).toBe(false);
+    expect(strayAutoMerge(yes, false)).toBe(false);
+  });
+});
+
+describe("the review check", () => {
+  const source = read("checks", "review", "run.ts");
+
+  it("asks the merge policy before anything can make it pass", () => {
+    const guard = source.indexOf("strayAutoMerge(decision");
+    const firstExit = source.indexOf("process.exit(");
+    expect(guard).toBeGreaterThan(0);
+    expect(guard).toBeLessThan(firstExit);
+  });
+
+  it("fails when auto-merge stays enabled against the policy", () => {
+    expect(source).toContain("disablePullRequestAutoMerge");
+    expect(source).toMatch(
+      /readPullRequest\(\)\.auto_merge !== null\) \{\s+throw new Error/,
+    );
+  });
+});
+
+describe("the gate runner", () => {
+  it("is not in a folder that may auto-merge", () => {
+    expect(fs.existsSync(path.join(root, "checks", "verify.ts"))).toBe(true);
+    expect(fs.existsSync(path.join(root, "src", "lib", "verify.ts"))).toBe(
+      false,
+    );
+    expect(read("package.json")).toContain('"verify": "node checks/verify.ts"');
   });
 });
 
