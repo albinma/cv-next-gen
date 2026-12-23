@@ -81,7 +81,7 @@ The owner has accepted each of these, and the owner's review covers them: the re
 - A Skill is matched in the case Career Data writes it, so a lowercase term passes, whether or not it is in the Skill vocabulary.
 - A number in the summary or the Cover Letter text must be written as the metric lists it: `4 teams`, not `four teams`. A digit in the name of the company applied to fails in the Cover Letter text, because only the furniture is exempt.
 - A title, or a word of the canonical summary, may be used in a reworded summary for something it did not mean there.
-- The first word of a Rewording, and the first word of each sentence of the summary, is never read as a name.
+- The first word of a Rewording, and the first word of each sentence of the summary, is never read as a name. `Built tools. Initech veteran.` passes as a summary.
 - A quantity or a name that the canonical sentence has may be used again for something else.
 
 ## Fixtures

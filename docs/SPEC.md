@@ -354,6 +354,7 @@ Plain code with fixed rules, in `checks/`, run as `pnpm app check`. It is the on
 | Cover Letter body | the summary's number rule only. Names are not checked, and the furniture fields are exempt |
 
 - A quantity is any digit token or a word from a fixed list: two through twelve, dozen, hundred, thousand, million, billion, half, double, triple, quadruple, percent, their inflected and multiplier forms (doubled, halving, hundreds, tenfold), twice and thrice. The list lives in the repo, with every form written out, and changes by pull request.
+- In the summary a name is a capitalised word that does not start a sentence. The first word of each sentence is not read as a name, as with the first word of a reworded Achievement, and the owner's review covers it.
 - Years of experience are the months that at least one Position covers, in whole years: a gap between Positions does not count, and a month two Positions share counts once. A current Position runs to the month the check is run in. The command reads that month once and passes it in, and the rules never read the clock.
 - Known limits, accepted: the check cannot tell whether a Rewording kept the meaning, and a lowercase tech term outside the Skill vocabulary passes. The owner's review covers both.
 - Tested in CI against fake Career Data and fake Tailorings: one clean pass and at least one failing case per rule. A rule with no failing fixture fails CI.
