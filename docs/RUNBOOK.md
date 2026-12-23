@@ -25,7 +25,7 @@ What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` sec
 - **A secret named `MERGE_APP_PRIVATE_KEY` in that environment**: the whole private key file, from the first line to the last. The owner keeps the file in their password manager. To rotate it, generate a new key on the App's page, replace the secret, then delete the old key there.
 - **"Allow auto-merge"** enabled in the repository settings (General, Pull Requests).
 
-While the workflow is switched off and the variable and the secret exist, every run asks the App for a token and throws it away. A red `Auto-merge` run then means the App, its key or its installation is wrong.
+A red `Auto-merge` run on an eligible pull request means the App, its key, its installation or the "Allow auto-merge" setting is wrong. Nothing merges by itself until it is fixed. The first pull request that merged this way was number 93, on 2026-12-22.
 
 The switch is the line `AUTO_MERGE` in the workflow file. It was switched on in the pull request that closes issue 65. To stop auto-merge at once, untick "Allow auto-merge": no pull request is needed, and the run of an eligible pull request then fails, which is harmless, until the line says `off` again or the setting is back.
 
