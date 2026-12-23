@@ -16,7 +16,7 @@ What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` sec
 
 ### What the auto-merge workflow needs
 
-`.github/workflows/auto-merge.yml` runs switched off and needs only the first of these. The rest must exist before the pull request that switches it on. Each is made by hand:
+`.github/workflows/auto-merge.yml` is switched on and needs all of these. Each is made by hand:
 
 - **Its path in the Actions policy `review`**, as above. Without it the workflow fails at startup on every pull request.
 - **A GitHub App**, owned by the owner. Settings of the owner's account, Developer settings, GitHub Apps, New GitHub App. No webhook. Repository permissions: Pull requests, read and write, and Contents, read and write. Nothing else. "Only on this account". After creating it: generate a private key, then install the App on this repository only.
@@ -27,7 +27,7 @@ What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` sec
 
 While the workflow is switched off and the variable and the secret exist, every run asks the App for a token and throws it away. A red `Auto-merge` run then means the App, its key or its installation is wrong.
 
-The switch is the line `AUTO_MERGE` in the workflow file. Switching it on is one pull request, merged by the owner.
+The switch is the line `AUTO_MERGE` in the workflow file. It was switched on in the pull request that closes issue 65. To stop auto-merge at once, untick "Allow auto-merge": no pull request is needed, and the run of an eligible pull request then fails, which is harmless, until the line says `off` again or the setting is back.
 
 ### The ruleset and the pull request creation policy
 
@@ -46,7 +46,7 @@ GitHub shows these to an administrator only, so no check reads them. Each is a l
 - Secret scanning and push protection are enabled.
 - CodeQL default setup is configured.
 - Dependabot alerts are enabled, and Dependabot security updates and version updates are not.
-- "Allow auto-merge" is as the last pull request that touched the switch left it.
+- "Allow auto-merge" is enabled, as long as the switch in the workflow is on.
 - The environments `review` and `merge` are restricted to `main`.
 - The Actions policy `review` allows `pull_request_target` for the review and auto-merge workflows and for nothing else.
 
