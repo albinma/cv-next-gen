@@ -31,6 +31,12 @@ pnpm skills:check                       fail if the copy differs
 
 To add or change a skill written for this repo: edit it under `.agents/skills/<name>/`, run the copy, commit both folders.
 
+## Skills written for this repo
+
+| Skill | Does |
+| --- | --- |
+| `tailoring` | drafts the Tailoring of one Application and renders it: `docs/agents/tailoring.md` |
+
 ## Vendored skills
 
 Every engineering and productivity skill of [mattpocock/skills](https://github.com/mattpocock/skills) is copied unchanged, under its MIT licence: 27 skills, named in `.agents/skills/UPSTREAM.json`. Upstream's other folders (`misc`, `in-progress`, `deprecated`) are left out.

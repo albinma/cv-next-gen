@@ -279,6 +279,12 @@ export interface ResolvedResume {
    */
   employers: ResolvedEmployer[];
   /**
+   * The Projects section: side projects only, in the order the Selection gives. Only a Tailored Resume may have one.
+   *
+   * @minItems 1
+   */
+  projects?: [ResolvedProject, ...ResolvedProject[]];
+  /**
    * The selected Skills by category, each in the order the Selection gives.
    */
   skills: ResolvedSkillGroup[];
@@ -334,6 +340,15 @@ export interface ResolvedPosition {
    */
   achievements: string[];
 }
+export interface ResolvedProject {
+  name: string;
+  description: string;
+  url?: string;
+  /**
+   * The sentences, in the order the Selection gives.
+   */
+  achievements: string[];
+}
 export interface ResolvedSkillGroup {
   category:
     "language" | "framework" | "data" | "infrastructure" | "ai" | "practice";
@@ -350,6 +365,43 @@ export interface ResolvedEducation {
   programme: string;
   start: string;
   end?: string;
+}
+
+/**
+ * The one document the Cover Letter template reads: the top of page one as the Tailored Resume shows it, the furniture and the text. It always carries Private Contact Details, so it is only ever written under private/. docs/SPEC.md section 6.
+ */
+export interface ResolvedCoverLetter {
+  name: string;
+  location: ResolvedLetterLocation;
+  publicContact: ResolvedLetterPublicContact;
+  contact: ResolvedLetterPrivateContact;
+  greeting: string;
+  /**
+   * The Cover Letter text, one entry per paragraph, each on one line.
+   *
+   * @minItems 1
+   */
+  paragraphs: [string, ...string[]];
+  closing: string;
+}
+export interface ResolvedLetterLocation {
+  city?: string;
+  country: string;
+}
+/**
+ * The site and the profile links. No alias: the Private Contact Details take its place.
+ */
+export interface ResolvedLetterPublicContact {
+  site: string;
+  github: string;
+  linkedin: string;
+}
+/**
+ * Private Contact Details.
+ */
+export interface ResolvedLetterPrivateContact {
+  email: string;
+  phone: string;
 }
 
 /**
@@ -409,8 +461,15 @@ export interface Rewordings {
   [k: string]: string;
 }
 /**
- * The Cover Letter furniture. The check never reads it. Its fields are fixed with the Cover Letter template: docs/SPEC.md section 22.
+ * The Cover Letter furniture: the two lines around the Cover Letter text. The check never reads it. A Tailoring with Cover Letter text needs both, and the letter shows no date.
  */
 export interface CoverLetterFurniture {
-  [k: string]: unknown;
+  /**
+   * The line above the text, as the letter shows it: Dear hiring team,
+   */
+  greeting: string;
+  /**
+   * The line below the text, above the owner's name: Kind regards,
+   */
+  closing: string;
 }

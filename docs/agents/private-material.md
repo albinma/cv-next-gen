@@ -22,6 +22,7 @@ email: jane.doe@example.com
 phone: "+1 202 555 0143"
 ```
 
+- **`email` and `phone` are required by `pnpm app render`**, and are the only two keys a Tailored Resume or a Cover Letter shows. This format is decided (`docs/SPEC.md` section 22). Any other key is guarded and never shown.
 - **Every value in the file is guarded**, so the file holds only what must stay private. A value that is public, such as the owner's name, would stop every commit that mentions it.
 - A nested value, or a value shorter than 4 characters, stops every commit: the scan cannot guard it, and says which key it is.
 - A phone number is matched on its last 8 digits, with spaces, dots, dashes or brackets between them, so it is found with or without its country code. Any other value is matched as written, ignoring case and line breaks.

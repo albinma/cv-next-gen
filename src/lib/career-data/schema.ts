@@ -25,6 +25,7 @@ const targets = {
   genericResume: "generic-resume",
   identifiers: "identifiers",
   resolvedResume: "resolved-resume",
+  resolvedCoverLetter: "resolved-cover-letter",
   tailoring: "tailoring",
 } as const;
 
@@ -37,6 +38,7 @@ for (const name of [
   "generic-resume",
   "identifiers",
   "resolved-resume",
+  "resolved-cover-letter",
   "tailoring",
 ]) {
   const file = path.join(schemaFolder, `${name}.schema.json`);

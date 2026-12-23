@@ -151,6 +151,39 @@
         }
       }
     },
+    "projects": {
+      "description": "The Projects section: side projects only, in the order the Selection gives. Only a Tailored Resume may have one.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "ResolvedProject",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "achievements"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "^\\S(.*\\S)?$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://\\S+$"
+          },
+          "achievements": {
+            "description": "The sentences, in the order the Selection gives.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S(.*\\S)?$"
+            }
+          }
+        }
+      }
+    },
     "skills": {
       "description": "The selected Skills by category, each in the order the Selection gives.",
       "type": "array",
@@ -218,9 +251,10 @@
     }
   },
   "then": {
-    "description": "The Generic Resume shows the alias and never carries Private Contact Details.",
+    "description": "The Generic Resume shows the alias, never carries Private Contact Details and has no Projects section.",
     "properties": {
       "contact": false,
+      "projects": false,
       "publicContact": {
         "type": "object",
         "required": ["email"]

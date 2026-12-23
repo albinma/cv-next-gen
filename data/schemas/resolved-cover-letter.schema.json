@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResolvedCoverLetter",
+  "description": "The one document the Cover Letter template reads: the top of page one as the Tailored Resume shows it, the furniture and the text. It always carries Private Contact Details, so it is only ever written under private/. docs/SPEC.md section 6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "location",
+    "publicContact",
+    "contact",
+    "greeting",
+    "paragraphs",
+    "closing"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "location": {
+      "title": "ResolvedLetterLocation",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country"],
+      "properties": {
+        "city": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        }
+      }
+    },
+    "publicContact": {
+      "title": "ResolvedLetterPublicContact",
+      "description": "The site and the profile links. No alias: the Private Contact Details take its place.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["site", "github", "linkedin"],
+      "properties": {
+        "site": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "github": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "linkedin": {
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        }
+      }
+    },
+    "contact": {
+      "title": "ResolvedLetterPrivateContact",
+      "description": "Private Contact Details.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "phone"],
+      "properties": {
+        "email": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        }
+      }
+    },
+    "greeting": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "paragraphs": {
+      "description": "The Cover Letter text, one entry per paragraph, each on one line.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^\\S(.*\\S)?$"
+      }
+    },
+    "closing": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    }
+  }
+}

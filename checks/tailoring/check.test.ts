@@ -48,6 +48,10 @@ const failing: Record<string, string[]> = {
     'positions[0] has an unknown field "title" [schema]',
     "rewordings.new-lead-builds must be string [schema]",
   ],
+  "schema/furniture": [
+    'coverLetter is missing the field "closing" [schema]',
+    'coverLetter has an unknown field "date" [schema]',
+  ],
   "identifiers/unknown": [
     '"new-chief" is not a Position [identifiers]',
     '"new-chief-ipo" is not an Achievement [identifiers]',
