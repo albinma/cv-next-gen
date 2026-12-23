@@ -1,0 +1,81 @@
+name: Preview cleanup
+
+# The preview of a pull request is removed when the pull request closes,
+# merged or not. See docs/SPEC.md section 13 and docs/agents/deploy.md.
+#
+# `pull_request_target` runs this file as it is on main. The job holds the
+# deploy token, so it checks out main, installs Wrangler from the lockfile
+# of main and nothing else, and takes one thing from the pull request: its
+# number.
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [closed]
+
+permissions: {}
+
+# After the preview that may still be on its way (deploy.yml uses the same
+# group), and never cancelled.
+concurrency:
+  group: preview-${{ github.event.pull_request.head.ref }}
+  cancel-in-progress: false
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+  WRANGLER_HIDE_BANNER: "true"
+
+jobs:
+  remove:
+    name: Remove the preview
+    # A pull request from a fork never had a preview.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the deploy token, and only main can use it. Nothing is deployed,
+    # so no deployment is recorded.
+    environment:
+      name: production
+      deployment: false
+    permissions:
+      contents: read
+    steps:
+      # main, and only main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+
+      # Wrangler and nothing else, never the project's dependencies.
+      - name: Install Wrangler from the lockfile
+        run: |
+          node checks/deploy/wrangler.ts stage "$RUNNER_TEMP/wrangler"
+          pnpm --dir "$RUNNER_TEMP/wrangler" install --frozen-lockfile --ignore-scripts
+          node checks/deploy/wrangler.ts verify "$RUNNER_TEMP/wrangler"
+
+      # A pull request that closed before CI passed has no preview.
+      # Cloudflare answers that with the code 10025, and that is not a
+      # failure. Anything else is.
+      - name: Remove the preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # The configuration names ./dist, so it gets an empty one beside
+          # it in case Wrangler looks for the directory.
+          mkdir -p "$RUNNER_TEMP/site/dist"
+          cp wrangler.jsonc "$RUNNER_TEMP/site/wrangler.jsonc"
+          if output=$(pnpm --dir "$RUNNER_TEMP/wrangler" exec wrangler preview delete \
+            --name "pr-$PR_NUMBER" \
+            --config "$RUNNER_TEMP/site/wrangler.jsonc" \
+            --skip-confirmation 2>&1); then
+            printf '%s\n' "$output"
+          elif printf '%s' "$output" | grep -q 'code: 10025'; then
+            echo "Pull request $PR_NUMBER has no preview. Nothing to remove."
+          else
+            printf '%s\n' "$output"
+            exit 1
+          fi

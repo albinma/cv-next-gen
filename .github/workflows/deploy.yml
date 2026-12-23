@@ -1,0 +1,224 @@
+name: Deploy
+
+# What follows a finished CI run: the preview of a pull request, or the
+# production deploy of a merge to main. See docs/SPEC.md section 13 and
+# docs/agents/deploy.md.
+#
+# `workflow_run` runs this file and the scripts under checks/deploy/ as they
+# are on main, whatever the pull request changes. The isolation rule: no job
+# that checks out pull request code or installs the project's dependencies
+# holds a secret. So the jobs that hold the deploy token check out main,
+# install Wrangler from the lockfile of main with install scripts disabled
+# and nothing else, and treat the built site as data. Do not merge the build
+# and deploy jobs back together: the split is the control.
+
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+# Production deploys run one at a time, in the order CI finished, and are
+# never cancelled mid-run. A preview waits for the one before it on the same
+# branch, and for the removal of a closed pull request's preview
+# (preview-cleanup.yml uses the same group). Any other run does nothing and
+# gets a group of its own, so that it never takes a deploy's place in line.
+# GitHub keeps one waiting run for each group: when a newer deploy arrives
+# while one waits, the newer one takes its place, and it holds everything
+# the older one would have deployed.
+concurrency:
+  group: >-
+    ${{
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && 'production')
+      || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && format('preview-{0}', github.event.workflow_run.head_branch))
+      || github.run_id
+    }}
+  cancel-in-progress: false
+
+env:
+  # Until cutover (docs/SPEC.md section 18).
+  PRODUCTION_ADDRESS: https://next.albinma.com
+  WRANGLER_SEND_METRICS: "false"
+  WRANGLER_HIDE_BANNER: "true"
+
+jobs:
+  # A pull request whose CI passed gets a preview of the site CI built. A
+  # pull request from a fork gets none.
+  preview:
+    name: Preview
+    if: >-
+      github.event.workflow_run.event == 'pull_request'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the deploy token, and only main can use it. A preview is made on
+    # the production Worker with the same token, and is not recorded as a
+    # production deployment.
+    environment:
+      name: production
+      deployment: false
+    permissions:
+      contents: read
+      # To download the built site from the CI run.
+      actions: read
+      # To find the pull request and to post the comment.
+      pull-requests: write
+    steps:
+      # main, and only main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+
+      # The number comes from the head commit through the API, never from
+      # the built site.
+      - name: Find the pull request
+        id: pull-request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: node checks/deploy/preview.ts find
+
+      # Wrangler and nothing else, never the project's dependencies.
+      - name: Install Wrangler from the lockfile
+        if: steps.pull-request.outputs.number != ''
+        run: |
+          node checks/deploy/wrangler.ts stage "$RUNNER_TEMP/wrangler"
+          pnpm --dir "$RUNNER_TEMP/wrangler" install --frozen-lockfile --ignore-scripts
+          node checks/deploy/wrangler.ts verify "$RUNNER_TEMP/wrangler"
+
+      # The built site is the pull request's data: extracted outside the
+      # workspace, uploaded, compared, and never run.
+      - name: Download the built site
+        if: steps.pull-request.outputs.number != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site/dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      # The Wrangler configuration is the one on main, so a pull request
+      # that changes it does not see that change in its preview.
+      - name: Deploy the preview
+        if: steps.pull-request.outputs.number != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ steps.pull-request.outputs.number }}
+        run: |
+          cp wrangler.jsonc "$RUNNER_TEMP/site/wrangler.jsonc"
+          pnpm --dir "$RUNNER_TEMP/wrangler" exec wrangler preview \
+            --name "pr-$PR_NUMBER" \
+            --config "$RUNNER_TEMP/site/wrangler.jsonc" \
+            --json > "$RUNNER_TEMP/preview.json" \
+            || { cat "$RUNNER_TEMP/preview.json"; exit 1; }
+
+      - name: Post the address
+        id: comment
+        if: steps.pull-request.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PR_NUMBER: ${{ steps.pull-request.outputs.number }}
+        run: node checks/deploy/preview.ts comment "$RUNNER_TEMP/preview.json"
+
+      - name: Smoke check
+        if: steps.pull-request.outputs.number != ''
+        env:
+          ADDRESS: ${{ steps.comment.outputs.address }}
+        run: node checks/deploy/smoke.ts "$ADDRESS" "$RUNNER_TEMP/site/dist"
+
+  # One build of the merge commit, after the whole of CI passed on it. The
+  # artifact of the pull request is never reused. This job installs the
+  # project's dependencies, so it holds no secret.
+  build:
+    name: Build
+    if: >-
+      github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_branch == 'main'
+      && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # The commit CI passed on. It is a commit of main: the run it comes
+      # from is a push to main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The site, with the Generic Resume rendered into it as /resume.pdf.
+      - name: Build the site
+        run: pnpm build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  # Every merge deploys, documentation-only ones included. A failure leaves
+  # the previous site up.
+  deploy:
+    name: Production
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the deploy token, and only main can use it.
+    environment:
+      name: production
+      url: ${{ env.PRODUCTION_ADDRESS }}
+    permissions:
+      contents: read
+    steps:
+      # main, and only main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+
+      # Wrangler and nothing else, never the project's dependencies.
+      - name: Install Wrangler from the lockfile
+        run: |
+          node checks/deploy/wrangler.ts stage "$RUNNER_TEMP/wrangler"
+          pnpm --dir "$RUNNER_TEMP/wrangler" install --frozen-lockfile --ignore-scripts
+          node checks/deploy/wrangler.ts verify "$RUNNER_TEMP/wrangler"
+
+      # The built site is data: extracted outside the workspace, uploaded,
+      # compared, and never run.
+      - name: Download the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site/dist
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          cp wrangler.jsonc "$RUNNER_TEMP/site/wrangler.jsonc"
+          pnpm --dir "$RUNNER_TEMP/wrangler" exec wrangler deploy \
+            --config "$RUNNER_TEMP/site/wrangler.jsonc"
+
+      # The main page answers 200 with the header set, and it and
+      # /resume.pdf are the bytes just built.
+      - name: Smoke check
+        run: node checks/deploy/smoke.ts "$PRODUCTION_ADDRESS" "$RUNNER_TEMP/site/dist"
