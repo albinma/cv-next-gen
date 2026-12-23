@@ -24,6 +24,7 @@ Every command is a package script, so `pnpm <name>` is the whole interface.
 | `pnpm site:check` | Builds the site and runs the build gates |
 | `pnpm test:browser` | Builds the site and runs the browser suite. Needs Docker |
 | `pnpm screenshots` | Regenerates the page screenshots in the pinned container. Needs Docker |
+| `pnpm settings:check` | Compares the ruleset on `main` and the pull request creation policy, as GitHub holds them, with `checks/ruleset.json`. Needs the network |
 | `pnpm skills:check` | Fails when `.claude/skills/` differs from `.agents/skills/` |
 | `pnpm verify` | Everything the aggregate check runs, locally. `pnpm verify <step>` runs one step |
 
