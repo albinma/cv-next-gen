@@ -364,7 +364,9 @@ describe("the workflow", () => {
 
   it("runs from main and holds its key in an environment", () => {
     expect(code).toContain("pull_request_target:");
-    expect(code).toContain("environment: merge");
+    expect(code).toMatch(
+      /environment:\n {6}name: merge\n {6}deployment: false\n/,
+    );
     expect(code).toContain("permissions: {}");
   });
 

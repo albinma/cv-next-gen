@@ -353,7 +353,9 @@ describe("the reviewer as it is committed", () => {
   it("runs from main and installs nothing of the project", () => {
     const workflow = read(".github", "workflows", "review.yml");
     expect(workflow).toContain("pull_request_target:");
-    expect(workflow).toContain("environment: review");
+    expect(workflow).toMatch(
+      /environment:\n {6}name: review\n {6}deployment: false\n/,
+    );
     expect(workflow).toContain("install_args: node claude");
     // The steps as they run, without the comments that explain them.
     const steps = workflow.replace(/#.*$/gm, "");
