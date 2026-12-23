@@ -159,12 +159,8 @@ describe("patternCovers", () => {
   });
 
   it("reads a dot as a dot", () => {
-    expect(
-      patternCovers(
-        "https://next.albinma.com/*",
-        new URL("https://nextxalbinma.com/"),
-      ),
-    ).toBe(false);
+    const address = new URL("https://next.albinma.com/resumexpdf");
+    expect(patternCovers("/resume.pdf", address)).toBe(false);
   });
 });
 
