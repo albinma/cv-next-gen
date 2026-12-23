@@ -29,7 +29,7 @@ The first, third and fourth rewrite a page on its way out, so they were checked 
 
 - **An account-owned API token**, made under Manage account, Account API tokens, Create token. It has one permission policy: the scope "Specified Workers" with only `albinma-com` selected, and the permission "Individual Workers" at the access level "Editor". No other policy, no zone, and no expiry. It starts with `cfat_`.
 - **What it was seen to do** on 2026-12-22: it deploys `albinma-com`, it creates and deletes a preview of it, and Cloudflare refuses it when it tries to create another Worker.
-- **Where it is kept**: the owner's password manager, and the secret `CLOUDFLARE_API_TOKEN` in the GitHub environment `deploy` (below).
+- **Where it is kept**: the owner's password manager, and the secret `CLOUDFLARE_API_TOKEN` in the GitHub environment `production` (below).
 - **To rotate it**: make a new token the same way, replace the secret, then delete the old token on the Account API tokens page.
 
 ## GitHub
@@ -38,7 +38,7 @@ The first, third and fourth rewrite a page on its way out, so they were checked 
 
 No workflow uses these yet. They were made by hand on 2026-12-22, for the deploy workflow to be built on:
 
-- **An environment named `deploy`**, with its deployment branches restricted to `main`. It was restricted before the token went in.
+- **An environment named `production`**, with its deployment branches restricted to `main`. It was restricted before the token went in. There is no environment for previews: a preview is made on the production Worker with the same token, so the job that makes one uses this environment too, with `deployment: false` so that a preview is not recorded as a production deployment.
 - **A variable named `CLOUDFLARE_ACCOUNT_ID` in that environment**: the ID of the Cloudflare account. It is not a secret. The dashboard shows it under Workers & Pages, Account details. Wrangler reads it under this name.
 - **A secret named `CLOUDFLARE_API_TOKEN` in that environment**: the deploy token above. Wrangler reads it under this name.
 
@@ -85,7 +85,7 @@ GitHub shows these to an administrator only, so no check reads them. Each is a l
 - CodeQL default setup is configured.
 - Dependabot alerts are enabled, and Dependabot security updates and version updates are not.
 - "Allow auto-merge" is enabled, as long as the switch in the workflow is on.
-- The environments `review`, `merge` and `deploy` are restricted to `main`.
+- The environments `review`, `merge` and `production` are restricted to `main`.
 - The Actions policy `review` allows `pull_request_target` for the review and auto-merge workflows and for nothing else.
 
 ## Procedures
