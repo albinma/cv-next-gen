@@ -50,7 +50,7 @@ wrangler.jsonc                         the Worker, read from main
 2. `build` checks that commit out, installs and runs `pnpm build`. It holds no secret.
 3. `deploy` runs `wrangler deploy` with that build, then the smoke check against `next.albinma.com`.
 
-Every merge deploys, documentation-only ones included. Deploys run one at a time, in order, and are never cancelled once started. A red `main` or a failed deploy leaves the previous site up, and GitHub's failure email is the only alert.
+Every merge deploys, documentation-only ones included. Deploys run one at a time, in order, and are never cancelled once started. Only one deploy waits at a time: a newer one takes the place of the one waiting, and holds everything that one would have deployed. A red `main` or a failed deploy leaves the previous site up, and GitHub's failure email is the only alert.
 
 ## The smoke check
 

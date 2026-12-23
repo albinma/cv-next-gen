@@ -24,11 +24,14 @@ permissions: {}
 # branch, and for the removal of a closed pull request's preview
 # (preview-cleanup.yml uses the same group). Any other run does nothing and
 # gets a group of its own, so that it never takes a deploy's place in line.
+# GitHub keeps one waiting run for each group: when a newer deploy arrives
+# while one waits, the newer one takes its place, and it holds everything
+# the older one would have deployed.
 concurrency:
   group: >-
     ${{
       (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && 'production')
-      || (github.event.workflow_run.event == 'pull_request' && format('preview-{0}', github.event.workflow_run.head_branch))
+      || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && format('preview-{0}', github.event.workflow_run.head_branch))
       || github.run_id
     }}
   cancel-in-progress: false
