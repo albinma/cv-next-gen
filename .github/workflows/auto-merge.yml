@@ -42,8 +42,12 @@ jobs:
     name: Merge policy
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Holds the App's private key, and only main can use it.
-    environment: merge
+    # Holds the App's private key, and only main can use it. The
+    # environment is a locked box, not a place to deploy to, so no
+    # deployment is recorded.
+    environment:
+      name: merge
+      deployment: false
     permissions:
       contents: read
       pull-requests: read

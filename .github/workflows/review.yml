@@ -36,8 +36,12 @@ jobs:
     # script instead, before the token is used.
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # Holds CLAUDE_CODE_OAUTH_TOKEN, and only main can use it.
-    environment: review
+    # Holds CLAUDE_CODE_OAUTH_TOKEN, and only main can use it. The
+    # environment is a locked box, not a place to deploy to, so no
+    # deployment is recorded.
+    environment:
+      name: review
+      deployment: false
     permissions:
       contents: read
       # To post the findings and to add the ready-for-human label.
