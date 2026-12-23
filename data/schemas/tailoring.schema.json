@@ -105,9 +105,22 @@
     },
     "coverLetter": {
       "title": "CoverLetterFurniture",
-      "description": "The Cover Letter furniture. The check never reads it. Its fields are fixed with the Cover Letter template: docs/SPEC.md section 22.",
+      "description": "The Cover Letter furniture: the two lines around the Cover Letter text. The check never reads it. A Tailoring with Cover Letter text needs both, and the letter shows no date.",
       "type": "object",
-      "additionalProperties": true
+      "additionalProperties": false,
+      "required": ["greeting", "closing"],
+      "properties": {
+        "greeting": {
+          "description": "The line above the text, as the letter shows it: Dear hiring team,",
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        },
+        "closing": {
+          "description": "The line below the text, above the owner's name: Kind regards,",
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$"
+        }
+      }
     }
   }
 }

@@ -141,6 +141,25 @@
   }
 ]
 
+// Side projects. Only a Tailored Resume carries the section.
+#if "projects" in doc [
+  == Projects
+
+  #for project in doc.projects {
+    block(breakable: false, below: size("resume.gap-entry"), {
+      heading(level: 3, project.name)
+      muted({
+        project.description
+        if "url" in project { "  |  " + address(project.url) }
+      })
+    })
+    if project.achievements.len() > 0 {
+      list(..project.achievements)
+    }
+    v(size("resume.gap-entry"), weak: true)
+  }
+]
+
 #if doc.skills.len() > 0 [
   == Skills
 

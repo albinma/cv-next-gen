@@ -23,13 +23,10 @@ rewordings:
   side-project-game: Wrote a game in Go.
 summary: Engineer with 9+ years of work in Rust and SQL, and I've built AI tools since I was an Intern. As Lead I made builds 30% faster for 4 teams at New Co, and I'm still at it. Given the choice I'd do it again, and I'll say so.
 coverLetter:
-  date: "2 June 2025"
-  recipient: The 3 founders of Made Up Inc
+  # The furniture is exempt from the number rule: this 3 is no metric.
+  greeting: Dear 3 founders of Made Up Inc,
+  closing: Regards,
 ---
-
-Dear hiring team,
 
 In 9 years I have worked mostly on build systems. At New Co I cut build time
 by 30% for 4 teams, and I would like to do the same for Made Up Inc.
-
-Regards

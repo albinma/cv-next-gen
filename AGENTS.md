@@ -32,7 +32,7 @@ Career Data is YAML under `data/career/`, read only through the typed loader. Be
 
 ## The Tailoring check
 
-`pnpm app check` says whether a Tailoring adds a claim that is not in Career Data. It is plain code with fixed rules, and the only gate. Before adding or changing a rule, the quantity list or the Tailoring schema: a rule needs a failing fixture, and the fixtures are fake. See `docs/agents/tailoring.md`.
+`pnpm app check` says whether a Tailoring adds a claim that is not in Career Data. It is plain code with fixed rules, and the only gate. Before adding or changing a rule, the quantity list or the Tailoring schema: a rule needs a failing fixture, and the fixtures are fake. `pnpm app render` runs it first, with no way to skip it. Before drafting a Tailoring, use the `tailoring` skill. See `docs/agents/tailoring.md`.
 
 ## Resume rendering
 

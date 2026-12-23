@@ -6,8 +6,11 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import type { ResolvedResume } from "../career-data/load.ts";
-import { assertResolved } from "./resolve.ts";
+import type {
+  ResolvedCoverLetter,
+  ResolvedResume,
+} from "../career-data/load.ts";
+import { assertResolved, assertResolvedCoverLetter } from "./resolve.ts";
 
 export const root = path.join(import.meta.dirname, "..", "..", "..");
 
@@ -19,8 +22,13 @@ export const fontFolder = path.join(root, "src", "design", "fonts");
 
 const template = path.join(root, "src", "resume", "resume.typ");
 
+const letterTemplate = path.join(root, "src", "resume", "cover-letter.typ");
+
 /** A resume is two pages at most. A spec value, changed by pull request. */
 export const maxPages = 2;
+
+/** A Cover Letter is one page. A spec value, changed by pull request. */
+export const maxLetterPages = 1;
 
 /** The resolution of the page images. Changing it changes every snapshot. */
 export const snapshotPpi = 144;
@@ -81,10 +89,13 @@ export function commitTime(): number {
  * written anywhere outside private/. The message never holds a value.
  */
 export function assertMayWrite(
-  document: ResolvedResume,
+  document: { kind?: string; contact?: unknown },
   out: string,
   allowed: string = privateFolder,
 ): void {
+  // Only a document that says it is the Generic Resume, and carries no
+  // contact block, may go anywhere. A Cover Letter has no kind and never
+  // passes here.
   if (document.kind === "generic" && document.contact === undefined) return;
   const inside = path.relative(path.resolve(allowed), path.resolve(out));
   if (inside === "" || inside.startsWith("..") || path.isAbsolute(inside)) {
@@ -97,6 +108,11 @@ export function assertMayWrite(
 export interface RenderOptions {
   /** The PDF creation timestamp, in seconds. */
   timestamp: number;
+  /**
+   * The one folder that may hold a document with Private Contact Details.
+   * It is private/ of this repo. Only a test gives another: a fake one.
+   */
+  privateFolder?: string;
 }
 
 /**
@@ -141,7 +157,7 @@ function compile(
   extra: string[],
 ): void {
   assertResolved(document);
-  assertMayWrite(document, out);
+  assertMayWrite(document, out, options.privateFolder);
   compileTemplate(
     template,
     out,
@@ -185,4 +201,26 @@ export function renderPages(
     .sort(
       (a, b) => Number(page.exec(a)?.[1] ?? 0) - Number(page.exec(b)?.[1] ?? 0),
     );
+}
+
+/**
+ * Render the resolved document of a Cover Letter to one PDF file. It
+ * always carries Private Contact Details, so the file is under private/.
+ */
+export function renderCoverLetter(
+  document: ResolvedCoverLetter,
+  file: string,
+  options: RenderOptions,
+): void {
+  assertResolvedCoverLetter(document);
+  assertMayWrite(document, file, options.privateFolder);
+  compileTemplate(
+    letterTemplate,
+    file,
+    {
+      document: JSON.stringify(document),
+      "max-pages": String(maxLetterPages),
+    },
+    options,
+  );
 }
