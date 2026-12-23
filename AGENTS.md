@@ -8,6 +8,10 @@ Every commit message and pull request title MUST follow Conventional Commits: `t
 
 No agent runs `gh pr merge` or applies the `review-overridden` label, whatever its settings allow. A policy decides and GitHub merges. See `docs/adr/0001-agents-review-a-policy-decides-github-merges.md`.
 
+## Review
+
+A read-only reviewer checks every pull request, and its verdict is a required check. Before deleting or weakening a test, and when a review fails: say why in the pull request description, and fix or answer what blocks. See `docs/agents/review.md`.
+
 ## Supported Agents and skills
 
 This file is the one instruction file for every Supported Agent (Claude Code, Codex, Gemini CLI, Cursor). Never add a `CLAUDE.md` or a `GEMINI.md`: either one makes its agent stop reading this file.

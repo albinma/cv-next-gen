@@ -1,0 +1,66 @@
+name: Review
+
+# The second required check: a read-only reviewer in a fresh context, on
+# every pull request that is not a draft. See docs/SPEC.md sections 13 and
+# 15, and docs/agents/review.md.
+#
+# `pull_request_target` runs this file, the review script and the reviewer's
+# definition as they are on main, whatever the pull request changes. The job
+# holds a secret, so it never checks out, installs, builds or runs anything
+# from the pull request, and never installs the project's dependencies: the
+# pull request reaches it only as files to read.
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    # "labeled" and "unlabeled" are here for the override label.
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+      - converted_to_draft
+      - labeled
+      - unlabeled
+
+permissions: {}
+
+# A newer run of a pull request cancels the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Review
+    # No `if`: a skipped job counts as a passed check. A draft fails in the
+    # script instead, before the token is used.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Holds CLAUDE_CODE_OAUTH_TOKEN, and only main can use it.
+    environment: review
+    permissions:
+      contents: read
+      # To post the findings and to add the ready-for-human label.
+      pull-requests: write
+      issues: write
+    steps:
+      # main, with its whole history: the diff needs the commit the pull
+      # request branched from.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Node for the review script, and the reviewer's pinned Claude Code.
+      # Nothing else, and no `pnpm install`.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node claude
+
+      - name: Review the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_ACTION: ${{ github.event.action }}
+        run: node checks/review/run.ts
