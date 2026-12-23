@@ -153,7 +153,7 @@ A Project qualifies only if all four hold: the owner made the key decisions, it 
 
 Initial selection, changeable by pull request:
 
-- **WrenchPad** (side project): one person shipping a mobile app, API, web page and infrastructure to production. AI-assisted development is one decisions section, not the headline. It links the live product and does not depend on the source repo being public.
+- **Wrench Pad** (side project): one person taking a product from idea to the App Store, as a mobile app, API, web site and infrastructure. How the work was run with coding agents is the spine of the story, and its decisions section. It links the live product and does not depend on the source repo being public.
 - **TouchBistro legacy modernization**: leading a migration of production systems, with the CI/CD work as one of its decisions.
 - **Hallcon B2B order infrastructure**: architecture designed from the ground up. The message queue rollout at the same Employer was built for this system, so the two are one Project and one Case Study.
 - The fourth slot is empty at launch. It is reserved for the Hallcon vehicle route detection work, if the owner can reconstruct the story and stand behind its outcome.
