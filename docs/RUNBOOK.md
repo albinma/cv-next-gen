@@ -2,7 +2,45 @@
 
 What is set by hand, and the procedures that are run by hand. `docs/SPEC.md` section 16 lists everything this file will hold.
 
+## Cloudflare
+
+All of this was set by hand on 2026-12-22, in the owner's account, which holds the zone `albinma.com`. No check reads any of it.
+
+### The Worker and the temporary hostname
+
+- **A Worker named `albinma-com`**, the name in `wrangler.jsonc`: static assets only, workers.dev off, no routes. The deploy token cannot create a Worker, so the owner made it with their own login: `pnpm exec wrangler login`, one `pnpm exec wrangler deploy` of a placeholder page, then `pnpm exec wrangler logout`. The placeholder is what the Worker serves until the first deploy from CI. To rebuild the Worker, do the same.
+- **The custom domain `next.albinma.com`**, the temporary hostname until cutover. Workers & Pages, the Worker, Settings, Domains & Routes, Add, Custom Domain. It is attached for production only, not for previews. Where a preview is served is not settled by this setup: the one made on 2026-12-22 had no address (`docs/SPEC.md` section 21, item 3). Cloudflare adds the DNS record and a certificate for that one hostname. Detaching the domain leaves the certificate behind: remove it under SSL/TLS, Edge Certificates.
+- **A deploy leaves the domain attached.** The configuration has no `routes`, and a deploy made on 2026-12-22 after the domain was attached did not detach it (`docs/SPEC.md` section 21, item 2).
+
+A Mac that looked the hostname up before its record existed keeps answering that there is no such name, for up to 30 minutes, while a browser on the same machine may already reach it. `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` clears it.
+
+### Zone settings
+
+These four are off on `albinma.com`:
+
+- **Email Address Obfuscation**: Security, Settings, filter by "Client-side abuse".
+- **Bot Fight Mode**: Security, Settings, filter by "Bot traffic".
+- **Rocket Loader**: Speed, Settings, Content Optimization.
+- **The automatic Web Analytics snippet**: Web Analytics, at the account level. Either the site is not listed there, or Manage site shows the automatic setup on "Disable". The site is never added.
+
+The first, third and fourth rewrite a page on its way out, so they were checked from outside: a page holding an email address and a script was deployed, and `https://next.albinma.com/` returned it byte for byte. Bot Fight Mode does not show that way.
+
+### The deploy token
+
+- **An account-owned API token**, made under Manage account, Account API tokens, Create token. It has one permission policy: the scope "Specified Workers" with only `albinma-com` selected, and the permission "Individual Workers" at the access level "Editor". No other policy, no zone, and no expiry. It starts with `cfat_`.
+- **What it was seen to do** on 2026-12-22: it deploys `albinma-com`, it creates and deletes a preview of it, and Cloudflare refuses it when it tries to create another Worker.
+- **Where it is kept**: the owner's password manager, and the secret `CLOUDFLARE_API_TOKEN` in the GitHub environment `production` (below).
+- **To rotate it**: make a new token the same way, replace the secret, then delete the old token on the Account API tokens page.
+
 ## GitHub
+
+### What the deploy needs
+
+No workflow uses these yet. They were made by hand on 2026-12-22, for the deploy workflow to be built on:
+
+- **An environment named `production`**, with its deployment branches restricted to `main`. It was restricted before the token went in. There is no environment for previews: a preview is made on the production Worker with the same token, so the job that makes one uses this environment too, with `deployment: false` so that a preview is not recorded as a production deployment.
+- **A variable named `CLOUDFLARE_ACCOUNT_ID` in that environment**: the ID of the Cloudflare account. It is not a secret. The dashboard shows it under Workers & Pages, Account details. Wrangler reads it under this name.
+- **A secret named `CLOUDFLARE_API_TOKEN` in that environment**: the deploy token above. Wrangler reads it under this name.
 
 ### What the review workflow needs
 
@@ -47,7 +85,7 @@ GitHub shows these to an administrator only, so no check reads them. Each is a l
 - CodeQL default setup is configured.
 - Dependabot alerts are enabled, and Dependabot security updates and version updates are not.
 - "Allow auto-merge" is enabled, as long as the switch in the workflow is on.
-- The environments `review` and `merge` are restricted to `main`.
+- The environments `review`, `merge` and `production` are restricted to `main`.
 - The Actions policy `review` allows `pull_request_target` for the review and auto-merge workflows and for nothing else.
 
 ## Procedures
