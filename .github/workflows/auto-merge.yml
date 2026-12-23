@@ -1,0 +1,67 @@
+name: Auto-merge
+
+# A policy decides which pull requests GitHub may merge on its own, and this
+# workflow tells GitHub. No agent and no person merges an eligible pull
+# request. See docs/SPEC.md section 15, ADR 0001 and docs/agents/merge.md.
+#
+# `pull_request_target` runs this file, the script and the policy file as
+# they are on main, whatever the pull request changes. The job holds the
+# GitHub App's private key, so it checks out nothing from the pull request
+# and installs nothing: the pull request reaches it only through the API.
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    # Every event that can change the answer: a push, a draft, a label, and
+    # "edited" for a change of the branch it merges into.
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - edited
+      - ready_for_review
+      - converted_to_draft
+      - labeled
+      - unlabeled
+
+permissions: {}
+
+# One run at a time for a pull request, and never a cancelled one: a run
+# that has to disable auto-merge always finishes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+env:
+  # THE SWITCH. "off": the decision is worked out and reported, and nothing
+  # is changed. "on": auto-merge is enabled on an eligible pull request and
+  # disabled on any other. Only the owner changes this line.
+  AUTO_MERGE: "off"
+
+jobs:
+  decide:
+    name: Merge policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Holds the App's private key, and only main can use it.
+    environment: merge
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # main, and only main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Node for the script. Nothing else, and no `pnpm install`.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node
+
+      - name: Decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          MERGE_APP_CLIENT_ID: ${{ vars.MERGE_APP_CLIENT_ID }}
+          MERGE_APP_PRIVATE_KEY: ${{ secrets.MERGE_APP_PRIVATE_KEY }}
+        run: node checks/merge-policy/run.ts

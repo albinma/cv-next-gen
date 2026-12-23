@@ -6,7 +6,7 @@ Every commit message and pull request title MUST follow Conventional Commits: `t
 
 ## Never merge
 
-No agent runs `gh pr merge` or applies the `review-overridden` label, whatever its settings allow. A policy decides and GitHub merges. See `docs/adr/0001-agents-review-a-policy-decides-github-merges.md`.
+No agent runs `gh pr merge` or applies the `review-overridden` label, whatever its settings allow. A policy decides and GitHub merges. Before changing `.github/merge-policy.yml`, `checks/ruleset.json` or the auto-merge workflow: only the owner changes the rules. See `docs/agents/merge.md` and `docs/adr/0001-agents-review-a-policy-decides-github-merges.md`.
 
 ## Review
 

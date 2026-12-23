@@ -22,6 +22,7 @@
     "resume:check": "node checks/resume/check.ts",
     "site:check": "node checks/site/check.ts",
     "values:check": "node checks/raw-values/check.ts",
+    "settings:check": "node checks/settings/check.ts",
     "tokens": "node src/lib/tokens/tokens.ts",
     "career:types": "node src/lib/career-data/generate-types.ts",
     "verify": "node src/lib/verify.ts"
