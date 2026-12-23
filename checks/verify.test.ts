@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { runSteps, selectSteps, steps, type Step } from "./verify.ts";
 
-const root = path.join(import.meta.dirname, "..", "..");
+const root = path.join(import.meta.dirname, "..");
 
 const pass: Step = { name: "pass", pnpm: ["run", "pass"] };
 const fail: Step = { name: "fail", pnpm: ["run", "fail"] };

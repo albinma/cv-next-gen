@@ -137,6 +137,16 @@ export function decide(
   return { eligible: reasons.length === 0, reasons };
 }
 
+/**
+ * Whether auto-merge is enabled on a pull request the policy does not
+ * allow. The auto-merge workflow disables it, but that run can fail or
+ * come late, so the required review check asks the same question and
+ * never passes while the answer is yes.
+ */
+export function strayAutoMerge(decision: Decision, enabled: boolean): boolean {
+  return enabled && !decision.eligible;
+}
+
 export type Switch = "on" | "off";
 
 /** The switch of the workflow. Anything but the exact word "on" is off. */

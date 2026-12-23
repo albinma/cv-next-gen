@@ -365,7 +365,7 @@ describe("the reviewer as it is committed", () => {
     // A skipped job would count as a passed check.
     expect(steps).not.toMatch(/^\s+if:/m);
     expect(read("checks", "review", "run.ts")).not.toMatch(
-      /from "(?!node:|\.\/review\.ts)/,
+      /from "(?!node:|\.\/review\.ts|\.\.\/merge-policy\/policy\.ts)/,
     );
     expect(read("checks", "review", "review.ts")).not.toMatch(/^import /m);
   });

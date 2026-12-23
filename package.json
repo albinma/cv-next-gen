@@ -25,7 +25,7 @@
     "settings:check": "node checks/settings/check.ts",
     "tokens": "node src/lib/tokens/tokens.ts",
     "career:types": "node src/lib/career-data/generate-types.ts",
-    "verify": "node src/lib/verify.ts"
+    "verify": "node checks/verify.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

@@ -52,6 +52,12 @@ The decision and its reasons are in the job summary of the `Auto-merge` run.
 - **The workflow token only reads.** What changes auto-merge is a short-lived token of the owner's GitHub App, made from its private key, for this repository, with pull requests write and contents write.
 - **It never merges.** It only switches GitHub auto-merge on or off. The ruleset on `main` still requires `CI` and `Review`.
 
+## The second lock
+
+The auto-merge run can fail, or come after the review. So the review check, which is required and runs on every push and every label, asks the policy the same question. When auto-merge is enabled on a pull request the policy does not allow, it disables it, and it fails if it cannot. That covers a later push that leaves the list, and the `review-overridden` label, which makes the review pass at once.
+
+`pnpm verify` and its list of steps live in `checks/verify.ts`, not under `src/lib/`: the runner of the gates is a gate, so it is not on the eligible list.
+
 ## The settings check
 
 `pnpm settings:check` reads the ruleset on `main` and the pull request creation policy from GitHub and fails when they differ from `checks/ruleset.json`. It runs in `CI` on every pull request and every push to `main`, and by hand from the Actions tab. It needs the network and no credential.
