@@ -38,6 +38,10 @@ Typst renders the resume from a resolved document, and committed page snapshots 
 
 Astro builds the site from Career Data, with nothing inline and every style value a token. Before adding or changing a page, a component, a style, a token or `_headers`: the build gates and the committed screenshots must still pass, and the screenshots are regenerated in a container. See `docs/agents/site.md`.
 
+## Previews and deploys
+
+A pull request gets a preview and a merge to `main` deploys, from workflows that run from `main`. Before changing `.github/workflows/deploy.yml`, `.github/workflows/preview-cleanup.yml`, `checks/deploy/` or `wrangler.jsonc`: no job that holds the deploy token installs the project or runs anything a pull request built. See `docs/agents/deploy.md`.
+
 ## Agent skills
 
 ### Issue tracker

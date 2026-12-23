@@ -5,6 +5,9 @@
   "name": "albinma-com",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
+  // Worker Previews are served on the workers.dev preview address. Without
+  // this line they follow `workers_dev` and a preview has no address.
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",

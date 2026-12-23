@@ -9,7 +9,8 @@ All of this was set by hand on 2026-12-22, in the owner's account, which holds t
 ### The Worker and the temporary hostname
 
 - **A Worker named `albinma-com`**, the name in `wrangler.jsonc`: static assets only, workers.dev off, no routes. The deploy token cannot create a Worker, so the owner made it with their own login: `pnpm exec wrangler login`, one `pnpm exec wrangler deploy` of a placeholder page, then `pnpm exec wrangler logout`. The placeholder is what the Worker serves until the first deploy from CI. To rebuild the Worker, do the same.
-- **The custom domain `next.albinma.com`**, the temporary hostname until cutover. Workers & Pages, the Worker, Settings, Domains & Routes, Add, Custom Domain. It is attached for production only, not for previews. Where a preview is served is not settled by this setup: the one made on 2026-12-22 had no address (`docs/SPEC.md` section 21, item 3). Cloudflare adds the DNS record and a certificate for that one hostname. Detaching the domain leaves the certificate behind: remove it under SSL/TLS, Edge Certificates.
+- **The custom domain `next.albinma.com`**, the temporary hostname until cutover. Workers & Pages, the Worker, Settings, Domains & Routes, Add, Custom Domain. It is attached for production only, not for previews. Cloudflare adds the DNS record and a certificate for that one hostname. Detaching the domain leaves the certificate behind: remove it under SSL/TLS, Edge Certificates.
+- **A preview is served on the workers.dev preview address**, not on the custom domain. The preview made by hand on 2026-12-22 had no address, because Preview URLs follow `workers_dev` unless the configuration says otherwise. `wrangler.jsonc` now sets `preview_urls` to true, which takes effect with the first deploy from CI. That a preview then has an address, and serves `_headers`, is proven by the first green `Preview` job of the `Deploy` workflow and not before (`docs/SPEC.md` section 21, items 3 and 4).
 - **A deploy leaves the domain attached.** The configuration has no `routes`, and a deploy made on 2026-12-22 after the domain was attached did not detach it (`docs/SPEC.md` section 21, item 2).
 
 A Mac that looked the hostname up before its record existed keeps answering that there is no such name, for up to 30 minutes, while a browser on the same machine may already reach it. `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` clears it.
@@ -36,17 +37,20 @@ The first, third and fourth rewrite a page on its way out, so they were checked 
 
 ### What the deploy needs
 
-No workflow uses these yet. They were made by hand on 2026-12-22, for the deploy workflow to be built on:
+`.github/workflows/deploy.yml` and `.github/workflows/preview-cleanup.yml` need all of these (`docs/agents/deploy.md`). The first three were made by hand on 2026-12-22:
 
 - **An environment named `production`**, with its deployment branches restricted to `main`. It was restricted before the token went in. There is no environment for previews: a preview is made on the production Worker with the same token, so the job that makes one uses this environment too, with `deployment: false` so that a preview is not recorded as a production deployment.
 - **A variable named `CLOUDFLARE_ACCOUNT_ID` in that environment**: the ID of the Cloudflare account. It is not a secret. The dashboard shows it under Workers & Pages, Account details. Wrangler reads it under this name.
 - **A secret named `CLOUDFLARE_API_TOKEN` in that environment**: the deploy token above. Wrangler reads it under this name.
+- **The path `.github/workflows/preview-cleanup.yml` in the Actions policy `review`** (below). That workflow runs on `pull_request_target`, and without its path it fails at startup, with no job, every time a pull request closes. `deploy.yml` runs on `workflow_run` and must not be added: the policy allows its paths `pull_request_target` only.
+
+A red `Deploy` run after a merge means the site was not deployed or the smoke check failed, and the previous site is still up. The run names which. A red `Preview` job that says the preview has no address means Preview URLs are off on the Worker: check `preview_urls` in `wrangler.jsonc` on `main` and that `main` has deployed since.
 
 ### What the review workflow needs
 
 `.github/workflows/review.yml` only works once these exist. Each is made by hand:
 
-- **An Actions policy named `review`** (Settings, Actions, Policies). GitHub blocks `pull_request_target` on a public repository unless a policy allows it, and a blocked workflow fails at startup with no job. The policy is active, targets the one workflow path `.github/workflows/review.yml`, and under "Restrict events" allows only `pull_request_target`. It also targets `.github/workflows/auto-merge.yml`, which uses the same trigger. Any other workflow that does needs its path added.
+- **An Actions policy named `review`** (Settings, Actions, Policies). GitHub blocks `pull_request_target` on a public repository unless a policy allows it, and a blocked workflow fails at startup with no job. The policy is active, targets the one workflow path `.github/workflows/review.yml`, and under "Restrict events" allows only `pull_request_target`. It also targets `.github/workflows/auto-merge.yml` and `.github/workflows/preview-cleanup.yml`, which use the same trigger. Any other workflow that does needs its path added.
 - **An environment named `review`**, with its deployment branches restricted to `main`. The workflow runs on `pull_request_target`, which GitHub always runs from `main`, whatever branch the pull request merges into. The restriction is what keeps a workflow pushed on any other branch away from the secret: its jobs are refused before a step runs. Both were tested on 2026-12-22, the second with and without `deployment: false`.
 - **A secret named `CLAUDE_CODE_OAUTH_TOKEN` in that environment**: the reviewer's subscription token. Make it with `claude setup-token` on the owner's machine. It lasts one year. It was made on 2026-12-22 and expires on 2027-12-22. To rotate it, run `claude setup-token` again and replace the secret's value.
 - **A label named `review-overridden`**. Only the owner applies it.
@@ -86,9 +90,23 @@ GitHub shows these to an administrator only, so no check reads them. Each is a l
 - Dependabot alerts are enabled, and Dependabot security updates and version updates are not.
 - "Allow auto-merge" is enabled, as long as the switch in the workflow is on.
 - The environments `review`, `merge` and `production` are restricted to `main`.
-- The Actions policy `review` allows `pull_request_target` for the review and auto-merge workflows and for nothing else.
+- The Actions policy `review` allows `pull_request_target` for the review, auto-merge and preview cleanup workflows and for nothing else.
 
 ## Procedures
+
+### Roll the site back
+
+The normal way back is a revert pull request: it goes through `CI` and the review, merges, and the `Deploy` workflow deploys it like any other merge.
+
+The emergency path, when the site must change before a pull request can merge, is `wrangler rollback` by hand. It needs the owner's own login, because the deploy token is only in GitHub:
+
+1. `pnpm exec wrangler login`
+2. `pnpm exec wrangler deployments list` lists the deployments with their version IDs. The one to go back to is the one before the bad deploy.
+3. `pnpm exec wrangler rollback <version-id> --message "<why>"`. Without a version it goes back one.
+4. `pnpm exec wrangler logout`
+5. Open `https://next.albinma.com/` and see the old site.
+
+A rollback changes what Cloudflare serves and nothing else. `main` still holds the bad commit, and the next merge deploys `main` again, so open the revert pull request straight after. The smoke check does not run on a rollback.
 
 ### Unset `core.hooksPath` on an existing clone
 

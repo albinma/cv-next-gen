@@ -72,6 +72,18 @@ jobs:
           SETTINGS_TOKEN: ${{ matrix.step == 'settings' && github.token || '' }}
         run: pnpm verify "$STEP"
 
+      # The built site, for the preview that deploy.yml makes once this run
+      # has passed. Uploaded only after the build gates passed. This job
+      # holds no secret (docs/agents/deploy.md).
+      - name: Upload the built site
+        if: matrix.step == 'site' && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
   # The one part `pnpm verify` cannot run: a pull request title only exists
   # on GitHub. The ruleset on main requires "CI" below, not this job.
   conventional-commits:
