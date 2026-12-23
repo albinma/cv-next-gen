@@ -68,7 +68,8 @@ jobs:
           STEP: ${{ matrix.step }}
           # Read-only, and only for the settings step: GitHub refuses
           # requests without a token when too many come from one address.
-          GH_TOKEN: ${{ matrix.step == 'settings' && github.token || '' }}
+          # It has a name of its own: a tool that finds GH_TOKEN uses it.
+          SETTINGS_TOKEN: ${{ matrix.step == 'settings' && github.token || '' }}
         run: pnpm verify "$STEP"
 
   # The one part `pnpm verify` cannot run: a pull request title only exists

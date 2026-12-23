@@ -15,7 +15,7 @@ const apiUrl = process.env.GITHUB_API_URL ?? "https://api.github.com";
 const repo = process.env.GITHUB_REPOSITORY ?? "albinma/cv-next-gen";
 
 async function github(url: string): Promise<unknown> {
-  const token = process.env.GH_TOKEN ?? "";
+  const token = process.env.SETTINGS_TOKEN ?? "";
   const response = await fetch(`${apiUrl}${url}`, {
     headers: {
       accept: "application/vnd.github+json",
