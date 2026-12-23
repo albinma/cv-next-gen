@@ -1,6 +1,6 @@
 # Resume rendering
 
-Typst renders every resume from one resolved document, as a pure function: the same commit and the pinned toolchain always give the same bytes. `docs/SPEC.md` section 6 and ADR 0005 are the decision.
+Typst renders every resume and Cover Letter from one resolved document, as a pure function: the same commit and the pinned toolchain always give the same bytes. `docs/SPEC.md` section 6 and ADR 0005 are the decision.
 
 ## The path
 
@@ -15,6 +15,8 @@ data/career/ + data/generic-resume.yaml
 - **The resolve step decides, the template formats.** Selection, eligibility, order and privacy live in TypeScript. The template shows what the document carries and reads nothing else but the token file. A month reaches it as `2022-01` and it writes `Jan 2022`.
 - **`src/resume/tokens.json` is generated** from `src/design/tokens.json` by `pnpm tokens`, and committed. A unit test fails on a stale file.
 - **The template and tokens are placeholders** until the visual direction is chosen (slice 8). Restyle them only when the owner asks: every taste call is the owner's, made in Figma.
+
+The Tailored Resume takes the same path from `resolveTailoredResume()`, with the same template, and may carry a Projects section, which the schema rejects on the Generic Resume. The Cover Letter has its own resolved document (`data/schemas/resolved-cover-letter.schema.json`) and its own template, `src/resume/cover-letter.typ`, on the same tokens and fonts. `pnpm app render` runs both: `docs/agents/tailoring.md`.
 
 ## Commands
 
@@ -41,7 +43,7 @@ The snapshots are compared byte for byte in CI, on Linux. Identical bytes are co
 Three guards, each tested with fake details:
 
 - The resolved document's schema rejects a `contact` block on the Generic Resume.
-- The renderer refuses to write a document that carries one anywhere outside `private/`.
+- The renderer refuses to write a document that carries one anywhere outside `private/`. A Cover Letter always carries one. `RenderOptions.privateFolder` exists for the tests, which give a fake folder: nothing else sets it.
 - The document reaches Typst as an input, never as a file, so nothing lands in a temporary folder.
 
 An error from the resolve step or the renderer names fields, never values. Keep it that way.

@@ -1,6 +1,8 @@
-# The Tailoring check
+# The Tailoring: the check, the render and the skill
 
 A Tailoring (see `GLOSSARY.md`) may select, reorder and reword Career Data, and never add a claim that is not in it. The Tailoring check is the plain code that says so, the same way every time. `docs/SPEC.md` section 8 and ADR 0006 are the decision. No model passes or fails a Tailoring.
+
+A skill drafts the Tailoring, the check gates it, and `pnpm app render` turns it into a Tailored Resume and a Cover Letter with a review report for the owner.
 
 ## The parts
 
@@ -11,6 +13,19 @@ pnpm app check <tailoring.md>      src/lib/app/app.ts
   checkTailoring()                 checks/tailoring/check.ts
     the rules                      checks/tailoring/rules.ts
     the quantity extractor         checks/tailoring/quantities.ts
+
+pnpm app render <Application>      src/lib/tailoring/render.ts
+  the check, first                 as above
+  readContact()                    src/lib/tailoring/contact.ts
+  resolveTailoredResume()          src/lib/resume/resolve.ts
+  resolveCoverLetter()             src/lib/resume/resolve.ts
+    the resolved documents         data/schemas/resolved-resume.schema.json
+                                   data/schemas/resolved-cover-letter.schema.json
+  renderPdf(), renderCoverLetter() src/lib/resume/render.ts
+    the templates                  src/resume/resume.typ, src/resume/cover-letter.typ
+  reviewReport()                   src/lib/tailoring/report.ts
+
+the drafter                        .agents/skills/tailoring/SKILL.md
 ```
 
 The command takes one path: a Tailoring file, or the folder that holds a `tailoring.md`. It reads Career Data through the typed loader, prints one line per problem, and exits 0 on a pass, 1 on a Tailoring that fails and 2 on a call that is wrong. There is no flag to skip a rule.
@@ -35,14 +50,20 @@ skills: # the Skills list
 rewordings: # optional: Achievement identifier to one sentence
   <Achievement identifier>: <the Rewording>
 summary: <the Rewording of the profile summary> # optional
-coverLetter: {} # optional: the furniture, which the check never reads
+coverLetter: # the furniture, which the check never reads
+  greeting: Dear hiring team,
+  closing: Kind regards,
 ---
+
+The Cover Letter text: plain paragraphs, a blank line between them.
 ```
 
 - The schema rejects an unknown field, so there is no way to write a title, a date or a headline.
 - A Rewording and the summary are each one line. Write a long one as a `>-` block.
 - An Achievement with no Rewording renders its canonical sentence, and the check has nothing to say about it.
-- The fields of `coverLetter` are not fixed yet. The Cover Letter template fixes them (`docs/SPEC.md` section 22).
+- **The furniture is a greeting and a closing, and nothing else.** This is decided, with the owner (`docs/SPEC.md` section 22). The letter shows the top of the resume, the greeting, the text, the closing and the owner's name. It shows no date and no recipient block, so there is no `date` field to forget. The schema rejects any other field, and requires both when `coverLetter` is there.
+- The Cover Letter text is plain. A blank line ends a paragraph, the lines of a paragraph are joined, and nothing in it is markup.
+- Text with no `coverLetter` fails the render. Furniture with no text is no letter.
 
 ## The rules
 
@@ -83,6 +104,29 @@ The owner has accepted each of these, and the owner's review covers them: the re
 - A title, or a word of the canonical summary, may be used in a reworded summary for something it did not mean there.
 - The first word of a Rewording, and the first word of each sentence of the summary, is never read as a name. `Built tools. Initech veteran.` passes as a summary.
 - A quantity or a name that the canonical sentence has may be used again for something else.
+
+## The render
+
+`pnpm app render <the Application folder, or its tailoring.md>` writes into `out/` beside the Tailoring:
+
+| File | Holds |
+| --- | --- |
+| `resume.pdf` | the Tailored Resume: two pages at most |
+| `cover-letter.pdf` | the Cover Letter: one page. Only when the Tailoring has text |
+| `review.md` | the review report |
+
+- **The check runs first, and nothing turns it off.** The command takes one path and no flag: anything that starts with `-` is a wrong call. A Tailoring that fails writes nothing.
+- **Every render removes those three files first.** So `out/` never holds a document from a Tailoring that has stopped passing, and never a resume beside a letter that failed.
+- It exits 0 when the documents were written, 1 when the Tailoring fails the check or cannot be rendered (a page cap, text with no furniture), and 2 when the call is wrong or the contact file cannot be used. The skill fixes a 1 and stops on a 2.
+- It requires the contact file (`docs/agents/private-material.md`) and a Tailoring under `private/`. The renderer refuses to write either document anywhere else.
+- The PDF timestamp is the committer time of `HEAD`, as for the Generic Resume. A render on a dirty tree is allowed.
+- A render of a real Tailoring runs in the main checkout only. CI renders fake ones, into a fake private folder: `src/lib/tailoring/render.test.ts`.
+
+**The review report** is what the owner reads before approving: the check result and its month, the summary beside the canonical one, every Rewording beside its canonical sentence under the heading its owner has on the resume, every omitted Position, and every stretch of more than six months that no Position on the resume covers. Omissions and gaps are reported, never failed. A gap runs up to the month of the render, so a resume whose newest Position was omitted shows it. The time before the first selected Position is not a gap.
+
+## The skill
+
+`.agents/skills/tailoring/` drafts a Tailoring in any Supported Agent, with no model API call. It reads Career Data and the saved Job Posting and nothing else, refuses an empty posting, renders, fixes its own failures for three attempts, and reports the gap list in chat. It never edits a rule or Career Data to pass, and never approves. Change it under `.agents/skills/tailoring/` and run the copy (`docs/agents/skills.md`).
 
 ## Fixtures
 

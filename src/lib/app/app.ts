@@ -4,7 +4,10 @@
 
 import process from "node:process";
 import { run as check } from "../../../checks/tailoring/check.ts";
+import { siteUrl } from "../../site/config.ts";
 import { careerFolder } from "../career-data/load.ts";
+import { commitTime, privateFolder } from "../resume/render.ts";
+import { run as render } from "../tailoring/render.ts";
 
 /** This month, written YYYY-MM. The one place a command reads the clock. */
 function thisMonth(): string {
@@ -21,6 +24,16 @@ export const commands: Record<string, Command> = {
     check(args, {
       career: careerFolder,
       month: thisMonth(),
+      print: (line) => console.log(line),
+    }),
+  // The Tailored render. It runs the check first and takes no flag.
+  render: (args) =>
+    render(args, {
+      career: careerFolder,
+      month: thisMonth(),
+      privateFolder,
+      site: siteUrl,
+      timestamp: commitTime,
       print: (line) => console.log(line),
     }),
 };
