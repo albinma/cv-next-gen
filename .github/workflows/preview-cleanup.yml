@@ -64,9 +64,13 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          # The configuration names ./dist, so it gets an empty one beside
+          # it in case Wrangler looks for the directory.
+          mkdir -p "$RUNNER_TEMP/site/dist"
+          cp wrangler.jsonc "$RUNNER_TEMP/site/wrangler.jsonc"
           if output=$(pnpm --dir "$RUNNER_TEMP/wrangler" exec wrangler preview delete \
             --name "pr-$PR_NUMBER" \
-            --config "$GITHUB_WORKSPACE/wrangler.jsonc" \
+            --config "$RUNNER_TEMP/site/wrangler.jsonc" \
             --skip-confirmation 2>&1); then
             printf '%s\n' "$output"
           elif printf '%s' "$output" | grep -q 'code: 10025'; then
