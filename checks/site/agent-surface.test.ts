@@ -423,6 +423,28 @@ describe("scanFindings", () => {
     ).toHaveLength(1);
   });
 
+  it("refuses a phone number in an attribute and in structured data", () => {
+    const phone = ["index.html: holds something shaped like a phone number"];
+    expect(
+      scan(
+        edit(
+          "index.html",
+          "<h2>Skills</h2>",
+          '<h2 title="Call 202-555-0143, any time">Skills</h2>',
+        ),
+      ),
+    ).toEqual(phone);
+    expect(
+      scan(
+        edit(
+          "index.html",
+          '"name":"Fixture Person"',
+          '"name":"Fixture Person","telephone":"202 555 0143"',
+        ),
+      ),
+    ).toEqual(phone);
+  });
+
   it("refuses a phone number and a link that dials one", () => {
     expect(
       scan(
@@ -441,7 +463,10 @@ describe("scanFindings", () => {
           '<a href="tel:5550143">Call</a><h2>Skills</h2>',
         ),
       ),
-    ).toEqual(["index.html: holds a link that dials a number"]);
+    ).toEqual([
+      "index.html: holds a link that dials a number",
+      "index.html: holds something shaped like a phone number",
+    ]);
     expect(
       scan(
         edit(
@@ -458,6 +483,14 @@ describe("holdsPhoneNumber", () => {
   it("knows a phone number from a date and a quantity", () => {
     for (const number of ["555-0143", "202.555.0143", "+44 20 7946 0958"]) {
       expect(holdsPhoneNumber(`Call ${number} today`)).toBe(true);
+    }
+    for (const text of [
+      "Call 202-555-0143, or write.",
+      "Call 202-555-0143.",
+      "Home, 555-0143",
+      "(202) 555-0143",
+    ]) {
+      expect(holdsPhoneNumber(text)).toBe(true);
     }
     for (const text of [
       "from 2,000 to 50,000 events per second",

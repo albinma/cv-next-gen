@@ -487,11 +487,16 @@ const textFile =
 
 const emailPattern = /[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+/gi;
 
+/** The attributes whose values a visitor, or a visitor's agent, reads. */
+const readAttributes = ["content", "aria-label", "alt", "title", "href"];
+
 /** Whether a text holds something shaped like a phone number. */
 export function holdsPhoneNumber(text: string): boolean {
   const undated = text.replace(/\b\d{4}-\d{2}(-\d{2})?\b/g, " ");
+  // A comma or a dot ends a candidate only where it sits inside a quantity,
+  // as in "2,000": a number at the end of a clause is still a number.
   const candidates = undated.match(
-    /(?<![\w.,])\+?\(?\d[\d\s().-]{5,}\d(?![\w,])/g,
+    /(?<!\w|\d[.,])\+?\(?\d[\d\s().-]{5,}\d(?!\w|[.,]\d)/g,
   );
   return (candidates ?? []).some(
     (candidate) => candidate.replace(/\D/g, "").length >= 7,
@@ -506,7 +511,9 @@ export function holdsPhoneNumber(text: string): boolean {
  * the build is a phone number or dials one.
  *
  * A finding never quotes what it found: the log of a public repo is public.
- * A PDF and an image are not read. The resume check guards the PDF.
+ * Phone numbers are looked for in the text of each page, its structured
+ * data and the attributes a reader meets, and in the text, JSON and XML
+ * files. A PDF and an image are not read: the resume check guards the PDF.
  */
 export function scanFindings(site: Site, source: Source): Finding[] {
   const findings: Finding[] = [];
@@ -529,10 +536,15 @@ export function scanFindings(site: Site, source: Source): Finding[] {
       add(file, "holds a link that dials a number");
     const content = file.endsWith(".html")
       ? elementsOf(text)
-          .filter((element) => element.name === "body")
-          .map((element) => element.text)
-          .join(" ")
-      : /\.(txt|json)$/i.test(file)
+          .flatMap((element) => [
+            // The text of the whole page, structured data included, once.
+            element.name === "html" ? element.text : "",
+            ...readAttributes.flatMap((name) => element.attributes[name] ?? []),
+          ])
+          // Kept apart by something no number holds, so that two values
+          // side by side never read as one.
+          .join(" | ")
+      : /\.(txt|json|xml)$/i.test(file)
         ? text
         : "";
     if (holdsPhoneNumber(content)) {
