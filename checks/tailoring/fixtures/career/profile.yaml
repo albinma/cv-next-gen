@@ -1,0 +1,11 @@
+# The fake Career Data of the Tailoring check. Every entry is made up.
+name: Check Fixture
+headline: The smallest Career Data that exercises every rule
+summary: A made-up engineer who builds AI tools, and whose record only the Tailoring check reads.
+location:
+  city: Testville
+  country: Nowhereland
+contact:
+  email: check@example.com
+  github: https://github.com/example
+  linkedin: https://www.linkedin.com/in/example

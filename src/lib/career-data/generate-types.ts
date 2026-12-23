@@ -17,6 +17,7 @@ const schemaFiles = [
   "generic-resume.schema.json",
   "identifiers.schema.json",
   "resolved-resume.schema.json",
+  "tailoring.schema.json",
 ];
 
 /** The generated file. */

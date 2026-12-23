@@ -1,0 +1,31 @@
+id: new-co
+name: New Co
+description: The newer made-up Employer
+url: https://new-co.example
+positions:
+  - id: new-engineer
+    title: Engineer
+    start: 2018-01
+    end: 2020-12
+    location:
+      city: Testville
+      country: Nowhereland
+    employmentType: permanent
+    skills: [rust]
+    achievements:
+      - id: new-engineer-billing
+        sentence: Rewrote the billing service in Rust with the Payments group.
+  - id: new-lead
+    title: Lead
+    start: 2021-01
+    location:
+      country: Nowhereland
+    employmentType: permanent
+    workArrangement: remote
+    skills: [rust, sql]
+    achievements:
+      - id: new-lead-builds
+        sentence: Cut build time by 30% for 4 teams.
+        metrics: ["30%", "4 teams"]
+      - id: new-lead-reviews
+        sentence: Set up code review for every team.

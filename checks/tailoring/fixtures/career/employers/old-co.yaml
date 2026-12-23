@@ -1,0 +1,26 @@
+id: old-co
+name: Old Co
+description: The older made-up Employer
+url: https://old-co.example
+positions:
+  - id: old-intern
+    title: Intern
+    start: 2013-05
+    end: 2013-08
+    location:
+      country: Nowhereland
+    employmentType: co-op
+    achievements:
+      - id: old-intern-printer
+        sentence: Fixed the office printer.
+  - id: old-contractor
+    title: Contractor
+    start: 2015-01
+    end: 2016-12
+    location:
+      country: Nowhereland
+    employmentType: contract
+    achievements:
+      - id: old-contractor-reports
+        sentence: Automated two weekly reports.
+        metrics: ["two weekly reports"]

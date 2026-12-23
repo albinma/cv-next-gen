@@ -1,0 +1,10 @@
+id: work-project
+name: Work Project
+description: A Project done under a Position
+start: 2021-06
+position: new-lead
+skills: [kubernetes]
+achievements:
+  - id: work-project-services
+    sentence: Moved 9 services to one database.
+    metrics: ["9 services"]

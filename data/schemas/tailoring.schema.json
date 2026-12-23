@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tailoring",
+  "description": "The front matter of a tailoring.md file: the Selection, the Rewordings, the summary, the Skills list and the Cover Letter furniture. The body of the file is the Cover Letter text. It is data, not Career Data: docs/SPEC.md section 8.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["positions", "skills"],
+  "properties": {
+    "positions": {
+      "description": "Listed in the computed order of Career Data, newest first. Any Position may be left out.",
+      "type": "array",
+      "items": {
+        "title": "TailoredPosition",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "achievements"],
+        "properties": {
+          "id": {
+            "description": "A Position identifier.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "achievements": {
+            "description": "Identifiers of Achievements of this Position, or of a Project done under it, in the order the resume shows them.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "projects": {
+      "description": "The Projects section: side projects only, in the order the resume shows them. Absent means no section.",
+      "type": "array",
+      "items": {
+        "title": "TailoredProject",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "achievements"],
+        "properties": {
+          "id": {
+            "description": "The identifier of a Project with no Position.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "achievements": {
+            "description": "Identifiers of Achievements of this Project, in the order the resume shows them.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "skills": {
+      "description": "The Skills the resume shows, in order within a category. An entry is a Skill identifier, or an identifier with the alias to show in place of the display name.",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          {
+            "title": "TailoredSkill",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "alias"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "alias": {
+                "description": "One of the aliases of the Skill, exactly as Career Data lists it.",
+                "type": "string",
+                "pattern": "^\\S(.*\\S)?$"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "rewordings": {
+      "title": "Rewordings",
+      "description": "Achievement identifier to Rewording: one sentence on one line. An Achievement with none renders its canonical sentence.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^\\S(.*\\S)?$"
+      }
+    },
+    "summary": {
+      "description": "The Rewording of the profile summary. Absent means the canonical summary.",
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "coverLetter": {
+      "title": "CoverLetterFurniture",
+      "description": "The Cover Letter furniture. The check never reads it. Its fields are fixed with the Cover Letter template: docs/SPEC.md section 22.",
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
