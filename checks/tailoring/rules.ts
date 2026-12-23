@@ -535,8 +535,11 @@ function startsSentence(text: string, start: number): boolean {
 
 /**
  * The summary, when the Tailoring rewords it: the number rule above, and no
- * name that is not an Employer, a Project, a Skill or an alias in Career
- * Data. A name is a capitalised word that does not start a sentence.
+ * name that is not in Career Data. A name is a capitalised word that does
+ * not start a sentence, other than the pronoun "I". It passes when it is
+ * part of an Employer name, a Project name, a Position title, a Skill name
+ * or an alias, or a word of the canonical summary: a word the owner already
+ * wrote there is not a new claim.
  */
 export function summary(
   data: CareerData,
@@ -554,7 +557,13 @@ export function summary(
   );
   const allowed = partsOf([
     ...data.employers.map((employer) => employer.name),
+    ...data.employers.flatMap((employer) =>
+      employer.positions.map((position) => position.title),
+    ),
     ...data.projects.map((project) => project.name),
+    data.profile.summary,
+    // The pronoun. Its contractions are read as "I" and a lowercase word.
+    "I",
   ]).words;
   const added = tokens(rest).filter(
     (token) =>
@@ -568,7 +577,7 @@ export function summary(
   for (const word of unique(added.map((token) => token.text))) {
     findings.push({
       rule: "summary",
-      message: `the summary has the name "${word}", which is not an Employer, Project, Skill or alias in Career Data`,
+      message: `the summary has the name "${word}", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary`,
     });
   }
   return findings;

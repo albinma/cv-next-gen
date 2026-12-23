@@ -4,7 +4,7 @@ import {
   type CareerData,
 } from "../../src/lib/career-data/load.ts";
 import { fixtureCareer } from "./fixtures.ts";
-import { quantities } from "./quantities.ts";
+import { magnitudeWords, numberWords, quantities } from "./quantities.ts";
 import { yearsOfExperience } from "./rules.ts";
 
 describe("quantities", () => {
@@ -36,7 +36,49 @@ describe("quantities", () => {
   });
 
   it("finds no quantity in a word that only contains a listed one", () => {
-    expect(quantities("often halfway, with one network of tens")).toEqual([]);
+    expect(
+      quantities(
+        "often halfway, once, with one network: a percentage of the unfolded, manifold tenth",
+      ),
+    ).toEqual([]);
+  });
+
+  it("finds the inflected forms of the listed words", () => {
+    expect(
+      quantities(
+        "Doubled, doubling and doubles; tripled, quadrupled; halved, halving, halves",
+      ),
+    ).toEqual([
+      "doubled",
+      "doubling",
+      "doubles",
+      "tripled",
+      "quadrupled",
+      "halved",
+      "halving",
+      "halves",
+    ]);
+    expect(
+      quantities("dozens, hundreds, thousands, millions, billions, tens"),
+    ).toEqual([
+      "dozens",
+      "hundreds",
+      "thousands",
+      "millions",
+      "billions",
+      "tens",
+    ]);
+  });
+
+  it("finds the multiplier forms", () => {
+    expect(
+      quantities("twice, thrice, twofold, tenfold, a hundredfold"),
+    ).toEqual(["twice", "thrice", "twofold", "tenfold", "hundredfold"]);
+  });
+
+  it("has no form twice", () => {
+    const all = [...numberWords, ...magnitudeWords];
+    expect(new Set(all).size).toBe(all.length);
   });
 
   it("leaves out the words two through twelve when told to", () => {
@@ -45,6 +87,11 @@ describe("quantities", () => {
         numberWords: false,
       }),
     ).toEqual(["dozen", "4"]);
+    expect(
+      quantities("tens of teams, twofold, twice, a hundredfold", {
+        numberWords: false,
+      }),
+    ).toEqual(["twice", "hundredfold"]);
   });
 });
 

@@ -56,7 +56,7 @@ coverLetter: {} # optional: the furniture, which the check never reads
 | `quantities` | a quantity in a Rewording that is not in the canonical sentence |
 | `skills` | a Skill named in a Rewording that is neither in the canonical sentence nor referenced by the owner |
 | `names` | a capitalised word after the first word of a Rewording that is neither in the canonical sentence nor in the name of the owning Employer or Project |
-| `summary` | in a reworded summary: a number that is not a listed metric of an Achievement in this Selection, a count of years above what the Position dates give, or a name that is not in Career Data |
+| `summary` | in a reworded summary: a number that is not a listed metric of an Achievement in this Selection, a count of years above what the Position dates give, or a name that is neither in Career Data nor in the canonical summary |
 | `cover-letter` | in the Cover Letter text: the number rule of the summary, and nothing else |
 
 `selection` is not in the table of the spec. It enforces two sentences of the same section: a Rewording is rendered under its owner with no moving, and the Projects section holds side projects only.
@@ -65,19 +65,22 @@ coverLetter: {} # optional: the furniture, which the check never reads
 
 Each of these is a fixed definition, so that the same text always gives the same answer.
 
-- **A quantity** is a digit token or a word from the fixed list in `checks/tailoring/quantities.ts`. A digit token is a whole run of characters that holds a digit, with the punctuation around it dropped: `30%`, `1,200`, `p99`, `$5M`. So `30%` and `30` are two quantities, and `3-region` does not match `3 regions`. A listed word is matched whole, in any case: `halfway` and `doubled` are not on the list.
+- **A quantity** is a digit token or a word from the fixed lists in `checks/tailoring/quantities.ts`. A digit token is a whole run of characters that holds a digit, with the punctuation around it dropped: `30%`, `1,200`, `p99`, `$5M`. So `30%` and `30` are two quantities, and `3-region` does not match `3 regions`.
+- **The quantity words** are the ones the spec names, with their inflected and multiplier forms written out beside them: `doubled`, `doubling`, `halved`, `dozens`, `hundreds`, `tens`, `twice`, `thrice`, `tenfold`. A word is matched whole, in any case, and compared as written: `doubled` in a Rewording does not match `double` in the canonical sentence. Left off the lists on purpose, because they are ordinary words far more often than quantities: `once`, `one`, `single`, `couple`, `second` and the other ordinals, `quarter` and `percentage`. `halfway` only contains a listed word and is not a quantity. On the lists, although each can be a plain noun: `doubles`, `halves`, `nines`. A Rewording that needs one of those in its other sense has to be written another way.
 - **A Skill is named** when the text writes its display name or one of its aliases, in the case Career Data writes it, and not inside a longer word. `Go` names the Skill, `go` and `Google` do not. A named Skill is judged by the `skills` rule alone, whatever digits or capitals its name holds.
 - **The owner** of an Achievement is the Project that owns it, or else the Position. Its Employer is the Employer of that Position, or of the Position its Project was done under. The `skills` rule reads the owner's Skill references. The `names` rule allows each word of the Employer's name and of the owning Project's name.
-- **A name in the summary** is a capitalised word that does not start a sentence. It passes when it is a word of an Employer name or a Project name, or part of a Skill name, an alias or a listed metric of this Selection.
+- **A name in the summary** is a capitalised word that does not start a sentence, other than the pronoun `I` (`I'm` and `I've` included). It passes when it is a word of an Employer name, a Project name or a Position title, part of a Skill name, an alias or a listed metric of this Selection, or a word of the canonical summary: a word the owner already wrote there is not a new claim. Anything else fails, an acronym included: `AI` passes only when it is a Skill, an alias or in the canonical summary.
 - **A number in the summary or the Cover Letter text** passes when it is written inside a listed metric, exactly as the metric lists it, or inside the name of a Skill, an Employer or a Project.
-- **Years of experience** are written `N years` or `N+ years`. N may be at most the months that at least one Position covers, in whole years: a gap between Positions does not count, and a month two Positions share counts once. A current Position runs to the month the check is run in. That month is an argument of the rules, which never read the clock. `src/lib/app/app.ts` reads it once and passes it in, and the clock lint fails a read anywhere in `checks/tailoring/` or `src/lib/tailoring/`. So the answer for one Tailoring and one Career Data changes only when a new month raises the count, and only from fail to pass.
+- **Years of experience** are written `N years` or `N+ years`. This is decided, with the owner: N may be at most the months that at least one Position covers, in whole years: a gap between Positions does not count, and a month two Positions share counts once. A current Position runs to the month the check is run in. That month is an argument of the rules, which never read the clock. `src/lib/app/app.ts` reads it once and passes it in, and the clock lint fails a read anywhere in `checks/tailoring/` or `src/lib/tailoring/`. So the answer for one Tailoring and one Career Data changes only when a new month raises the count, and only from fail to pass.
 
 ## Known limits
 
-The owner's review covers each of these: the review report shows every Rewording beside its canonical sentence.
+The owner has accepted each of these, and the owner's review covers them: the review report shows every Rewording beside its canonical sentence.
 
-- The check cannot tell whether a Rewording kept the meaning, or whether it is one sentence.
-- A lowercase term passes, whether or not it is in the Skill vocabulary.
+- The check cannot tell whether a Rewording kept the meaning, or whether it is one sentence. The schema only holds it to one line.
+- A Skill is matched in the case Career Data writes it, so a lowercase term passes, whether or not it is in the Skill vocabulary.
+- A number in the summary or the Cover Letter text must be written as the metric lists it: `4 teams`, not `four teams`. A digit in the name of the company applied to fails in the Cover Letter text, because only the furniture is exempt.
+- A title, or a word of the canonical summary, may be used in a reworded summary for something it did not mean there.
 - The first word of a Rewording, and the first word of each sentence of the summary, is never read as a name.
 - A quantity or a name that the canonical sentence has may be used again for something else.
 

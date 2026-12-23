@@ -81,6 +81,13 @@ const failing: Record<string, string[]> = {
     'the Rewording of "new-lead-builds" adds the quantity "three", which is not in the canonical sentence [quantities]',
     'the Rewording of "new-lead-reviews" adds the quantity "half", which is not in the canonical sentence [quantities]',
   ],
+  "quantities/inflected": [
+    'the Rewording of "new-lead-builds" adds the quantity "doubled", which is not in the canonical sentence [quantities]',
+    'the Rewording of "new-lead-builds" adds the quantity "hundreds", which is not in the canonical sentence [quantities]',
+    'the Rewording of "new-lead-reviews" adds the quantity "twice", which is not in the canonical sentence [quantities]',
+    'the Rewording of "new-lead-reviews" adds the quantity "halving", which is not in the canonical sentence [quantities]',
+    'the Rewording of "new-lead-reviews" adds the quantity "tenfold", which is not in the canonical sentence [quantities]',
+  ],
   "skills/unreferenced": [
     'the Rewording of "new-lead-builds" names the Skill "kubernetes" (K8s), which is neither in the canonical sentence nor referenced by the Position "new-lead" [skills]',
     'the Rewording of "work-project-services" names the Skill "sql" (Structured Query Language), which is neither in the canonical sentence nor referenced by the Project "work-project" [skills]',
@@ -100,15 +107,29 @@ const failing: Record<string, string[]> = {
     'the summary has the number "dozen", which is not a listed metric of an Achievement in this Selection [summary]',
   ],
   "summary/names": [
-    'the summary has the name "Initech", which is not an Employer, Project, Skill or alias in Career Data [summary]',
-    'the summary has the name "Haskell", which is not an Employer, Project, Skill or alias in Career Data [summary]',
-    'the summary has the name "Certified", which is not an Employer, Project, Skill or alias in Career Data [summary]',
-    'the summary has the name "Architect", which is not an Employer, Project, Skill or alias in Career Data [summary]',
+    'the summary has the name "Initech", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Haskell", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Certified", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Architect", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+  ],
+  "summary/not-in-career-data": [
+    'the summary has the name "ML", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Principal", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Initech", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Id", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
   ],
   "summary/hidden-start": [
-    'the summary has the name "Initech", which is not an Employer, Project, Skill or alias in Career Data [summary]',
-    'the summary has the name "Globex", which is not an Employer, Project, Skill or alias in Career Data [summary]',
-    'the summary has the name "Hooli", which is not an Employer, Project, Skill or alias in Career Data [summary]',
+    'the summary has the name "Initech", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Globex", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+    'the summary has the name "Hooli", which is not an Employer, Project, Skill, alias or Position title in Career Data, nor in the canonical summary [summary]',
+  ],
+  "summary/inflected": [
+    'the summary has the number "tripled", which is not a listed metric of an Achievement in this Selection [summary]',
+    'the summary has the number "dozens", which is not a listed metric of an Achievement in this Selection [summary]',
+  ],
+  "cover-letter/inflected": [
+    'the Cover Letter has the number "doubled", which is not a listed metric of an Achievement in this Selection [cover-letter]',
+    'the Cover Letter has the number "thousands", which is not a listed metric of an Achievement in this Selection [cover-letter]',
   ],
   "cover-letter/numbers": [
     'the Cover Letter claims "15 years", but the Position dates give 9 years [cover-letter]',

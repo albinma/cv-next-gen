@@ -1,39 +1,43 @@
 // The quantity extractor of the Tailoring check: docs/SPEC.md section 8.
 //
-// A quantity is any digit token, or a word from the fixed list below. The
-// list changes by pull request, and nothing else decides what counts.
+// A quantity is any digit token, or a word from the fixed lists below. The
+// lists hold the words the spec names and, written out, their inflected and
+// multiplier forms. A word is matched whole, so nothing is derived at run
+// time and a word that only contains a listed one is not a quantity. The
+// lists change by pull request, and nothing else decides what counts.
 //
 // The Case Study number check reuses this extractor with `numberWords` off:
 // digits and magnitude words are quantities there, the words two through
-// twelve are not (docs/SPEC.md section 14).
+// twelve and their forms are not (docs/SPEC.md section 14).
 
-/** The words two through twelve. */
+/** The words two through twelve, each with its plural and its -fold form. */
 export const numberWords = [
-  "two",
-  "three",
-  "four",
-  "five",
-  "six",
-  "seven",
-  "eight",
-  "nine",
-  "ten",
-  "eleven",
-  "twelve",
+  ...["two", "twos", "twofold"],
+  ...["three", "threes", "threefold"],
+  ...["four", "fours", "fourfold"],
+  ...["five", "fives", "fivefold"],
+  ...["six", "sixes", "sixfold"],
+  ...["seven", "sevens", "sevenfold"],
+  ...["eight", "eights", "eightfold"],
+  ...["nine", "nines", "ninefold"],
+  ...["ten", "tens", "tenfold"],
+  ...["eleven", "elevens", "elevenfold"],
+  ...["twelve", "twelves", "twelvefold"],
 ];
 
-/** The magnitude words. */
+/** The magnitude words, each with its forms, and the multipliers. */
 export const magnitudeWords = [
-  "dozen",
-  "hundred",
-  "thousand",
-  "million",
-  "billion",
-  "half",
-  "double",
-  "triple",
-  "quadruple",
-  "percent",
+  ...["dozen", "dozens"],
+  ...["hundred", "hundreds", "hundredfold"],
+  ...["thousand", "thousands", "thousandfold"],
+  ...["million", "millions", "millionfold"],
+  ...["billion", "billions", "billionfold"],
+  ...["half", "halves", "halve", "halved", "halving"],
+  ...["double", "doubles", "doubled", "doubling"],
+  ...["triple", "triples", "tripled", "tripling"],
+  ...["quadruple", "quadruples", "quadrupled", "quadrupling"],
+  ...["percent", "percents"],
+  ...["twice", "thrice"],
 ];
 
 /** One token of a text, and where it starts. */

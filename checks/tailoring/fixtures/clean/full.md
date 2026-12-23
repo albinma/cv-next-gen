@@ -21,7 +21,7 @@ rewordings:
   work-project-services: For Work Project, moved 9 services to one database on K8s.
   new-engineer-billing: Rebuilt the billing service of New Co in Rust, with the Payments group.
   side-project-game: Wrote a game in Go.
-summary: Engineer with 9+ years of work in Rust and SQL. Made builds 30% faster for 4 teams at New Co.
+summary: Engineer with 9+ years of work in Rust and SQL, and I've built AI tools since I was an Intern. As Lead I made builds 30% faster for 4 teams at New Co, and I'm still at it.
 coverLetter:
   date: "2 June 2025"
   recipient: The 3 founders of Made Up Inc
