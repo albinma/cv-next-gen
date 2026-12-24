@@ -1,7 +1,8 @@
+# Inovex Inc. now trades as Naryant. The identifier keeps the name it had.
 id: inovex
-name: Inovex
+name: Naryant (formerly Inovex)
 description: Custom software and data solutions provider.
-url: https://inovex.ca
+url: https://naryant.com
 positions:
   - id: inovex-qa-engineer
     title: QA Engineer

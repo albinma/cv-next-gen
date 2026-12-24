@@ -31,7 +31,8 @@ positions:
       - id: touchbistro-doordash-order-controls
         sentence: "Designed online order adjustments and built order pausing with pause and unpause permissions for the DoorDash Marketplace integration."
       - id: touchbistro-doordash-order-acceptance
-        sentence: "Fixed duplicate and racing DoorDash order acceptance with idempotency and advisory locks, shipped behind feature flags."
+        sentence: "Cut the DoorDash integration's error rate from 25% to 1% by fixing duplicate and racing order acceptance with idempotency and advisory locks, shipped behind feature flags."
+        metrics: ["25%", "1%"]
       - id: touchbistro-crm-guest-profiles
         sentence: "Designed guest profile creation and update for a new CRM, replacing a legacy architecture spread across several identity and loyalty systems."
       - id: touchbistro-integrations-team-practices
