@@ -92,6 +92,38 @@ function parseArgs(
   return { folder, applied };
 }
 
+/** Every reason an Application cannot be approved as things stand. */
+function refusalsOf(folder: string, status: string, repo: Repo): string[] {
+  const refusals: string[] = [];
+  if (status !== "drafting") {
+    refusals.push(
+      `the status is ${status}, and only a drafting Application is approved`,
+    );
+  }
+  if (fs.existsSync(path.join(folder, applicationFiles.sent))) {
+    refusals.push(
+      `${applicationFiles.sent}/ already exists: an Application has at most one set of Sent Documents`,
+    );
+  }
+  const changed = repo.changed();
+  if (changed.length > 0) {
+    refusals.push(
+      `the repo has changes that are not committed (${changed.length} ${changed.length === 1 ? "path" : "paths"}, the first is ${changed[0]})`,
+    );
+  }
+  if (!repo.merged()) {
+    refusals.push(
+      "HEAD is not an ancestor of origin/main: Sent Documents only claim what is in merged Career Data",
+    );
+  }
+  for (const name of [applicationFiles.posting, applicationFiles.tailoring]) {
+    if (!fs.existsSync(path.join(folder, name))) {
+      refusals.push(`${name} is missing`);
+    }
+  }
+  return refusals;
+}
+
 /**
  * The command. Returns the exit code: 0 when the Sent Documents were
  * frozen, 1 when approval was refused or the Tailoring cannot be rendered,
@@ -128,38 +160,14 @@ export async function run(
 
   // The refusals. Every one that holds is said, not only the first.
   const sent = path.join(folder, applicationFiles.sent);
-  const refusals: string[] = [];
-  if (record.status !== "drafting") {
-    refusals.push(
-      `the status is ${record.status}, and only a drafting Application is approved`,
-    );
-  }
-  if (fs.existsSync(sent)) {
-    refusals.push(
-      `${applicationFiles.sent}/ already exists: an Application has at most one set of Sent Documents`,
-    );
-  }
-  const changed = options.repo.changed();
-  if (changed.length > 0) {
-    refusals.push(
-      `the repo has changes that are not committed (${changed.length} ${changed.length === 1 ? "path" : "paths"}, the first is ${changed[0]})`,
-    );
-  }
-  if (!options.repo.merged()) {
-    refusals.push(
-      "HEAD is not an ancestor of origin/main: Sent Documents only claim what is in merged Career Data",
-    );
-  }
-  for (const name of [applicationFiles.posting, applicationFiles.tailoring]) {
-    if (!fs.existsSync(path.join(folder, name))) {
-      refusals.push(`${name} is missing`);
-    }
-  }
+  const refusals = refusalsOf(folder, record.status, options.repo);
   if (refusals.length > 0) {
     print("Approval refused, and nothing was written:");
     for (const refusal of refusals) print(`  ${refusal}`);
     return 1;
   }
+  // The commit the Sent Documents will claim. It is checked again below.
+  const commit = options.repo.commit();
 
   // The check, before the owner is asked anything.
   const first = prepare(path.join(folder, applicationFiles.tailoring), options);
@@ -233,7 +241,7 @@ export async function run(
   }
 
   const manifest: SentManifest = {
-    commit: options.repo.commit(),
+    commit,
     typst: options.typst(),
     approved: options.now(),
     files: hashFolder(staging),
@@ -246,6 +254,24 @@ export async function run(
     ]);
   }
   fs.writeFileSync(path.join(staging, manifestFileName), stringify(manifest));
+
+  // The owner may have sat at the question for a while, and the render
+  // read Career Data after it. So everything is asked again: the repo must
+  // be as it was, on the same commit, and the record still drafting.
+  const moved = refusalsOf(
+    folder,
+    readRecord(folder).record?.status ?? "not valid",
+    options.repo,
+  );
+  if (options.repo.commit() !== commit) {
+    moved.push("HEAD moved to another commit");
+  }
+  if (moved.length > 0) {
+    return abandon(1, [
+      "Approval refused, and nothing was written: the repo or the Application changed while it ran:",
+      ...moved.map((line) => `  ${line}`),
+    ]);
+  }
 
   fs.renameSync(staging, sent);
   const written = fs.readdirSync(sent).sort();

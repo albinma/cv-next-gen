@@ -17,17 +17,17 @@ import type { Repo } from "./repo.ts";
 export const fakeCommit = "0123456789abcdef0123456789abcdef01234567";
 
 export interface FakeRepo extends Repo {
-  state: { changed: string[]; merged: boolean };
+  state: { changed: string[]; merged: boolean; commit: string };
 }
 
 /** A repo that is clean and merged until a test says otherwise. */
 export function fakeRepo(): FakeRepo {
-  const state = { changed: [] as string[], merged: true };
+  const state = { changed: [] as string[], merged: true, commit: fakeCommit };
   return {
     state,
     changed: () => state.changed,
     merged: () => state.merged,
-    commit: () => fakeCommit,
+    commit: () => state.commit,
   };
 }
 

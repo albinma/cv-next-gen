@@ -86,7 +86,7 @@ On a match it:
 3. renames the finished folder to `sent/` and marks every file read-only;
 4. sets the status to `applied` and `applied` to today, or to the date `--date` gives. Comments and other fields of the record stay as they are.
 
-The folder is built as `sent.partial/` and renamed at the end, so `sent/` is whole or absent. It exits 0 when the Sent Documents were frozen, 1 on a refusal or a failed render, and 2 when the call or the contact file is wrong.
+The folder is built as `sent.partial/` and renamed at the end, so `sent/` is whole or absent. Just before the rename every refusal is asked again, and `HEAD` must still be the commit read before the question: a repo or a record that changed while the owner sat at the prompt refuses, and nothing is kept. It exits 0 when the Sent Documents were frozen, 1 on a refusal or a failed render, and 2 when the call or the contact file is wrong.
 
 There is no command to undo an approval. Documents approved but never sent are removed by the owner: delete `sent/` by hand and set the status back.
 

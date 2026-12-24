@@ -300,6 +300,48 @@ describe("what approval refuses", () => {
     expectUntouched();
   });
 
+  it("refuses when the repo or the record changes while the owner is asked", async () => {
+    const changes: [() => void, string][] = [
+      [
+        () => (repo.state.changed = ["data/career/profile.yaml"]),
+        "  the repo has changes that are not committed (1 path, the first is data/career/profile.yaml)",
+      ],
+      [
+        () => (repo.state.merged = false),
+        "  HEAD is not an ancestor of origin/main: Sent Documents only claim what is in merged Career Data",
+      ],
+      [
+        () => (repo.state.commit = "f".repeat(40)),
+        "  HEAD moved to another commit",
+      ],
+      [
+        () => fake.application(path.basename(folder), { status: "withdrawn" }),
+        "  the status is withdrawn, and only a drafting Application is approved",
+      ],
+    ];
+    for (const [change, line] of changes) {
+      fake.reset();
+      folder = fake.application("2025-06-10-made-up-inc-staff-engineer");
+      repo = fakeRepo();
+      lines.length = 0;
+      const code = await run([folder], {
+        ...options(),
+        confirm: () => {
+          change();
+          return Promise.resolve("Made Up Inc");
+        },
+      });
+      expect(code).toBe(1);
+      expect(lines.slice(-2)).toEqual([
+        "Approval refused, and nothing was written: the repo or the Application changed while it ran:",
+        line,
+      ]);
+      expect(fs.existsSync(sent())).toBe(false);
+      expect(fs.existsSync(path.join(folder, "sent.partial"))).toBe(false);
+      expect(record()?.applied).toBeUndefined();
+    }
+  });
+
   it("leaves nothing behind when the render fails", async () => {
     const paragraph = "A made-up paragraph of a made-up letter.\n\n";
     fs.appendFileSync(
