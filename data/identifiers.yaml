@@ -91,3 +91,6 @@ identifiers:
   - { id: ci-cd, kind: skill }
   - { id: legacy-modernization, kind: skill }
   - { id: technical-leadership, kind: skill }
+  - { id: expo, kind: skill }
+  - { id: google-cloud, kind: skill }
+  - { id: kubernetes, kind: skill }

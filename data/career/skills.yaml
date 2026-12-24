@@ -39,6 +39,9 @@
 - id: react-native
   name: React Native
   category: framework
+- id: expo
+  name: Expo
+  category: framework
 - id: angular
   name: Angular
   category: framework
@@ -63,9 +66,17 @@
 - id: aws
   name: AWS
   category: infrastructure
+- id: google-cloud
+  name: Google Cloud
+  category: infrastructure
+  aliases: [GCP]
 - id: docker
   name: Docker
   category: infrastructure
+- id: kubernetes
+  name: Kubernetes
+  category: infrastructure
+  aliases: [K8s]
 - id: github-actions
   name: GitHub Actions
   category: infrastructure
