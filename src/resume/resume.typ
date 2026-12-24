@@ -113,12 +113,14 @@
   == Experience
 
   #for employer in doc.employers {
-    block(breakable: false, below: size("resume.gap-entry"), {
+    // Sticky: an Employer's name never ends a page apart from its first Position.
+    block(breakable: false, sticky: true, below: size("resume.gap-entry"), {
       heading(level: 3, employer.name)
       muted(employer.description)
     })
     for position in employer.positions {
-      block(breakable: false, {
+      // Sticky: a Position's title never ends a page apart from its first Achievement.
+      block(breakable: false, sticky: true, {
         strong(position.title)
         h(1fr)
         muted(period(position))

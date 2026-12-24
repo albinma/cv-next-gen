@@ -5,9 +5,10 @@ positions:
   - id: questrade-principal-software-engineer
     achievements:
       - questrade-onboarding-foundation
+      - questrade-agent-specs
+      - questrade-agent-workflows
       - questrade-card-designs
       - questrade-security-review
-      - questrade-release-approach
       - questrade-go-live
   - id: touchbistro-engineering-team-lead
     achievements:

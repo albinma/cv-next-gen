@@ -20,12 +20,18 @@ positions:
         expo,
         kubernetes,
         google-cloud,
+        agent-harness-engineering,
+        spec-driven-development,
         system-design,
         technical-leadership,
       ]
     achievements:
       - id: questrade-onboarding-foundation
         sentence: "Built the foundation of account onboarding for Questrade's everyday banking product: a transactional outbox for account and waitlist events, account and card creation through the core banking platform, and an eligibility re-check on submit."
+      - id: questrade-agent-specs
+        sentence: "Used coding agents to specify whole epics and a quarter's work in weeks, the mobile wallet integration among them, where the same planning had taken a larger group months."
+      - id: questrade-agent-workflows
+        sentence: "Fast-tracked the team's adoption of coding agents by writing shared agent skills and spec templates, contributing to the shared developer workspaces, and mentoring engineers on agent workflows."
       - id: questrade-card-designs
         sentence: "Designed card webhooks, card replacement and the split of cards into their own backend-for-frontend and system API, each as a design doc with work items the team could start on right away."
       - id: questrade-security-review
