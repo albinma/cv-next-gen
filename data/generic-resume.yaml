@@ -47,7 +47,9 @@ skills:
   - sql-server
   - rabbitmq
   - aws
+  - google-cloud
   - docker
+  - kubernetes
   - agent-harness-engineering
   - spec-driven-development
   - system-design

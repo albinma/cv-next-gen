@@ -11,7 +11,18 @@ positions:
       country: Canada
     employmentType: permanent
     workArrangement: hybrid
-    skills: [csharp, dotnet, typescript, system-design, technical-leadership]
+    skills:
+      [
+        csharp,
+        dotnet,
+        typescript,
+        react-native,
+        expo,
+        kubernetes,
+        google-cloud,
+        system-design,
+        technical-leadership,
+      ]
     achievements:
       - id: questrade-onboarding-foundation
         sentence: "Built the foundation of account onboarding for Questrade's everyday banking product: a transactional outbox for account and waitlist events, account and card creation through the core banking platform, and an eligibility re-check on submit."
