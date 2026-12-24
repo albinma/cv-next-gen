@@ -153,7 +153,7 @@ A Project qualifies only if all four hold: the owner made the key decisions, it 
 
 Initial selection, changeable by pull request:
 
-- **WrenchPad** (side project): one person shipping a mobile app, API, web page and infrastructure to production. AI-assisted development is one decisions section, not the headline. It links the live product and does not depend on the source repo being public.
+- **Wrench Pad** (side project): one person taking a product from idea to the App Store, as a mobile app, API, web site and infrastructure. How the work was run with coding agents is the spine of the story, and its decisions section. It links the live product and does not depend on the source repo being public.
 - **TouchBistro legacy modernization**: leading a migration of production systems, with the CI/CD work as one of its decisions.
 - **Hallcon B2B order infrastructure**: architecture designed from the ground up. The message queue rollout at the same Employer was built for this system, so the two are one Project and one Case Study.
 - The fourth slot is empty at launch. It is reserved for the Hallcon vehicle route detection work, if the owner can reconstruct the story and stand behind its outcome.
@@ -170,6 +170,7 @@ The fixed skeleton, in order:
 8. What the owner would do differently.
 
 - 600 to 900 words, with at least one diagram. Diagrams are committed as SVG with text kept as text: no outlined paths and no raster images of text.
+- A gate holds every Case Study to the sections, the length and the diagram (section 14).
 - Prose is one MDX file per Case Study at `data/case-studies/<slug>.mdx`, loaded as an Astro content collection. The frontmatter holds the Project identifier and the first publish date, validated by the collection's own schema.
 - Case Study prose is outside Career Data. A Tailoring can never draw a claim from it.
 - Every quantity a reader can see must already exist as a metric of an Achievement of the Case Study's own Project (section 14).
@@ -637,7 +638,7 @@ No component unit tests, no coverage threshold and no browser matrix.
    - the scan of the built output for anything outside public Career Data.
 4. **The browser suite**: axe, the layout assertions, any policy violation, and the stale screenshot check.
 5. **The Generic Resume render**: determinism, stale snapshots, page caps, embedded fonts and the PDF metadata set.
-6. **The Case Study number check.**
+6. **The Case Study number check and the skeleton gate.**
 7. **Nothing under `private/` is tracked.**
 8. **Dependency review.**
 9. **The repository settings check**: the live ruleset and the pull request creation policy match `checks/ruleset.json`, and the security features stay enabled.
@@ -679,6 +680,13 @@ The limits are spec values set before a design exists. Raising one is the owner'
 - Four-digit years are exempt. Anything a component renders from Career Data is exempt because it is not typed. Code blocks are exempt.
 - It reads prose, headings, image alt text, captions and the text inside diagrams.
 - There is no inline escape hatch.
+
+### The Case Study skeleton gate
+
+- The second-level headings of a Case Study are the seven sections of the skeleton after the at a glance block, in order, and nothing else: Context, The problem, My role, Constraints, Decisions, Outcome, What I would do differently. Deeper headings are free.
+- It is 600 to 900 words long. The words are those of the headings, the prose, the diagram labels and the captions. Code blocks, the at a glance block and the text inside a diagram are not counted.
+- It has at least one `Figure`.
+- It runs with the number check, as one step of the aggregate check, with a failing fixture for every rule.
 
 ### Local parity
 
@@ -751,7 +759,7 @@ Everything else always waits for the owner. Stated out loud:
 - **Agent rules**: `.github/`, `.claude/`, `.agents/`, `.gemini/`, `.codex/`, every `AGENTS.md` at any depth, and `docs/agents/`.
 - **Decisions**: `docs/adr/`, `docs/SPEC.md`, `docs/RUNBOOK.md`.
 - **Platform and supply chain**: the Wrangler configuration, `_headers`, `robots.txt`, the lockfile and `mise.toml`.
-- **Gates**: a check's implementation, its configuration and thresholds (the budget file, the ruleset file, lint configuration, the Vitest and Playwright configuration, the axe rules), the JSON Schemas, the fixtures of the Tailoring check and the Case Study number check, and the git hooks. An agent's change can never alter the rules that judge it.
+- **Gates**: a check's implementation, its configuration and thresholds (the budget file, the ruleset file, lint configuration, the Vitest and Playwright configuration, the axe rules), the JSON Schemas, the fixtures of the Tailoring check, the Case Study number check and the skeleton gate, and the git hooks. An agent's change can never alter the rules that judge it.
 - **The merge policy file itself.**
 
 An ordinary unit test beside eligible code is not a gate. A new top-level directory is not eligible until the owner adds it to the policy file.
@@ -961,7 +969,6 @@ Found undecided and too fine for a ticket. Each is settled by the slice that bui
 - The Application record's full field list (slice 7).
 - The Cover Letter furniture: which fields exist, and whether the letter shows a date (slice 6).
 - The mapping rules for the JSON Resume export (slice 5).
-- Whether the Case Study skeleton (length, diagram, sections) gets a gate (slice 9).
 - Where the Playwright container image is pinned (slice 4).
 - Where the reviewer's Claude Code version is pinned (slice 1).
 

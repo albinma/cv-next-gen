@@ -1,0 +1,71 @@
+---
+project: wrenchpad
+published: "2026-12-23"
+---
+
+import Figure from "../../src/site/components/Figure.astro";
+import Loop from "./diagrams/wrenchpad.svg";
+
+## Context
+
+[Wrench Pad](https://wrenchpad.app) is a maintenance log for people who work on their own cars. You log a job in seconds, the history stays with the car, and each build gets a public page to share.
+
+I built it alone, in the evenings, as a side project. It is a mobile app for iPhone and Android, a .NET API with a background worker, a public web site, an admin app, and the infrastructure under all of it. It is live on the App Store. Android is built and waiting on the closed test Google requires of a new developer account.
+
+## The problem
+
+One person cannot write that much software in their evenings. Coding agents can, and that is the trap. An agent with no rules produces plausible code very fast, and what you end up with is a pile nobody understands, least of all the person who has to run it in production.
+
+So the question was never whether agents could write the app. It was what process lets one person ship production software that agents wrote, and still know what is in it.
+
+## My role
+
+I was the product owner, the architect and the only human. I wrote the vision and the scope by hand. I answered every design question, approved every spec, made the architectural decisions and pressed the release button.
+
+Agents did the rest. They wrote the specs from my answers, then the code and its tests, reviewed each other's work, and tested the app on device simulators overnight.
+
+## Constraints
+
+- **Evenings only.** Anything that needed me in the loop for every change would not scale.
+- **Nobody to review.** No pull request had a human review on GitHub.
+- **CI could not block a merge.** The repo is private on a free plan, which cannot require a check. CI ran on every pull request, but passing it was a convention and not a lock.
+- **A small budget.** No staging environment, and no money to spend without knowing where it went.
+
+## Decisions
+
+### Review the spec, not the diff
+
+Every feature started as an issue. Before any code, an agent interviewed me until nothing about the feature was left assumed, and the result became a spec that I approved. Then an agent built it, with tests. A second agent reviewed the branch before the pull request opened. Merges were made by me or by the session running the batch, usually within minutes.
+
+<Figure caption="The loop every change went through. What nightly QA and real use turn up comes back in as new issues.">
+  <Loop
+    role="img"
+    aria-label="A loop. An issue is grilled into a spec that a person approves. Agents build it and review it, it merges and deploys, agents test it overnight, and a person releases it. A person decides at the grill, the spec and the release."
+  />
+</Figure>
+
+The trade-off is plain: I did not read most of the diffs. I bet that a wrong decision costs more than a wrong line, and that tests and nightly QA would catch the wrong lines. That is how 73 specs and 39 architecture decision records turned into 683 pull requests.
+
+### A system an agent can run on a laptop
+
+Every outside service has a local stand-in, so a fresh clone runs the whole product with no credentials, and an agent can check its own work end to end. Production is the only other environment. Every schema and API change ships in two compatible steps, and a gate fails a pull request that would break an app already installed on a phone.
+
+The cost showed up once. Before launch, a rename skipped the two steps, and the API failed until both deploys finished. With no users that was survivable. It is why the gate exists.
+
+### Cost as a signal
+
+Every agent turn was charged to the issue it worked on, and no issue could start without a cost estimate. Estimates were never revised, so a spec that grew showed up as a miss. Actual usage landed at about half of estimates. The bookkeeping was overhead, but the misses pointed straight at the specs that had been vague.
+
+## Outcome
+
+Wrench Pad shipped to the App Store after 35 days of build. That count is honest about what it leaves out: the first commit was a scaffold months earlier, followed by a long pause.
+
+It went out with more than 5,000 automated tests behind it. Apple's first review came back asking for information the agents' checklist had not covered: it had prepared the reviewer's sign-in and nothing else. I supplied the rest and the app was approved.
+
+## What I would do differently
+
+- **Pay for required checks.** A convention is not a gate, and I already knew that.
+- **Read the one-way doors myself.** Every pull request said whether it could be walked back. The ones that could not deserved my eyes.
+- **Start the Android test on day one.** Google's clock for a new account runs in weeks, and the app was ready long before it ran out.
+- **Answer the store's own form.** I would build the review answers from Apple's questions, not from an agent's reading of the guidelines.
+- **Automate the end-to-end tests.** Nightly agent QA found real bugs, but it is not repeatable, and it lost whole nights when a simulator was unavailable.

@@ -17,6 +17,7 @@
     "skills:check": "node scripts/sync-skills.mjs --check",
     "private:check": "node checks/private-material/tracked.ts",
     "career:check": "node checks/career-data/check.ts",
+    "case-studies:check": "node checks/case-study/check.ts",
     "resume": "node src/lib/resume/generic.ts pdf",
     "resume:snapshots": "node src/lib/resume/generic.ts snapshots",
     "resume:check": "node checks/resume/check.ts",
