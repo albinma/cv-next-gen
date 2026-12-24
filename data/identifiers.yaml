@@ -94,3 +94,5 @@ identifiers:
   - { id: expo, kind: skill }
   - { id: google-cloud, kind: skill }
   - { id: kubernetes, kind: skill }
+  - { id: questrade-agent-specs, kind: achievement }
+  - { id: questrade-agent-workflows, kind: achievement }
