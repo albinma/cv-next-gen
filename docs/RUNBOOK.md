@@ -36,7 +36,9 @@ Security, Settings, filter by "Bot traffic", **AI Crawler and Agent access polic
 - **Personal Agents**: Allow for each one listed (Claude Duet, dots, Gemini Tasks, Muse). Instinct showed "Coming soon" and could not be set.
 - **Enable Bot Preference Sync**: on.
 
-**AI Labyrinth** is off, under the same filter. **Block AI Bots**, which Cloudflare's documentation still lists there, is not a setting the page shows. The values of AI Crawl Control (nothing blocked, no pay per crawl) were not read on that day.
+**AI Labyrinth** is off, under the same filter. **Block AI Bots**, which Cloudflare's documentation still lists there, is not a setting the page shows.
+
+**AI Crawl Control**, Security, lists each crawler with a **Block Crawler** toggle. Every toggle is off, the crawlers Training disallows included: that policy blocks without showing here. The page offers no charge per crawl.
 
 Cloudflare's direct link to the settings page, `https://dash.cloudflare.com/?to=/:account/:zone/security/settings`, landed on the list of domains. Open the zone and go through the menu.
 
