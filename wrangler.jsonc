@@ -8,6 +8,9 @@
   // Worker Previews are served on the workers.dev preview address. Without
   // this line they follow `workers_dev` and a preview has no address.
   "preview_urls": true,
+  // `wrangler preview` refuses to run without this block. It is empty
+  // because a preview needs nothing of its own: no binding, no variable.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
