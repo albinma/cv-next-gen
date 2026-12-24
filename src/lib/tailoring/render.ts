@@ -30,7 +30,7 @@ import {
   resolveTailoredResume,
 } from "../resume/resolve.ts";
 import { contactFileName, ContactFileError, readContact } from "./contact.ts";
-import { readTailoring } from "./read.ts";
+import { readTailoring, type TailoringFile } from "./read.ts";
 import { reviewReport } from "./report.ts";
 
 /** The folder a render writes into, beside the Tailoring. */
@@ -61,7 +61,7 @@ const usage =
   "Usage: pnpm app render <the Application folder, or its tailoring.md>. It takes no flag: the check always runs first";
 
 /** Whether a path is inside a folder, and not the folder itself. */
-function isInside(folder: string, file: string): boolean {
+export function isInside(folder: string, file: string): boolean {
   const inside = path.relative(path.resolve(folder), path.resolve(file));
   return inside !== "" && !inside.startsWith("..") && !path.isAbsolute(inside);
 }
@@ -70,7 +70,125 @@ function isInside(folder: string, file: string): boolean {
 const overCap =
   /The (?:document|Cover Letter) is \d+ pages? long\. The cap is \d+\./;
 
-function reason(error: unknown): string {
+/** A Tailoring that passed the check, resolved and ready to render. */
+export interface Prepared {
+  ok: true;
+  data: CareerData;
+  tailoring: TailoringFile;
+  resume: ResolvedResume;
+  /** Absent when the Tailoring has no Cover Letter text. */
+  letter: ResolvedCoverLetter | undefined;
+}
+
+/** Why there is nothing to render: the lines to print and the exit code. */
+export interface NotPrepared {
+  ok: false;
+  code: 1 | 2;
+  lines: string[];
+}
+
+/**
+ * Everything a render does before Typst runs: Career Data, the check, the
+ * contact file and the resolve step. The check always comes first, and
+ * nothing here writes a file.
+ */
+export function prepare(
+  file: string,
+  options: Pick<
+    RenderRunOptions,
+    "career" | "month" | "privateFolder" | "site"
+  >,
+): Prepared | NotPrepared {
+  const stop = (code: 1 | 2, lines: string[]): NotPrepared => ({
+    ok: false,
+    code,
+    lines,
+  });
+
+  let data: CareerData;
+  try {
+    data = loadCareerData(options.career);
+  } catch (error) {
+    if (!(error instanceof CareerDataError)) throw error;
+    return stop(1, [error.message]);
+  }
+
+  // The check, first. Nothing below runs on a Tailoring that fails it.
+  const { tailoring, problems } = readTailoring(file);
+  const failures =
+    tailoring === undefined
+      ? problems
+      : checkTailoring(data, tailoring, options.month).map((finding) => ({
+          ...finding,
+          file,
+        }));
+  if (tailoring === undefined || failures.length > 0) {
+    return stop(1, [
+      "The Tailoring fails the check, so nothing was rendered:",
+      ...failures.map(formatProblem),
+    ]);
+  }
+
+  let contact: ResolvedPrivateContact;
+  try {
+    contact = readContact(path.join(options.privateFolder, contactFileName));
+  } catch (error) {
+    if (!(error instanceof ContactFileError)) throw error;
+    return stop(2, [error.message]);
+  }
+
+  try {
+    return {
+      ok: true,
+      data,
+      tailoring,
+      resume: resolveTailoredResume(
+        data,
+        tailoring.tailoring,
+        contact,
+        options.site,
+      ),
+      letter: resolveCoverLetter(
+        data,
+        tailoring.tailoring,
+        tailoring.letter,
+        contact,
+        options.site,
+      ),
+    };
+  } catch (error) {
+    return stop(1, [`The Tailoring cannot be rendered: ${reason(error)}`]);
+  }
+}
+
+/**
+ * Render the Tailored Resume, and the Cover Letter when there is one, to
+ * the files given. Both documents or neither: a resume beside a letter
+ * that failed is not a set anyone should send. Throws when Typst fails.
+ */
+export function writeDocuments(
+  prepared: Prepared,
+  files: { resume: string; letter: string },
+  options: Pick<RenderRunOptions, "privateFolder" | "timestamp">,
+): void {
+  const render = {
+    timestamp: options.timestamp(),
+    privateFolder: options.privateFolder,
+  };
+  try {
+    renderPdf(prepared.resume, files.resume, render);
+    if (prepared.letter !== undefined) {
+      renderCoverLetter(prepared.letter, files.letter, render);
+    }
+  } catch (error) {
+    fs.rmSync(files.resume, { force: true });
+    fs.rmSync(files.letter, { force: true });
+    throw error;
+  }
+}
+
+/** What a failed render says: the page cap line when that is the cause. */
+export function reason(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   return overCap.exec(message)?.[0] ?? message;
 }
@@ -105,77 +223,25 @@ export function run(args: string[], options: RenderRunOptions): number {
     fs.rmSync(path.join(out, name), { force: true });
   }
 
-  let data: CareerData;
-  try {
-    data = loadCareerData(options.career);
-  } catch (error) {
-    if (!(error instanceof CareerDataError)) throw error;
-    print(error.message);
-    return 1;
+  const prepared = prepare(file, options);
+  if (!prepared.ok) {
+    for (const line of prepared.lines) print(line);
+    return prepared.code;
   }
+  const { data, tailoring, letter } = prepared;
 
-  // The check, first. Nothing below runs on a Tailoring that fails it.
-  const { tailoring, problems } = readTailoring(file);
-  const failures =
-    tailoring === undefined
-      ? problems
-      : checkTailoring(data, tailoring, options.month).map((finding) => ({
-          ...finding,
-          file,
-        }));
-  if (tailoring === undefined || failures.length > 0) {
-    print("The Tailoring fails the check, so nothing was rendered:");
-    for (const problem of failures) print(formatProblem(problem));
-    return 1;
-  }
-
-  let contact: ResolvedPrivateContact;
+  const written: string[] = [outFiles.resume];
+  if (letter !== undefined) written.push(outFiles.letter);
   try {
-    contact = readContact(path.join(options.privateFolder, contactFileName));
-  } catch (error) {
-    if (!(error instanceof ContactFileError)) throw error;
-    print(error.message);
-    return 2;
-  }
-
-  let resume: ResolvedResume;
-  let letter: ResolvedCoverLetter | undefined;
-  try {
-    resume = resolveTailoredResume(
-      data,
-      tailoring.tailoring,
-      contact,
-      options.site,
-    );
-    letter = resolveCoverLetter(
-      data,
-      tailoring.tailoring,
-      tailoring.letter,
-      contact,
-      options.site,
+    writeDocuments(
+      prepared,
+      {
+        resume: path.join(out, outFiles.resume),
+        letter: path.join(out, outFiles.letter),
+      },
+      options,
     );
   } catch (error) {
-    print(`The Tailoring cannot be rendered: ${reason(error)}`);
-    return 1;
-  }
-
-  const render = {
-    timestamp: options.timestamp(),
-    privateFolder: options.privateFolder,
-  };
-  const written: string[] = [];
-  try {
-    renderPdf(resume, path.join(out, outFiles.resume), render);
-    written.push(outFiles.resume);
-    if (letter !== undefined) {
-      renderCoverLetter(letter, path.join(out, outFiles.letter), render);
-      written.push(outFiles.letter);
-    }
-  } catch (error) {
-    // Both documents or neither: a resume beside a letter that failed is
-    // not a set anyone should send.
-    for (const name of written)
-      fs.rmSync(path.join(out, name), { force: true });
     print(`The render failed, so nothing was written: ${reason(error)}`);
     return 1;
   }

@@ -390,7 +390,7 @@ out/                 working renders and the review report, overwritten on each 
 sent/                Sent Documents, present only after approval
 ```
 
-- `application.yaml` holds company, role, posting link, status, date applied and free-text notes. It is validated by a JSON Schema in the public repo.
+- `application.yaml` holds company, role, posting link, status, date applied, an optional source (where the lead came from) and free-text notes. It is validated by a JSON Schema in the public repo.
 - There is no central log file. The record in each folder is the only copy of the status.
 - **`pnpm app new`** takes company, role and posting link and creates the folder with status `drafting` and an empty `posting.md`. The owner pastes the posting text. Nothing is scraped.
 - **Status changes**: the owner edits `application.yaml` by hand. There is no status command, no transition rule and no history. The only automated change is the one `approve` makes.

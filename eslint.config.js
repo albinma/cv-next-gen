@@ -29,6 +29,7 @@ export default defineConfig(
     files: [
       "checks/tailoring/**",
       "src/lib/agent-surface/**",
+      "src/lib/application/**",
       "src/lib/resume/**",
       "src/lib/site/**",
       "src/lib/tailoring/**",

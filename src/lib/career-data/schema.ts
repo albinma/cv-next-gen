@@ -27,6 +27,8 @@ const targets = {
   resolvedResume: "resolved-resume",
   resolvedCoverLetter: "resolved-cover-letter",
   tailoring: "tailoring",
+  application: "application",
+  sentManifest: "sent-manifest",
 } as const;
 
 export type SchemaTarget = keyof typeof targets;
@@ -40,6 +42,8 @@ for (const name of [
   "resolved-resume",
   "resolved-cover-letter",
   "tailoring",
+  "application",
+  "sent-manifest",
 ]) {
   const file = path.join(schemaFolder, `${name}.schema.json`);
   ajv.addSchema(JSON.parse(fs.readFileSync(file, "utf8")), name);

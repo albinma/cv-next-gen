@@ -473,3 +473,64 @@ export interface CoverLetterFurniture {
    */
   closing: string;
 }
+
+/**
+ * The Application Status. The owner changes it by hand. The only automated change is the one `pnpm app approve` makes, from drafting to applied.
+ */
+export type ApplicationStatus =
+  "drafting" | "applied" | "interviewing" | "rejected" | "offer" | "withdrawn";
+
+/**
+ * The file application.yaml of one Application folder: the record, and the only copy of the Application Status. It is Private Material, and only this schema is public: docs/SPEC.md section 9.
+ */
+export interface ApplicationRecord {
+  /**
+   * The company applied to, as the owner writes it. `pnpm app approve` asks the owner to type it.
+   */
+  company: string;
+  /**
+   * The role applied for, as the Job Posting names it.
+   */
+  role: string;
+  /**
+   * The original link of the Job Posting.
+   */
+  posting: string;
+  status: ApplicationStatus;
+  /**
+   * The date applied, written YYYY-MM-DD. Absent until `pnpm app approve` sets it.
+   */
+  applied?: string;
+  /**
+   * Where the lead came from: a referral, a recruiter, a job board. Free text.
+   */
+  source?: string;
+  /**
+   * Free text.
+   */
+  notes?: string;
+}
+
+/**
+ * The file manifest.yaml of one sent/ folder: what the Sent Documents were rendered from, and a hash of every other file in the folder. `pnpm app approve` writes it and `pnpm app list` checks the folder against it: docs/SPEC.md section 9.
+ */
+export interface SentManifest {
+  /**
+   * The Career Data commit: HEAD when the Sent Documents were rendered.
+   */
+  commit: string;
+  /**
+   * The Typst version that rendered the Sent Documents.
+   */
+  typst: string;
+  /**
+   * The approval time, in UTC, written YYYY-MM-DDTHH:MM:SSZ.
+   */
+  approved: string;
+  /**
+   * The SHA-256 hash of every file in the folder but this one, by file name.
+   */
+  files: {
+    [k: string]: string;
+  };
+}

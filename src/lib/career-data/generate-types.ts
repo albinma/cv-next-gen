@@ -19,6 +19,8 @@ const schemaFiles = [
   "resolved-resume.schema.json",
   "resolved-cover-letter.schema.json",
   "tailoring.schema.json",
+  "application.schema.json",
+  "sent-manifest.schema.json",
 ];
 
 /** The generated file. */
