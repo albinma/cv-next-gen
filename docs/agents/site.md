@@ -102,5 +102,4 @@ The budgets are spec values. Raising one is the owner's merge.
 ## Known gaps
 
 - **No web font yet.** The font script and the derived WOFF2 files arrive with the real fonts (slice 8). Until then the site names the token font and falls back to the browser's sans-serif, and the font gates beyond "no desktop font file in the output" do not exist.
-- **The Agent Surface is not checked from outside yet.** That Cloudflare adds its training block to `robots.txt`, and that it serves a documented agent the page and not a challenge, can only be seen on a deployed hostname (`docs/RUNBOOK.md`, "The check from outside").
 - **The site does not link the agent files where a visitor can see them.** Where that link sits is a design decision (slice 8). The main page advertises them in its head.

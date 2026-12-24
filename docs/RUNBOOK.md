@@ -26,6 +26,20 @@ These four are off on `albinma.com`:
 
 The first, third and fourth rewrite a page on its way out, so they were checked from outside: a page holding an email address and a script was deployed, and `https://next.albinma.com/` returned it byte for byte. Bot Fight Mode does not show that way.
 
+### AI Crawler settings
+
+Security, Settings, filter by "Bot traffic", **AI Crawler and Agent access policies**. Set on 2026-12-24:
+
+- **Search**: Allow.
+- **Training**: Disallow. It was on Allow until that day, and with every policy on Allow Cloudflare adds nothing to `robots.txt`.
+- **Agents**: Allow.
+- **Personal Agents**: Allow for each one listed (Claude Duet, dots, Gemini Tasks, Muse). Instinct showed "Coming soon" and could not be set.
+- **Enable Bot Preference Sync**: on.
+
+**AI Labyrinth** is off, under the same filter. The values of **Block AI Bots** and of AI Crawl Control (nothing blocked, no pay per crawl) were not read on that day.
+
+Cloudflare's direct link to the settings page, `https://dash.cloudflare.com/?to=/:account/:zone/security/settings`, landed on the list of domains. Open the zone and go through the menu.
+
 ### The deploy token
 
 - **An account-owned API token**, made under Manage account, Account API tokens, Create token. It has one permission policy: the scope "Specified Workers" with only `albinma-com` selected, and the permission "Individual Workers" at the access level "Editor". No other policy, no zone, and no expiry. It starts with `cfat_`.
@@ -129,11 +143,11 @@ That was done once and was the owner's merge. `epoch` never changes again: an en
 
 ### The check from outside
 
-Run it after the zone is set up, and again after cutover (`docs/SPEC.md` sections 4 and 16). It has not been run yet: it needs a deployed hostname. Until cutover, `<host>` is `next.albinma.com`.
+Run it after the zone is set up, and again after cutover (`docs/SPEC.md` sections 4 and 16). Until cutover, `<host>` is `next.albinma.com`.
 
 It checks what no gate in CI can see: that the AI Crawler settings of the zone apply to the Worker on its custom domain (item 7 of section 21). If either step fails, stop and ask the owner. No fallback is decided.
 
-1. `curl https://<host>/robots.txt`. The answer is Cloudflare's block that disallows the training crawlers, and then `src/site/public/robots.txt` unchanged. Nothing else.
+1. `curl https://<host>/robots.txt`. The answer is Cloudflare's part, and then `src/site/public/robots.txt` unchanged. Nothing else. Cloudflare's part is a comment that explains content signals, then everything from `# BEGIN Cloudflare Managed content` to `# END Cloudflare Managed Content`: a `Content-Signal` line with `ai-train=no`, and a `Disallow: /` for each training crawler. One empty line separates it from the repo's file.
 2. Fetch the main page as each agent a person triggers, with the user agent string its vendor documents: `ChatGPT-User`, `Claude-User` and `Perplexity-User`.
 
    ```
@@ -143,3 +157,8 @@ It checks what no gate in CI can see: that the AI Crawler settings of the zone a
    Each answers 200 with the page itself: the file holds the owner's name and is not a challenge page.
 
 Record the date of each run here, with the values the AI Crawler settings had.
+
+- **2026-12-24, `next.albinma.com`, Training on Allow: step 1 failed.** `/robots.txt` was the repo's file with nothing before it. Step 2 passed. The cause was the setting, not the Worker: see "AI Crawler settings".
+- **2026-12-24, `next.albinma.com`, the values under "AI Crawler settings": both steps passed.** `/robots.txt` was as step 1 describes, a few seconds after the setting was saved. `ChatGPT-User`, `Claude-User` and `Perplexity-User` each got 200 and the same bytes as a fetch with curl's own user agent. This proves item 7 of section 21.
+
+On the second run a request with the user agent `ClaudeBot` got 403 and the body "Your request was blocked.", where the first run gave it the page: Training on Disallow also blocks at Cloudflare's edge. A request with the user agent `GPTBot` still got the page. Both were curl requests, not sent from the crawler's own network.
