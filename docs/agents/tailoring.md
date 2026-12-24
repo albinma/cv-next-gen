@@ -120,6 +120,7 @@ The owner has accepted each of these, and the owner's review covers them: the re
 - It exits 0 when the documents were written, 1 when the Tailoring fails the check or cannot be rendered (a page cap, text with no furniture), and 2 when the call is wrong or the contact file cannot be used. The skill fixes a 1 and stops on a 2.
 - It requires the contact file (`docs/agents/private-material.md`) and a Tailoring under `private/`. The renderer refuses to write either document anywhere else.
 - The PDF timestamp is the committer time of `HEAD`, as for the Generic Resume. A render on a dirty tree is allowed.
+- A render into `out/` is a working render. The Sent Documents come from `pnpm app approve`, which renders again from scratch and is the owner's to run: `docs/agents/applications.md`.
 - A render of a real Tailoring runs in the main checkout only. CI renders fake ones, into a fake private folder: `src/lib/tailoring/render.test.ts`.
 
 **The review report** is what the owner reads before approving: the check result and its month, the summary beside the canonical one, every Rewording beside its canonical sentence under the heading its owner has on the resume, every omitted Position, and every stretch of more than six months that no Position on the resume covers. Omissions and gaps are reported, never failed. A gap runs up to the month of the render, so a resume whose newest Position was omitted shows it. The time before the first selected Position is not a gap.

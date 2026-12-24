@@ -34,6 +34,10 @@ Career Data is YAML under `data/career/`, read only through the typed loader. Be
 
 `pnpm app check` says whether a Tailoring adds a claim that is not in Career Data. It is plain code with fixed rules, and the only gate. Before adding or changing a rule, the quantity list or the Tailoring schema: a rule needs a failing fixture, and the fixtures are fake. `pnpm app render` runs it first, with no way to skip it. Before drafting a Tailoring, use the `tailoring` skill. See `docs/agents/tailoring.md`.
 
+## Applications
+
+`pnpm app new` scaffolds an Application under `private/applications/`, `pnpm app list` shows each with its Application Status, and `pnpm app approve` freezes its Sent Documents. Never run `pnpm app approve`, and never feed its typed confirmation: only the owner approves. Before changing a command, the record schema or the manifest: `list` reports and never repairs, and the tests use fake Applications only. See `docs/agents/applications.md`.
+
 ## Resume rendering
 
 Typst renders the resume from a resolved document, and committed page snapshots gate it. Before changing the template, a token, a font, the Typst pin, or anything the Generic Resume shows: the snapshots must be regenerated. See `docs/agents/resume.md`.

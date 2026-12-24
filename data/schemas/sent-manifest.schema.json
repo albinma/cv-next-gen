@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SentManifest",
+  "description": "The file manifest.yaml of one sent/ folder: what the Sent Documents were rendered from, and a hash of every other file in the folder. `pnpm app approve` writes it and `pnpm app list` checks the folder against it: docs/SPEC.md section 9.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["commit", "typst", "approved", "files"],
+  "properties": {
+    "commit": {
+      "description": "The Career Data commit: HEAD when the Sent Documents were rendered.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "typst": {
+      "description": "The Typst version that rendered the Sent Documents.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "approved": {
+      "description": "The approval time, in UTC, written YYYY-MM-DDTHH:MM:SSZ.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "files": {
+      "description": "The SHA-256 hash of every file in the folder but this one, by file name.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  }
+}

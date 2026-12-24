@@ -170,7 +170,13 @@ describe("the check, run first", () => {
   });
 
   it("is the command pnpm app render runs", () => {
-    expect(Object.keys(commands)).toEqual(["check", "render"]);
+    expect(Object.keys(commands)).toEqual([
+      "check",
+      "render",
+      "new",
+      "list",
+      "approve",
+    ]);
   });
 });
 

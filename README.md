@@ -25,6 +25,9 @@ Every command is a package script, so `pnpm <name>` is the whole interface.
 | `pnpm resume:check` | Renders the Generic Resume and runs its gates, the page snapshots included |
 | `pnpm app check <tailoring.md>` | The Tailoring check: fails a Tailoring that adds a claim that is not in Career Data |
 | `pnpm app render <Application folder>` | Runs the Tailoring check, then renders the Tailored Resume, the Cover Letter and the review report into `out/`. Needs the contact file in `private/` |
+| `pnpm app new <company> <role> <posting link>` | Scaffolds an Application folder under `private/applications/`, with its record and an empty `posting.md` |
+| `pnpm app list` | Lists every Application with its Application Status, and checks every `sent/` folder against its manifest |
+| `pnpm app approve <Application folder>` | Freezes the Sent Documents of one Application, after a typed confirmation. Only the owner runs it |
 | `pnpm values:check` | Fails on a raw colour or size value in the styles of the site |
 | `pnpm site:check` | Builds the site and runs the build gates, the Agent Surface gates and the scan of the output |
 | `pnpm test:browser` | Builds the site and runs the browser suite. Needs Docker |

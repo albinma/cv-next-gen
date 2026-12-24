@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ApplicationRecord",
+  "description": "The file application.yaml of one Application folder: the record, and the only copy of the Application Status. It is Private Material, and only this schema is public: docs/SPEC.md section 9.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["company", "role", "posting", "status"],
+  "properties": {
+    "company": {
+      "description": "The company applied to, as the owner writes it. `pnpm app approve` asks the owner to type it.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "role": {
+      "description": "The role applied for, as the Job Posting names it.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "posting": {
+      "description": "The original link of the Job Posting.",
+      "type": "string",
+      "pattern": "^https?://\\S+$"
+    },
+    "status": {
+      "title": "ApplicationStatus",
+      "description": "The Application Status. The owner changes it by hand. The only automated change is the one `pnpm app approve` makes, from drafting to applied.",
+      "enum": [
+        "drafting",
+        "applied",
+        "interviewing",
+        "rejected",
+        "offer",
+        "withdrawn"
+      ]
+    },
+    "applied": {
+      "description": "The date applied, written YYYY-MM-DD. Absent until `pnpm app approve` sets it.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "source": {
+      "description": "Where the lead came from: a referral, a recruiter, a job board. Free text.",
+      "type": "string"
+    },
+    "notes": {
+      "description": "Free text.",
+      "type": "string"
+    }
+  }
+}
